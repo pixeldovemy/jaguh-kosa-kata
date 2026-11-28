@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.3.0
+VERSION: 9.6.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -184,8 +184,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     border-radius: 25px; 
     font-weight: 600; 
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    display: none; 
-    z-index: 10000; 
+    display: none;
+    z-index: 40000; /* v9.4.0: atas semua modal (termasuk PIN 30000) */
     animation: popDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     min-width: 280px;
     border: 3px solid #ffffff;
@@ -329,10 +329,61 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     padding: 4px 10px; border-radius: 8px; margin: 3px; font-size: 11px;
 }
 .btn-small { padding: 8px !important; font-size: 12px !important; margin: 8px 0 0 !important; box-shadow: 0 4px 0 #4834d4 !important; }
+/* v9.3.0: KAD MESEJ IBU BAPA (GAYA NOTA) */
 #reward-banner {
-    display: none; width: 100%; background: #fffae5; border: 2px dashed #f1c40f;
-    color: #b7950b; padding: 10px 15px; border-radius: 20px; margin-bottom: 20px;
-    font-size: 13px; font-weight: 600;
+    display: none; width: 100%; background: #fff; border: 2px solid #eeebff;
+    border-radius: 20px; padding: 14px; margin-bottom: 20px;
+    gap: 12px; align-items: flex-start; text-align: left;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.08); animation: slideDown 0.4s ease-out;
+}
+.msg-icon {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.msg-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+.msg-text { font-size: 15px; color: #2d3436; margin-top: 2px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
+#parent-reward-msg:focus { border-color: #6c5ce7; }
+
+/* v9.4.0: RALAT PIN */
+#pin-error, .pin-msg-box {
+    display: none; width: 80%; background: #fff5f5; border: 2px solid #ff4757; color: #ff4757;
+    border-radius: 15px; padding: 10px 12px; font-size: 13px; font-weight: 600;
+    margin: -5px auto 15px; line-height: 1.4; animation: slideDown 0.3s ease-out;
+}
+#parent-pin-input.pin-wrong { border-color: #ff4757; background: #fff5f5; animation: shake 0.4s; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+.msg-from { font-size: 11px; color: #a29bfe; margin-top: 6px; font-style: italic; }
+.msg-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.msg-type-btn {
+    background: #fff; border: 2px solid #eee; border-radius: 12px; padding: 8px 2px;
+    cursor: pointer; font-size: 11px; color: #636e72; font-weight: 600; transition: 0.2s;
+}
+.msg-type-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
+.msg-type-btn.active { border-color: #6c5ce7; background: #eeebff; color: #6c5ce7; }
+/* v9.4.0: TAJUK BESAR LAMAN UTAMA */
+.hero-title-wrap { width: 100%; margin: -15px 0 18px; display: flex; flex-direction: column; align-items: center; }
+.hero-badge {
+    font-size: 34px; width: 64px; height: 64px; line-height: 64px; border-radius: 50%;
+    background: #fffae5; border: 3px solid #f1c40f; margin-bottom: 8px;
+    box-shadow: 0 6px 0 #e1b70c; animation: heroBounce 2.4s ease-in-out infinite;
+}
+@keyframes heroBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.hero-title {
+    margin: 0; font-size: 40px; line-height: 0.95; font-weight: 600; letter-spacing: -1px;
+    color: #6c5ce7; text-shadow: 0 4px 0 #d1d1ff;
+}
+.hero-title span {
+    font-size: 34px;
+    background: linear-gradient(90deg, #6c5ce7, #e84393, #e17055);
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+}
+.hero-sub {
+    margin: 10px 0 0; font-size: 12px; color: #636e72; font-weight: 600;
+    background: #eeebff; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.2px;
 }
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
     </style>
@@ -371,7 +422,15 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
     <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
     <div id="menu-page" class="container">
-        <h1 class="brand">PUSAT JAGUH</h1>
+        <div style="width: 100%; display: flex; justify-content: flex-end;">
+            <button class="btn-gear" onclick="openSettings()">⚙️</button>
+        </div>
+        <!-- v9.4.0: TAJUK UTAMA LAMAN UTAMA -->
+        <div class="hero-title-wrap">
+            <div class="hero-badge">🏆</div>
+            <h1 class="hero-title">JAGUH<br><span>KOSA KATA</span></h1>
+            <p class="hero-sub">Permainan Interaktif Memperkasa Bahasa Melayu</p>
+        </div>
         
         <!-- 1. GREETING (ANTARA TAJUK & BUTTON) -->
         <div id="menu-greeting" style="margin-bottom: 20px; font-weight: 600; color: #6c5ce7; font-size: 18px;">
@@ -379,7 +438,14 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         </div>
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
-        <div id="reward-banner">🎁 <span id="reward-banner-text"></span></div>
+        <div id="reward-banner">
+            <div class="msg-icon" id="msg-icon">🎁</div>
+            <div style="flex:1; min-width:0;">
+                <div class="msg-label" id="msg-label">Ganjaran</div>
+                <div class="msg-text" id="reward-banner-text"></div>
+                <div class="msg-from" id="msg-from"></div>
+            </div>
+        </div>
 
         <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
             <!-- 2. FLOW TERUS KE PETA LEVEL -->
@@ -444,7 +510,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
-        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE PUSAT JAGUH</button>
+        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE LAMAN UTAMA</button>
         <button class="btn-main btn-alt" onclick="openResetModal()">RESET DATA</button>
     </div>
 
@@ -470,7 +536,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container">💰 <span id="score">0</span></div>
 <!-- IKON SETTING DITAMBAH SEMULA -->
 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-<button class="btn-home" onclick="showQuitPage()" title="Pusat Jaguh">🏠</button>
+<button class="btn-home" onclick="showQuitPage()" title="Laman Utama">🏠</button>
 </div>
 </div>
 
@@ -552,7 +618,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.1.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.6.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -569,7 +635,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 </p>
 
 <button class="btn-main" onclick="continueGame()">SAMBUNG MAIN 🔥</button>
-<button class="btn-main btn-alt" onclick="quitToHub()">KE PUSAT JAGUH 🏠</button>
+<button class="btn-main btn-alt" onclick="quitToHub()">KE LAMAN UTAMA 🏠</button>
 </div>
 </div>
     <div id="reset-modal"><div class="container" style="display:flex;"><h1>⚠️</h1><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
@@ -581,7 +647,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
             <div style="display: flex; align-items: center; gap: 6px;">
                 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
             </div>
         </div>
 
@@ -612,7 +678,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <div style="display: flex; align-items: center; gap: 6px;">
                 <div class="star-container">⭐ <span id="rev-stars">0</span></div>
                 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
             </div>
         </div>
 
@@ -649,9 +715,58 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <h1 class="brand" style="font-size:24px;">KAWALAN IBU BAPA</h1>
             <p style="font-size:13px; color:#666;">Masukkan 4 digit PIN untuk akses laporan.</p>
             <input type="password" id="parent-pin-input" maxlength="4" inputmode="numeric" placeholder="****" style="font-size:32px; letter-spacing:15px; width:60%;">
+            <div id="pin-error"></div>
             <p style="font-size:10px; color:#aaa; margin-top:-5px;">PIN asal: 1234 (sila tukar selepas masuk)</p>
             <button class="btn-main" onclick="checkParentPIN()">MASUK 🔓</button>
             <button class="btn-main btn-alt" onclick="closeParentPIN()">KEMBALI</button>
+            <div class="parent-link" style="margin-top:0;" onclick="openForgotPIN()">Lupa PIN?</div>
+        </div>
+    </div>
+
+    <!-- v9.4.0: MODAL LUPA PIN (SOALAN KESELAMATAN) -->
+    <div id="parent-forgot-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30001; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
+        <div class="container" style="display:flex; border-color:#6c5ce7;">
+            <div style="font-size: 50px; margin-bottom: 5px;">🔑</div>
+            <h1 class="brand" style="font-size:24px;">LUPA PIN</h1>
+
+            <!-- Kalau soalan keselamatan SUDAH ditetapkan -->
+            <div id="forgot-has-q" style="width:100%; display:none; flex-direction:column; align-items:center;">
+                <p style="font-size:13px; color:#666; margin-top:0;">Jawab soalan keselamatan anda:</p>
+                <div style="background:#eeebff; border-radius:20px; padding:14px; width:100%; margin-bottom:15px; text-align:left;">
+                    <small style="font-size:10px; color:#6c5ce7; font-weight:bold;">SOALAN:</small>
+                    <div id="forgot-question" style="font-size:15px; color:#2d3436; font-weight:600; margin-top:3px; word-break:break-word;"></div>
+                </div>
+                <input type="text" id="forgot-answer" placeholder="Jawapan anda..." autocomplete="off" style="font-size:16px;">
+                <div id="forgot-error" class="pin-msg-box"></div>
+                <button class="btn-main" onclick="checkForgotAnswer()">SAHKAN ✅</button>
+            </div>
+
+            <!-- Kalau soalan keselamatan BELUM ditetapkan -->
+            <div id="forgot-no-q" style="width:100%; display:none;">
+                <div style="background:#fff5f5; border:2px solid #ffe0e0; border-radius:20px; padding:14px; margin-bottom:15px; text-align:left; font-size:13px; color:#2d3436; line-height:1.6;">
+                    ⚠️ Soalan keselamatan belum ditetapkan, jadi PIN tidak boleh dipulihkan di sini.<br><br>
+                    Untuk masa depan, tetapkan soalan keselamatan dalam halaman Laporan Prestasi selepas masuk.
+                </div>
+            </div>
+
+            <button class="btn-main btn-alt" onclick="closeForgotPIN()">KEMBALI</button>
+        </div>
+    </div>
+
+    <!-- v9.4.0: MODAL KOSONGKAN LAPORAN -->
+    <div id="parent-reset-modal" onclick="if (event.target === this) closeParentReset()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
+        <div class="container" style="display:flex;">
+            <div style="font-size:50px; margin-bottom:5px;">🗑️</div>
+            <h1 style="font-size:22px; margin:0 0 10px; color:#ff4757;">KOSONGKAN LAPORAN?</h1>
+            <p style="font-size:14px; color:#636e72; margin-bottom:15px; line-height:1.5; padding:0 10px;">Data berikut akan dipadam:</p>
+            <div style="background:#fff5f5; border:2px solid #ffe0e0; border-radius:20px; padding:12px 18px; margin-bottom:15px; width:100%; text-align:left; font-size:13px; color:#2d3436; line-height:1.8;">
+                ❌ Ketepatan &amp; jumlah cubaan<br>
+                ❌ Masa belajar<br>
+                ❌ Senarai kosa kata mencabar
+            </div>
+            <p style="font-size:12px; color:#2ed573; font-weight:600; margin:0 0 20px;">✅ Progress permainan, koin, bintang &amp; mesej tidak terjejas.</p>
+            <button class="btn-main" style="background:#ff4757; box-shadow:0 8px 0 #c0392b;" onclick="confirmParentReset()">YA, KOSONGKAN</button>
+            <button class="btn-main btn-alt" onclick="closeParentReset()">BATAL</button>
         </div>
     </div>
 
@@ -674,16 +789,36 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         </div>
 
         <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">🎁 MESEJ GANJARAN:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Pusat Jaguh.</p>
-            <input type="text" id="parent-reward-msg" maxlength="60" placeholder="Contoh: Jom makan KFC!" style="padding:10px; margin:8px 0 0; font-size:14px;">
-            <button class="btn-main btn-small" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
+            <b style="font-size:13px; color:#2d3436;">💌 MESEJ UNTUK ANAK:</b>
+            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Laman Utama. Pilih jenis mesej:</p>
+            <div class="msg-type-grid">
+                <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span>🎁</span>Ganjaran</button>
+                <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span>✉️</span>Pesanan</button>
+                <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span>❤️</span>Motivasi</button>
+            </div>
+            <textarea id="parent-reward-msg" maxlength="150" rows="4" placeholder="Contoh: Jom makan KFC!" style="width:100%; min-height:110px; padding:12px; margin:10px 0 0; font-size:14px; border:3px solid #eee; border-radius:18px; outline:none; resize:vertical; line-height:1.5; font-family:'Fredoka', sans-serif;"></textarea>
+            <input type="text" id="parent-msg-from" maxlength="25" placeholder="Daripada: cth. Ibu & Ayah" style="padding:10px; margin:8px 0 0; font-size:14px;">
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
+                <button class="btn-main btn-small" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
+                <button class="btn-main btn-alt btn-small" style="box-shadow:0 4px 0 #95a5a6 !important;" onclick="clearRewardMsg()">PADAM</button>
+            </div>
         </div>
 
         <div class="parent-card">
             <b style="font-size:13px; color:#2d3436;">🔑 TUKAR PIN:</b>
             <input type="password" id="parent-new-pin" maxlength="4" inputmode="numeric" placeholder="PIN baru (4 digit)" style="padding:10px; margin:8px 0 0; font-size:14px;">
             <button class="btn-main btn-small" onclick="changeParentPIN()">TUKAR PIN</button>
+        </div>
+
+        <!-- v9.4.0: SOALAN KESELAMATAN (UNTUK LUPA PIN) -->
+        <div class="parent-card">
+            <b style="font-size:13px; color:#2d3436;">🛡️ SOALAN KESELAMATAN:</b>
+            <p style="font-size:11px; color:#666; margin:5px 0 0;">Digunakan jika anda lupa PIN. Pilih soalan yang anak tidak tahu jawapannya.</p>
+            <div id="sec-status" style="font-size:11px; font-weight:600; margin-top:8px;"></div>
+            <input type="text" id="sec-question" maxlength="80" placeholder="Soalan: cth. Nama sekolah rendah ayah?" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
+            <input type="text" id="sec-answer" maxlength="40" placeholder="Jawapan" autocomplete="off" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
+            <p style="font-size:10px; color:#aaa; margin:0;">Jawapan tidak sensitif huruf besar/kecil.</p>
+            <button class="btn-main btn-small" onclick="saveSecurityQA()">SIMPAN SOALAN</button>
         </div>
 
         <button class="btn-main" style="background:#ff7675; box-shadow:0 8px 0 #d63031; font-size:14px; padding:12px;" onclick="resetParentStats()">KOSONGKAN LAPORAN 🗑️</button>
@@ -743,24 +878,87 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         function getParentPIN() { return localStorage.getItem('jaguh_parent_pin') || "1234"; }
 
+        // v9.4.0: Had cubaan PIN — 5 kali salah, kunci 30 saat
+        const PIN_MAX_TRIES = 5, PIN_LOCK_SEC = 30;
+        let pinWrongCount = 0, pinLockUntil = 0, pinLockTimer = null;
+
+        function showPinError(msg) {
+            const err = document.getElementById('pin-error');
+            err.innerHTML = msg;
+            err.style.display = 'block';
+        }
+        function clearPinError() {
+            document.getElementById('pin-error').style.display = 'none';
+            document.getElementById('parent-pin-input').classList.remove('pin-wrong');
+        }
+
         function openParentPIN() {
-            document.getElementById('parent-pin-input').value = "";
+            const input = document.getElementById('parent-pin-input');
+            input.value = "";
+            clearPinError();
             document.getElementById('parent-pin-modal').style.display = 'flex';
-            setTimeout(() => document.getElementById('parent-pin-input').focus(), 100);
+            if (Date.now() < pinLockUntil) startPinLockCountdown();
+            else setTimeout(() => input.focus(), 100);
         }
         function closeParentPIN() {
+            clearPinError();
             document.getElementById('parent-pin-modal').style.display = 'none';
+        }
+
+        function startPinLockCountdown() {
+            const input = document.getElementById('parent-pin-input');
+            input.disabled = true;
+            clearInterval(pinLockTimer);
+            const tick = () => {
+                const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
+                if (left <= 0) {
+                    clearInterval(pinLockTimer);
+                    input.disabled = false;
+                    pinWrongCount = 0;
+                    clearPinError();
+                    input.focus();
+                    return;
+                }
+                showPinError(`🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`);
+            };
+            tick();
+            pinLockTimer = setInterval(tick, 1000);
         }
 
         function checkParentPIN() {
             const input = document.getElementById('parent-pin-input');
+            if (Date.now() < pinLockUntil) return startPinLockCountdown();
+            if (pinLockUntil && pinWrongCount >= PIN_MAX_TRIES) { pinWrongCount = 0; pinLockUntil = 0; } // kunci dah tamat
+
+            if (!input.value) { showPinError("⚠️ Sila masukkan PIN dahulu."); return; }
+            if (input.value.length < 4) {
+                showPinError("⚠️ PIN mesti 4 digit.");
+                input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong');
+                return;
+            }
+
             if (input.value === getParentPIN()) {
+                pinWrongCount = 0;
                 input.value = "";
+                clearPinError();
                 renderParentStats();
                 showPage('parent-page');
+                return;
+            }
+
+            // PIN salah
+            pinWrongCount++;
+            input.value = "";
+            input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong'); // ulang animasi goncang
+            if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
+
+            if (pinWrongCount >= PIN_MAX_TRIES) {
+                pinLockUntil = Date.now() + PIN_LOCK_SEC * 1000;
+                startPinLockCountdown();
             } else {
-                jaguhAlert("PIN Salah! Cuba lagi.");
-                input.value = "";
+                const left = PIN_MAX_TRIES - pinWrongCount;
+                showPinError(`❌ PIN salah! Cuba lagi.<br><small style="font-weight:400;">Baki cubaan: ${left}</small>`);
+                input.focus();
             }
         }
 
@@ -794,14 +992,130 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             }
 
             document.getElementById('parent-reward-msg').value = localStorage.getItem('jaguh_reward_msg') || "";
+            document.getElementById('parent-msg-from').value = localStorage.getItem('jaguh_msg_from') || "";
+            selectMsgType(localStorage.getItem('jaguh_msg_type') || 'gift');
             document.getElementById('parent-new-pin').value = "";
+            renderSecurityQA();
+        }
+
+        /* ===== v9.4.0: SOALAN KESELAMATAN / LUPA PIN ===== */
+        const normAns = s => (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+        function renderSecurityQA() {
+            const q = localStorage.getItem('jaguh_sec_q');
+            const status = document.getElementById('sec-status');
+            document.getElementById('sec-question').value = q || "";
+            document.getElementById('sec-answer').value = "";
+            if (q && localStorage.getItem('jaguh_sec_a')) {
+                status.innerText = "✅ Sudah ditetapkan. Isi semula untuk menukar.";
+                status.style.color = "#2ed573";
+            } else {
+                status.innerText = "⚠️ Belum ditetapkan — sila tetapkan sekarang.";
+                status.style.color = "#e17055";
+            }
+        }
+
+        function saveSecurityQA() {
+            const q = document.getElementById('sec-question').value.trim();
+            const a = normAns(document.getElementById('sec-answer').value);
+            if (q.length < 5) return jaguhAlert("Sila tulis soalan yang lengkap!");
+            if (!a) return jaguhAlert("Sila isi jawapan!");
+            localStorage.setItem('jaguh_sec_q', q);
+            localStorage.setItem('jaguh_sec_a', a);
+            renderSecurityQA();
+            jaguhAlert("Soalan keselamatan disimpan! 🛡️", "#2ed573");
+        }
+
+        function openForgotPIN() {
+            const q = localStorage.getItem('jaguh_sec_q');
+            const hasQ = q && localStorage.getItem('jaguh_sec_a');
+            document.getElementById('forgot-has-q').style.display = hasQ ? 'flex' : 'none';
+            document.getElementById('forgot-no-q').style.display = hasQ ? 'none' : 'block';
+            document.getElementById('forgot-error').style.display = 'none';
+            document.getElementById('forgot-answer').value = "";
+            if (hasQ) document.getElementById('forgot-question').innerText = q;
+            document.getElementById('parent-forgot-modal').style.display = 'flex';
+            if (hasQ) setTimeout(() => document.getElementById('forgot-answer').focus(), 100);
+        }
+        function closeForgotPIN() {
+            document.getElementById('parent-forgot-modal').style.display = 'none';
+        }
+
+        function checkForgotAnswer() {
+            const input = document.getElementById('forgot-answer');
+            const err = document.getElementById('forgot-error');
+            if (Date.now() < pinLockUntil) {
+                const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
+                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`;
+                err.style.display = 'block';
+                return;
+            }
+            if (pinLockUntil && pinWrongCount >= PIN_MAX_TRIES) { pinWrongCount = 0; pinLockUntil = 0; } // kunci dah tamat
+            if (!input.value.trim()) {
+                err.innerHTML = "⚠️ Sila tulis jawapan dahulu.";
+                err.style.display = 'block';
+                return;
+            }
+            if (normAns(input.value) === localStorage.getItem('jaguh_sec_a')) {
+                // Betul: PIN kembali ke 1234 & terus masuk laporan
+                localStorage.removeItem('jaguh_parent_pin');
+                pinWrongCount = 0; pinLockUntil = 0;
+                clearInterval(pinLockTimer);
+                document.getElementById('parent-pin-input').disabled = false;
+                closeForgotPIN();
+                closeParentPIN();
+                renderParentStats();
+                showPage('parent-page');
+                jaguhAlert("PIN ditetap semula ke 1234. Sila tukar PIN baru!", "#2ed573");
+                setTimeout(() => document.getElementById('parent-new-pin').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+                return;
+            }
+            // Salah: kongsi had cubaan dengan PIN (5 kali → kunci 30 saat)
+            pinWrongCount++;
+            input.value = "";
+            if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
+            if (pinWrongCount >= PIN_MAX_TRIES) {
+                pinLockUntil = Date.now() + PIN_LOCK_SEC * 1000;
+                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${PIN_LOCK_SEC}</b> saat.`;
+            } else {
+                err.innerHTML = `❌ Jawapan salah!<br><small style="font-weight:400;">Baki cubaan: ${PIN_MAX_TRIES - pinWrongCount}</small>`;
+            }
+            err.style.display = 'block';
+        }
+        /* ===== TAMAT LUPA PIN ===== */
+
+        // Jenis mesej: ikon, label, warna & contoh
+        const MSG_TYPES = {
+            gift:  { icon: "🎁", label: "Ganjaran",      color: "#e17055", bg: "#ffeee8", hint: "Contoh: Jom makan KFC!" },
+            mail:  { icon: "✉️", label: "Pesanan",       color: "#0984e3", bg: "#e6f1fb", hint: "Contoh: Sila praktis 30 minit / Mula latihan pukul 4pm" },
+            heart: { icon: "❤️", label: "Kata Motivasi", color: "#e84393", bg: "#fdeaf3", hint: "Contoh: Syabas, teruskan usaha!" }
+        };
+        let selectedMsgType = 'gift';
+
+        function selectMsgType(type) {
+            if (!MSG_TYPES[type]) type = 'gift';
+            selectedMsgType = type;
+            document.querySelectorAll('.msg-type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+            document.getElementById('parent-reward-msg').placeholder = MSG_TYPES[type].hint;
         }
 
         function saveRewardMsg() {
             const msg = document.getElementById('parent-reward-msg').value.trim();
-            if (msg) localStorage.setItem('jaguh_reward_msg', msg);
-            else localStorage.removeItem('jaguh_reward_msg');
-            jaguhAlert(msg ? "Mesej disimpan!" : "Mesej dipadam.", "#2ed573");
+            const from = document.getElementById('parent-msg-from').value.trim();
+            if (!msg) return jaguhAlert("Sila tulis mesej dahulu!");
+            localStorage.setItem('jaguh_reward_msg', msg);
+            localStorage.setItem('jaguh_msg_type', selectedMsgType);
+            if (from) localStorage.setItem('jaguh_msg_from', from);
+            else localStorage.removeItem('jaguh_msg_from');
+            jaguhAlert("Mesej disimpan! " + MSG_TYPES[selectedMsgType].icon, "#2ed573");
+        }
+
+        function clearRewardMsg() {
+            ['jaguh_reward_msg', 'jaguh_msg_type', 'jaguh_msg_from'].forEach(k => localStorage.removeItem(k));
+            document.getElementById('parent-reward-msg').value = "";
+            document.getElementById('parent-msg-from').value = "";
+            selectMsgType('gift');
+            jaguhAlert("Mesej dipadam.", "#2ed573");
         }
 
         function changeParentPIN() {
@@ -813,7 +1127,13 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
 
         function resetParentStats() {
-            if (!confirm("Kosongkan semua laporan (ketepatan, masa, kosa kata mencabar)? Progress permainan tidak terjejas.")) return;
+            document.getElementById('parent-reset-modal').style.display = 'flex';
+        }
+        function closeParentReset() {
+            document.getElementById('parent-reset-modal').style.display = 'none';
+        }
+        function confirmParentReset() {
+            closeParentReset();
             ['jaguh_attempts', 'jaguh_correct', 'jaguh_struggles', 'jaguh_time_sec'].forEach(k => localStorage.removeItem(k));
             startTime = Date.now();
             renderParentStats();
@@ -824,8 +1144,19 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             const msg = localStorage.getItem('jaguh_reward_msg');
             const banner = document.getElementById('reward-banner');
             if (msg) {
-                document.getElementById('reward-banner-text').innerText = msg;
-                banner.style.display = 'block';
+                const t = MSG_TYPES[localStorage.getItem('jaguh_msg_type')] || MSG_TYPES.gift;
+                const from = localStorage.getItem('jaguh_msg_from');
+                const icon = document.getElementById('msg-icon');
+                icon.innerText = t.icon;
+                icon.style.background = t.bg;
+                icon.style.border = `2px solid ${t.color}`;
+                const label = document.getElementById('msg-label');
+                label.innerText = t.label;
+                label.style.color = t.color;
+                banner.style.borderColor = t.bg;
+                document.getElementById('reward-banner-text').innerText = `"${msg}"`;
+                document.getElementById('msg-from').innerText = from ? `— Daripada: ${from}` : "";
+                banner.style.display = 'flex';
             } else {
                 banner.style.display = 'none';
             }
@@ -895,7 +1226,7 @@ for (let i = 0; i < nodes.length; i++) {
 };
 
 function initGame(isReturning = false) {
-    // Tentukan ke mana: pemain sedia ada → Pusat Jaguh, pemain baru → Welcome
+    // Tentukan ke mana: pemain sedia ada → Laman Utama, pemain baru → Welcome
     const routeReturning = () => {
         if (localStorage.getItem('jaguh_name')) mulaMisi();
         else showPage('welcome-page');
@@ -944,11 +1275,11 @@ function initGame(isReturning = false) {
                 return;
             }
 
-            // Update Greeting di Pusat Jaguh
+            // Update Greeting di Laman Utama
             document.getElementById('user-hi-name').innerText = name;
             document.getElementById('user-hi-avatar').innerText = avatar;
 
-            // Update Mini Profile di Pusat Jaguh
+            // Update Mini Profile di Laman Utama
             document.getElementById('mini-score').innerText = score;
             document.getElementById('mini-stars').innerText = stars;
             document.getElementById('mini-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
@@ -1209,7 +1540,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             localStorage.setItem('jaguh_name', n);
             localStorage.setItem('jaguh_avatar', chosenAvatar);
 
-            // Hantar ke Pusat Jaguh
+            // Hantar ke Laman Utama
             mulaMisi();
         }
 
@@ -1429,7 +1760,7 @@ function checkAnswer() {
         function showPage(id) { 
             // Tambah 'security-page' dalam list ni
             updatePlayTime(); // v9.3.0: Simpan masa setiap kali tukar skrin
-            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page'];
+            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal', 'parent-forgot-modal'];
             pages.forEach(p => { const el = document.getElementById(p); if(el) el.style.display = 'none'; });
             
             const v = document.getElementById('game-video');
@@ -1575,8 +1906,9 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, pendingAdvance = false;
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, pendingAdvance = false;
         function openSettings() {
+            settingsFromMenu = document.getElementById('menu-page').style.display === 'flex';
             settingsFromGame = document.getElementById('game-page').style.display === 'flex';
             settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
             settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
@@ -1598,6 +1930,8 @@ function toggleMeaning(el) {
             if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
             // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
             if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
+            // Balik ke Laman Utama kalau Tetapan dibuka dari situ
+            if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
             if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
         }
         // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
@@ -1616,14 +1950,20 @@ function toggleMeaning(el) {
         function confirmReset() {
             const auth = localStorage.getItem('jaguh_authorized'); // Simpan status akses
             const pin = localStorage.getItem('jaguh_parent_pin'); // v9.3.0: PIN ibu bapa kekal
+            const secQ = localStorage.getItem('jaguh_sec_q'), secA = localStorage.getItem('jaguh_sec_a');
             localStorage.clear(); // Ini akan padam semua termasuk jaguh_bought_hints & laporan
             localStorage.removeItem('jaguh_streak'); // Pastikan dot streak pun reset
             if (auth) localStorage.setItem('jaguh_authorized', auth);
             if (pin) localStorage.setItem('jaguh_parent_pin', pin);
+            if (secQ) localStorage.setItem('jaguh_sec_q', secQ); // v9.4.0: soalan keselamatan kekal
+            if (secA) localStorage.setItem('jaguh_sec_a', secA);
             window.location.reload();
         }
         document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAnswer(); });
         document.getElementById('parent-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkParentPIN(); });
+        document.getElementById('parent-pin-input').addEventListener('input', () => { if (Date.now() >= pinLockUntil) clearPinError(); });
+        document.getElementById('forgot-answer').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkForgotAnswer(); });
+        document.getElementById('forgot-answer').addEventListener('input', () => { if (Date.now() >= pinLockUntil) document.getElementById('forgot-error').style.display = 'none'; });
 
         document.addEventListener("visibilitychange", function() {
             const v = document.getElementById('game-video');
