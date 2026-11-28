@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.3.0
+VERSION: 9.4.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -329,11 +329,27 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     padding: 4px 10px; border-radius: 8px; margin: 3px; font-size: 11px;
 }
 .btn-small { padding: 8px !important; font-size: 12px !important; margin: 8px 0 0 !important; box-shadow: 0 4px 0 #4834d4 !important; }
+/* v9.3.0: KAD MESEJ IBU BAPA (GAYA NOTA) */
 #reward-banner {
-    display: none; width: 100%; background: #fffae5; border: 2px dashed #f1c40f;
-    color: #b7950b; padding: 10px 15px; border-radius: 20px; margin-bottom: 20px;
-    font-size: 13px; font-weight: 600;
+    display: none; width: 100%; background: #fff; border: 2px solid #eeebff;
+    border-radius: 20px; padding: 14px; margin-bottom: 20px;
+    gap: 12px; align-items: flex-start; text-align: left;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.08); animation: slideDown 0.4s ease-out;
 }
+.msg-icon {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.msg-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+.msg-text { font-size: 15px; color: #2d3436; margin-top: 2px; line-height: 1.4; word-break: break-word; }
+.msg-from { font-size: 11px; color: #a29bfe; margin-top: 6px; font-style: italic; }
+.msg-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.msg-type-btn {
+    background: #fff; border: 2px solid #eee; border-radius: 12px; padding: 8px 2px;
+    cursor: pointer; font-size: 11px; color: #636e72; font-weight: 600; transition: 0.2s;
+}
+.msg-type-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
+.msg-type-btn.active { border-color: #6c5ce7; background: #eeebff; color: #6c5ce7; }
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
     </style>
 </head>
@@ -382,7 +398,14 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         </div>
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
-        <div id="reward-banner">🎁 <span id="reward-banner-text"></span></div>
+        <div id="reward-banner">
+            <div class="msg-icon" id="msg-icon">🎁</div>
+            <div style="flex:1; min-width:0;">
+                <div class="msg-label" id="msg-label">Ganjaran</div>
+                <div class="msg-text" id="reward-banner-text"></div>
+                <div class="msg-from" id="msg-from"></div>
+            </div>
+        </div>
 
         <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
             <!-- 2. FLOW TERUS KE PETA LEVEL -->
@@ -677,10 +700,19 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         </div>
 
         <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">🎁 MESEJ GANJARAN:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Pusat Jaguh.</p>
-            <input type="text" id="parent-reward-msg" maxlength="60" placeholder="Contoh: Jom makan KFC!" style="padding:10px; margin:8px 0 0; font-size:14px;">
-            <button class="btn-main btn-small" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
+            <b style="font-size:13px; color:#2d3436;">💌 MESEJ UNTUK ANAK:</b>
+            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Pusat Jaguh. Pilih jenis mesej:</p>
+            <div class="msg-type-grid">
+                <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span>🎁</span>Ganjaran</button>
+                <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span>✉️</span>Pesanan</button>
+                <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span>❤️</span>Motivasi</button>
+            </div>
+            <input type="text" id="parent-reward-msg" maxlength="80" placeholder="Contoh: Jom makan KFC!" style="padding:10px; margin:10px 0 0; font-size:14px;">
+            <input type="text" id="parent-msg-from" maxlength="25" placeholder="Daripada: cth. Ibu & Ayah" style="padding:10px; margin:8px 0 0; font-size:14px;">
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
+                <button class="btn-main btn-small" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
+                <button class="btn-main btn-alt btn-small" style="box-shadow:0 4px 0 #95a5a6 !important;" onclick="clearRewardMsg()">PADAM</button>
+            </div>
         </div>
 
         <div class="parent-card">
@@ -797,14 +829,43 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             }
 
             document.getElementById('parent-reward-msg').value = localStorage.getItem('jaguh_reward_msg') || "";
+            document.getElementById('parent-msg-from').value = localStorage.getItem('jaguh_msg_from') || "";
+            selectMsgType(localStorage.getItem('jaguh_msg_type') || 'gift');
             document.getElementById('parent-new-pin').value = "";
+        }
+
+        // Jenis mesej: ikon, label, warna & contoh
+        const MSG_TYPES = {
+            gift:  { icon: "🎁", label: "Ganjaran",      color: "#e17055", bg: "#ffeee8", hint: "Contoh: Jom makan KFC!" },
+            mail:  { icon: "✉️", label: "Pesanan",       color: "#0984e3", bg: "#e6f1fb", hint: "Contoh: Sila praktis 30 minit / Mula latihan pukul 4pm" },
+            heart: { icon: "❤️", label: "Kata Motivasi", color: "#e84393", bg: "#fdeaf3", hint: "Contoh: Syabas, teruskan usaha!" }
+        };
+        let selectedMsgType = 'gift';
+
+        function selectMsgType(type) {
+            if (!MSG_TYPES[type]) type = 'gift';
+            selectedMsgType = type;
+            document.querySelectorAll('.msg-type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+            document.getElementById('parent-reward-msg').placeholder = MSG_TYPES[type].hint;
         }
 
         function saveRewardMsg() {
             const msg = document.getElementById('parent-reward-msg').value.trim();
-            if (msg) localStorage.setItem('jaguh_reward_msg', msg);
-            else localStorage.removeItem('jaguh_reward_msg');
-            jaguhAlert(msg ? "Mesej disimpan!" : "Mesej dipadam.", "#2ed573");
+            const from = document.getElementById('parent-msg-from').value.trim();
+            if (!msg) return jaguhAlert("Sila tulis mesej dahulu!");
+            localStorage.setItem('jaguh_reward_msg', msg);
+            localStorage.setItem('jaguh_msg_type', selectedMsgType);
+            if (from) localStorage.setItem('jaguh_msg_from', from);
+            else localStorage.removeItem('jaguh_msg_from');
+            jaguhAlert("Mesej disimpan! " + MSG_TYPES[selectedMsgType].icon, "#2ed573");
+        }
+
+        function clearRewardMsg() {
+            ['jaguh_reward_msg', 'jaguh_msg_type', 'jaguh_msg_from'].forEach(k => localStorage.removeItem(k));
+            document.getElementById('parent-reward-msg').value = "";
+            document.getElementById('parent-msg-from').value = "";
+            selectMsgType('gift');
+            jaguhAlert("Mesej dipadam.", "#2ed573");
         }
 
         function changeParentPIN() {
@@ -827,8 +888,19 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             const msg = localStorage.getItem('jaguh_reward_msg');
             const banner = document.getElementById('reward-banner');
             if (msg) {
-                document.getElementById('reward-banner-text').innerText = msg;
-                banner.style.display = 'block';
+                const t = MSG_TYPES[localStorage.getItem('jaguh_msg_type')] || MSG_TYPES.gift;
+                const from = localStorage.getItem('jaguh_msg_from');
+                const icon = document.getElementById('msg-icon');
+                icon.innerText = t.icon;
+                icon.style.background = t.bg;
+                icon.style.border = `2px solid ${t.color}`;
+                const label = document.getElementById('msg-label');
+                label.innerText = t.label;
+                label.style.color = t.color;
+                banner.style.borderColor = t.bg;
+                document.getElementById('reward-banner-text').innerText = `"${msg}"`;
+                document.getElementById('msg-from').innerText = from ? `— Daripada: ${from}` : "";
+                banner.style.display = 'flex';
             } else {
                 banner.style.display = 'none';
             }
