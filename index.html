@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.7.0
+VERSION: 9.2.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -59,7 +59,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         #map-area { max-height: 60vh; overflow-y: auto; padding-right: 5px; margin-bottom: 20px; scrollbar-width: thin; width: 100%; }
         .map-section { margin-bottom: 30px; text-align: left; width: 100%; }
         .map-section-title { font-size: 13px; color: #6c5ce7; font-weight: bold; margin-bottom: 15px; border-bottom: 2px solid #eee; display: flex; justify-content: space-between; padding-bottom: 5px; line-height: 1.4; }
-        .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .level-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
         .level-node { aspect-ratio: 1; background: #f1f2f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: #ccc; cursor: not-allowed; border: 2px solid #eee; }
         .level-node.unlocked { background: #fff; border-color: #6c5ce7; color: #6c5ce7; cursor: pointer; }
         .level-node.current { background: #6c5ce7; color: #fff; border-color: #6c5ce7; box-shadow: 0 0 15px rgba(108, 92, 231, 0.4); }
@@ -167,6 +167,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         input:checked + .slider { background-color: #6c5ce7; }
         input:checked + .slider:before { transform: translateX(24px); }
 
+        .btn-home { background: #6c5ce7; color: white; border: none; border-radius: 12px; width: 38px; height: 35px; cursor: pointer; font-size: 16px; flex-shrink: 0; box-shadow: 0 3px 0 #4834d4; }
+        .btn-home:active { transform: translateY(2px); box-shadow: 0 1px 0 #4834d4; }
         .nav-arrow { background:none; border:none; cursor:pointer; font-size:24px; transition: 0.2s; padding: 0 10px; }
         .nav-arrow:disabled { filter: grayscale(1); cursor: not-allowed; opacity: 0.3; }
     
@@ -242,7 +244,38 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     border-radius: 20px; border: 2px solid #eeebff; text-align: left;
     box-shadow: 0 4px 10px rgba(108, 92, 231, 0.1);
 }
+.kamus-item.active-vid { border-color: #6c5ce7; }
+.kamus-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kamus-vid-btn {
+    flex-shrink: 0; background: #eeebff; border: 2px solid #6c5ce7; border-radius: 12px;
+    width: 38px; height: 38px; font-size: 18px; cursor: pointer; padding: 0;
+    box-shadow: 0 3px 0 #a29bfe;
+}
+.kamus-vid-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a29bfe; }
 .kamus-word { font-size: 18px; font-weight: bold; color: #6c5ce7; text-transform: uppercase; }
+
+/* Peta Level: Ikon lebih kecil */
+.level-node {
+    width: 100%; height: auto; aspect-ratio: 1; /* 10 kotak sebaris, ikut lebar skrin */
+    font-size: 11px; border-radius: 8px; border-width: 1.5px; min-width: 0;
+}
+
+/* Kamus: Layout Grid & Video Icon */
+.kamus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; align-content: start;
+}
+.vid-badge {
+    position: absolute; top: 4px; right: 4px;
+    font-size: 12px; background: #eeebff;
+    border-radius: 6px; padding: 2px; cursor: pointer;
+}
+
+/* Panel Video Accordion */
+.kamus-video-panel {
+    background: #000; border-radius: 20px;
+    overflow: hidden; margin: -4px 0 15px 0; border: 4px solid #6c5ce7;
+    animation: slideDown 0.3s ease-out; aspect-ratio: 16/9;
+}
 
 .rev-slot {
     min-height: 80px; background: #f1f2f6; border: 3px dashed #6c5ce7;
@@ -255,6 +288,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     margin: 5px; font-weight: bold; color: #6c5ce7; transition: 0.2s;
     box-shadow: 0 4px 0 #6c5ce7;
 }
+.rev-option { margin: 0 !important; display: block !important; word-break: break-word; }
 .rev-option:active { transform: translateY(3px); box-shadow: 0 1px 0 #6c5ce7; }
 
 #kamus-video-modal { 
@@ -305,7 +339,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! ⚔️</button>
     </div>
 
-    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 8.7.0 -->
+    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
     <div id="menu-page" class="container">
         <h1 class="brand">PUSAT JAGUH</h1>
         
@@ -317,19 +351,32 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
             <!-- 2. FLOW TERUS KE PETA LEVEL -->
             <button class="btn-main" onclick="renderMap()">🎮 MOD PERMAINAN</button>
-            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">📖 GEDUNG KOSA KATA</button>
+            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">📖 KOLEKSI KOSA KATA</button>
             <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()">🧠 ARENA ULANGKAJI</button>
         </div>
 
         <!-- 3. MINI PROFILE (DI BAWAH SEKALI) -->
         <div id="menu-mini-profile" style="width: 100%; background: #eeebff; padding: 15px; border-radius: 25px; border: 2px solid #ffffff; cursor: pointer;" onclick="showDashboard()">
-            <div style="font-size: 10px; color: #6c5ce7; font-weight: bold; text-transform: uppercase; margin-bottom: 8px;">Status Semasa:</div>
-            <div style="display: flex; justify-content: space-around; align-items: center;">
-                <div style="text-align: center;"><div style="font-size: 16px; font-weight: bold;">💰 <span id="mini-score">0</span></div><small style="font-size: 9px; color: #7f8c8d;">KOIN</small></div>
-                <div style="text-align: center;"><div style="font-size: 16px; font-weight: bold;">⭐ <span id="mini-stars">0</span></div><small style="font-size: 9px; color: #7f8c8d;">BINTANG</small></div>
-                <div style="text-align: center;"><div style="font-size: 16px; font-weight: bold;">📍 <span id="mini-level">1</span></div><small style="font-size: 9px; color: #7f8c8d;">LEVEL</small></div>
-            </div>
-            <div style="font-size: 10px; color: #a29bfe; margin-top: 8px;">Ketik untuk lihat Profil Penuh 🔍</div>
+        <div style="font-size: 10px; color: #6c5ce7; font-weight: bold; text-transform: uppercase; margin-bottom: 10px;">Status Pahlawan:</div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
+        <div style="font-size: 14px; font-weight: bold;">💰 <span id="mini-score">0</span></div>
+        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">KOIN</small>
+        </div>
+        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
+        <div style="font-size: 14px; font-weight: bold;">⭐ <span id="mini-stars">0</span></div>
+        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">BINTANG</small>
+        </div>
+        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
+        <div style="font-size: 14px; font-weight: bold;">📍 <span id="mini-level-num">1</span></div>
+        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">LEVEL</small>
+        </div>
+        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
+        <div style="font-size: 14px; font-weight: bold;">📝 <span id="mini-soalan">1</span></div>
+        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">SOALAN</small>
+        </div>
+        </div>
+        <div style="font-size: 9px; color: #a29bfe; margin-top: 10px;">Ketik untuk lihat Profil Penuh 🔍</div>
         </div>
     </div>
 
@@ -356,10 +403,11 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="avatar-circle" id="dash-avatar">🤖</div>
         <div class="player-name-big" id="dash-name">Pemain</div>
         <div id="dash-gelaran" class="rank-badge">PELAJAR TEKUN 🎓</div>
-        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="stat-card"><span class="stat-value" id="dash-level">1</span><span class="stat-label">Level</span></div>
-            <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin 💰</span></div>
-            <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
+        <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
+        <div class="stat-card"><span class="stat-value" id="dash-level-num">1</span><span class="stat-label">Level</span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-soalan">1</span><span class="stat-label">Soalan</span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin 💰</span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
         <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE PUSAT JAGUH</button>
@@ -388,7 +436,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container">💰 <span id="score">0</span></div>
 <!-- IKON SETTING DITAMBAH SEMULA -->
 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-<button onclick="cancelNextLevel(); mulaMisi()" style="background: #6c5ce7; color: white; border: none; border-radius: 12px; padding: 7px 10px; cursor: pointer; font-weight: bold; font-size: 14px;">🏠</button>
+<button class="btn-home" onclick="showQuitPage()" title="Pusat Jaguh">🏠</button>
 </div>
 </div>
 
@@ -469,7 +517,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.7.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.1.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -477,25 +525,45 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div id="quit-page">
 <div class="container" style="display:flex;">
 <!-- Tajuk utama (saiz sederhana) -->
-<h1 style="font-size: 24px; margin-bottom: 10px;">MAHU REHAT? 🥺</h1>
+<div style="font-size: 50px; margin-bottom: 5px;">💾</div>
+<h1 style="font-size: 24px; margin: 0 0 10px; color: #6c5ce7;">MAHU REHAT SEKEJAP?</h1>
 
 <!-- Penerangan (saiz kecil & warna lembut sikit) -->
 <p style="font-size: 14px; color: #636e72; margin-bottom: 25px; line-height: 1.5; padding: 0 10px;">
-Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
+Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disimpan dengan selamat</b> ✅<br>Sambung misi bila-bila masa sahaja.
 </p>
 
-<button class="btn-main" onclick="continueGame()">SAMBUNG 🔥</button>
-<button class="btn-main btn-alt" onclick="renderMap()">Ya. Kembali ke PETA LEVEL</button>
+<button class="btn-main" onclick="continueGame()">SAMBUNG MAIN 🔥</button>
+<button class="btn-main btn-alt" onclick="quitToHub()">KE PUSAT JAGUH 🏠</button>
 </div>
 </div>
     <div id="reset-modal"><div class="container" style="display:flex;"><h1>⚠️</h1><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
 
     <!-- SKRIN 6: KAMUS -->
     <div id="kamus-page" class="container">
-        <h1 class="brand">📖 GEDUNG KOSA KATA</h1>
+        <!-- HEADER: TAJUK + TETAPAN -->
+        <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+            </div>
+        </div>
+
+        <!-- STATISTIK KAMUS: NOMBOR MENYERLAH -->
+        <div style="background: #eeebff; padding: 12px 15px; border-radius: 20px; margin-bottom: 15px; border-left: 6px solid #6c5ce7; width: 100%; display: flex; align-items: center; gap: 15px; text-align: left;">
+            <div id="kamus-stats-num" style="font-size: 40px; font-weight: 600; color: #6c5ce7; line-height: 1; min-width: 50px; text-align: center;">0</div>
+            <div>
+                <div style="font-size: 11px; font-weight: bold; color: #6c5ce7; text-transform: uppercase;">Kosa Kata Dikuasai</div>
+                <p id="kamus-stats-text" style="font-size: 12px; color: #636e72; margin: 3px 0 0;"></p>
+            </div>
+        </div>
+
         <input type="text" id="search-kamus" placeholder="Cari perkataan..." oninput="renderKamus()">
-        <div id="kamus-list" style="width: 100%; max-height: 60vh; overflow-y: auto; margin-bottom: 15px;"></div>
-        <button class="btn-main btn-alt" onclick="mulaMisi()">KEMBALI</button>
+
+        <!-- TUKAR KE GRID -->
+        <div id="kamus-list" style="width: 100%; max-height: 55vh; overflow-y: auto; margin-bottom: 15px;"></div>
+
     </div>
 
     <!-- SKRIN 7: ULANGKAJI (ARENA TERBUKA) -->
@@ -506,7 +574,11 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
                 <span class="rev-avatar" style="font-size: 20px;">🤖</span>
                 <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
             </div>
-            <div class="star-container">⭐ <span id="rev-stars">0</span></div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div class="star-container">⭐ <span id="rev-stars">0</span></div>
+                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+            </div>
         </div>
 
         <h1 class="brand" style="font-size: 24px;">🧠 ARENA ULANGKAJI</h1>
@@ -527,13 +599,12 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
 
         <!-- 3. SLOT JAWAPAN & PILIHAN -->
         <div class="rev-slot" id="rev-slot-box">KETIK JAWAPAN</div>
-        <div id="rev-options-container"></div>
+        <div id="rev-options-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;"></div>
 
         <div id="rev-result-text" style="margin:10px; font-weight:bold; min-height: 24px;"></div>
 
         <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN ➡️</button>
         
-        <button class="btn-main btn-alt" style="margin-top: 5px;" onclick="mulaMisi()">KEMBALI KE MENU</button>
     </div>
 
     <!-- MODAL VIDEO KAMUS (ketik kawasan gelap di luar kotak untuk tutup) -->
@@ -671,12 +742,13 @@ function initGame(isReturning = false) {
             // Update Mini Profile di Pusat Jaguh
             document.getElementById('mini-score').innerText = score;
             document.getElementById('mini-stars').innerText = stars;
-            document.getElementById('mini-level').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
+            document.getElementById('mini-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            document.getElementById('mini-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
 
             showPage('menu-page');
         }
 
-/* LOGIK GEDUNG KOSA KATA */
+/* LOGIK KOLEKSI KOSA KATA */
 function openKamus() {
     syncStats();
     showPage('kamus-page');
@@ -685,29 +757,74 @@ function openKamus() {
 
 function renderKamus() {
     const list = document.getElementById('kamus-list');
+    const statsEl = document.getElementById('kamus-stats-text');
     const search = document.getElementById('search-kamus').value.toLowerCase();
     list.innerHTML = "";
-    // Hanya tunjuk yang dah unlock (maxLevelReached)
+
     const unlocked = gameData.slice(0, maxLevelReached).sort((a,b) => a.word.localeCompare(b.word));
     const results = unlocked.filter(d => d.word.toLowerCase().includes(search));
 
-    if (!unlocked.length) { list.innerHTML = "<p>Gedung kosong. Jawab soalan dulu!</p>"; return; }
-    if (!results.length) { list.innerHTML = "<p>Tiada perkataan dijumpai 🔍</p>"; return; }
+    // Update Statistik dengan ayat yang lebih puitis
+    document.getElementById('kamus-stats-num').innerText = unlocked.length;
+    statsEl.innerText = unlocked.length
+        ? `Luar biasa, Pahlawan! Teruskan mengumpul kosa kata hebat. ✨`
+        : `Koleksi masih kosong. Jom mula misi! ⚔️`;
+
+    if (!unlocked.length) { list.innerHTML = "<p style='grid-column:1/-1'>Koleksi kosong. Jawab soalan dulu!</p>"; return; }
+    if (!results.length) { list.innerHTML = "<p style='grid-column:1/-1'>Tiada kosa kata dijumpai 🔍</p>"; return; }
 
     results.forEach(data => {
-        let div = document.createElement('div'); div.className = "kamus-item";
-        div.innerHTML = `<div class="kamus-word">${data.word}</div><p style="font-size:12px;">${data.h1 || 'Maksud belum tersedia.'}</p>`;
+        let div = document.createElement('div');
+        div.className = "kamus-item";
+        div.innerHTML = `
+            <div class="kamus-head">
+                <div class="kamus-word">${data.word}</div>
+            </div>
+            <p style="font-size:12px; color:#666; margin:5px 0;">${data.h1 || 'Maksud belum tersedia.'}</p>
+        `;
         if (data.vid) {
-            // Guna onclick JS (bukan dalam string HTML) supaya tanda ' dalam perkataan tak rosakkan butang
+            // Ikon video kecil di atas kanan, sebaris dengan perkataan
             let btn = document.createElement('button');
-            btn.className = "btn-main";
-            btn.style.cssText = "padding:8px; font-size:11px; width:auto; margin-top:5px;";
-            btn.innerText = "VIDEO 📺";
-            btn.onclick = () => playKamusVideo(data.vid, data.word);
-            div.appendChild(btn);
+            btn.className = "kamus-vid-btn";
+            btn.title = "Tonton video";
+            btn.innerText = "📺";
+            btn.onclick = () => toggleKamusVid(btn, data.vid);
+            div.querySelector('.kamus-head').appendChild(btn);
         }
         list.appendChild(div);
     });
+}
+
+function toggleKamusVid(btn, vidSrc) {
+    const list = document.getElementById('kamus-list');
+    const item = btn.closest('.kamus-item');
+    const existingPanel = list.querySelector('.kamus-video-panel');
+    const isAlreadyActive = item.classList.contains('active-vid');
+
+    // Reset: tutup video lain yang sedang terbuka
+    list.querySelectorAll('.kamus-item').forEach(i => {
+        i.classList.remove('active-vid');
+        const b = i.querySelector('.kamus-vid-btn');
+        if (b) b.innerText = "📺";
+    });
+    if (existingPanel) existingPanel.remove();
+    if (isAlreadyActive) return;
+
+    // Set Active
+    item.classList.add('active-vid');
+    btn.innerText = "✖️";
+
+    // Buat Panel Video (accordion terus bawah perkataan)
+    const panel = document.createElement('div');
+    panel.className = 'kamus-video-panel';
+    const video = document.createElement('video');
+    video.src = vidSrc; video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.muted = isMuted;
+    video.style.cssText = "width:100%; height:100%;";
+    panel.appendChild(video);
+
+    item.after(panel);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function playKamusVideo(src, word) {
@@ -728,6 +845,7 @@ function closeKamusVideo() {
 /* LOGIK ARENA ULANGKAJI */
 let currentRevAns = "";
 let revSolved = false;
+let wrongGuesses = []; // Jawapan salah yang dah diketik untuk soalan semasa
 function openUlangkaji() {
     syncStats();
     if (!gameData.length) { initGame(); return jaguhAlert("Data belum siap, cuba sekejap lagi"); }
@@ -751,6 +869,7 @@ function setupRevision() {
     const extraText = document.getElementById('rev-extra-text');
 
     revSolved = false;
+    wrongGuesses = []; // Reset setiap kali soalan baru bermula
     slot.innerText = "KETIK JAWAPAN";
     slot.style.background = "#f1f2f6";
     slot.style.color = "#6c5ce7";
@@ -786,7 +905,7 @@ function setupRevision() {
     // Sediakan pilihan jawapan
     let opts = [currentRevData.word];
     let tries = 0;
-    while (opts.length < 3 && tries < 200) {
+    while (opts.length < 4 && tries < 200) {
         tries++;
         let r = gameData[Math.floor(Math.random() * gameData.length)].word;
         if (!opts.some(o => o.toLowerCase() === r.toLowerCase())) opts.push(r);
@@ -798,39 +917,43 @@ function setupRevision() {
         b.className = "rev-option";
         b.innerText = o;
         b.onclick = () => {
-            if (revSolved) return;
-            slot.innerText = o.toUpperCase();
-            
-            if (o.trim().toLowerCase() === currentRevAns) {
-                // --- JAWAPAN BETUL ---
-                revSolved = true;
-                slot.style.background = "#2ed573";
-                slot.style.color = "#fff";
-                confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
-                
-                // Reward +2 Bintang
-                stars += 2; 
-                localStorage.setItem('jaguh_stars', stars);
-                document.getElementById('rev-stars').innerText = stars;
-                
-                resText.innerText = "TEPAT! +2 ⭐";
-                resText.style.color = "#2ed573";
-                nextBtn.style.display = "block";
-                if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
-            } else {
-                // --- JAWAPAN SALAH ---
-                slot.style.background = "#ff4757";
-                slot.style.color = "#fff";
-                
-                // Penalti -1 Bintang (Jangan bagi bawah 0)
-                stars = Math.max(0, stars - 1);
-                localStorage.setItem('jaguh_stars', stars);
-                document.getElementById('rev-stars').innerText = stars;
-                
-                resText.innerText = "SALAH! -1 ⭐ Cuba lagi 🙊";
-                resText.style.color = "#ff4757";
-                if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
-            }
+        if (revSolved) return;
+        slot.innerText = o.toUpperCase();
+
+        if (o.trim().toLowerCase() === currentRevAns) {
+        // --- JAWAPAN BETUL ---
+        revSolved = true;
+        slot.style.background = "#2ed573";
+        slot.style.color = "#fff";
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
+
+        stars += 2;
+        localStorage.setItem('jaguh_stars', stars);
+        document.getElementById('rev-stars').innerText = stars;
+
+        resText.innerText = "TEPAT! +2 ⭐";
+        resText.style.color = "#2ed573";
+        nextBtn.style.display = "block";
+        if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
+        } else {
+        // --- JAWAPAN SALAH ---
+        slot.style.background = "#ff4757";
+        slot.style.color = "#fff";
+
+        // LOGIK BARU: Hanya tolak bintang kalau belum pernah teka jawapan salah ni
+        if (!wrongGuesses.includes(o)) {
+        wrongGuesses.push(o); // Simpan jawapan salah ni
+        stars = Math.max(0, stars - 1);
+        localStorage.setItem('jaguh_stars', stars);
+        document.getElementById('rev-stars').innerText = stars;
+        resText.innerText = "SALAH! -1 ⭐ Cuba lagi 🙊";
+        } else {
+        resText.innerText = "Masih Salah! Cuba pilihan lain 🧐";
+        }
+
+        resText.style.color = "#ff4757";
+        if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
+        }
         };
         optBox.appendChild(b);
     });
@@ -1095,6 +1218,8 @@ function checkAnswer() {
             
             const v = document.getElementById('game-video');
             if (id !== 'game-page' && v) v.pause();
+            // Tutup video Koleksi bila keluar halaman (elak bunyi main di belakang)
+            if (id !== 'kamus-page') document.querySelectorAll('.kamus-video-panel').forEach(pn => pn.remove());
             
             const target = document.getElementById(id); 
             if(target) target.style.display = 'flex';
@@ -1107,7 +1232,8 @@ function checkAnswer() {
             syncStats();
             document.getElementById('dash-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
             document.getElementById('dash-avatar').innerText = localStorage.getItem('jaguh_avatar') || "🤖";
-            document.getElementById('dash-level').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
+            document.getElementById('dash-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            document.getElementById('dash-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
             document.getElementById('dash-score-display').innerText = score;
             document.getElementById('dash-stars-display').innerText = stars; // Papar bintang kat profile
             const levelIdx = Math.min(Math.floor(maxLevelReached / 50), ranks.length - 1);
@@ -1233,9 +1359,11 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, pendingAdvance = false;
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, pendingAdvance = false;
         function openSettings() {
             settingsFromGame = document.getElementById('game-page').style.display === 'flex';
+            settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
+            settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
             // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
             if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
             showPage('settings-page');
@@ -1251,10 +1379,22 @@ function toggleMeaning(el) {
                 }
                 return;
             }
+            if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
+            // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
+            if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
             if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
         }
-        function continueGame() { showPage('game-page'); }
-        function showQuitPage() { showPage('quit-page'); }
+        // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
+        function holdNextLevel() { if (nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; } }
+        function releaseNextLevel() {
+            if (!pendingAdvance) return;
+            pendingAdvance = false;
+            currentLevel++;
+            if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
+        }
+        function showQuitPage() { holdNextLevel(); showPage('quit-page'); }
+        function continueGame() { showPage('game-page'); releaseNextLevel(); }
+        function quitToHub() { pendingAdvance = false; mulaMisi(); }
         function openResetModal() { document.getElementById('reset-modal').style.display = 'flex'; }
         function closeResetModal() { document.getElementById('reset-modal').style.display = 'none'; }
         function confirmReset() {
