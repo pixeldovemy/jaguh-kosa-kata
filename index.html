@@ -184,8 +184,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     border-radius: 25px; 
     font-weight: 600; 
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    display: none; 
-    z-index: 10000; 
+    display: none;
+    z-index: 40000; /* v9.4.0: atas semua modal (termasuk PIN 30000) */
     animation: popDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     min-width: 280px;
     border: 3px solid #ffffff;
@@ -343,6 +343,19 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 .msg-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
 .msg-text { font-size: 15px; color: #2d3436; margin-top: 2px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
 #parent-reward-msg:focus { border-color: #6c5ce7; }
+
+/* v9.4.0: RALAT PIN */
+#pin-error {
+    display: none; width: 80%; background: #fff5f5; border: 2px solid #ff4757; color: #ff4757;
+    border-radius: 15px; padding: 10px 12px; font-size: 13px; font-weight: 600;
+    margin: -5px auto 15px; line-height: 1.4; animation: slideDown 0.3s ease-out;
+}
+#parent-pin-input.pin-wrong { border-color: #ff4757; background: #fff5f5; animation: shake 0.4s; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
 .msg-from { font-size: 11px; color: #a29bfe; margin-top: 6px; font-style: italic; }
 .msg-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
 .msg-type-btn {
@@ -676,6 +689,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <h1 class="brand" style="font-size:24px;">KAWALAN IBU BAPA</h1>
             <p style="font-size:13px; color:#666;">Masukkan 4 digit PIN untuk akses laporan.</p>
             <input type="password" id="parent-pin-input" maxlength="4" inputmode="numeric" placeholder="****" style="font-size:32px; letter-spacing:15px; width:60%;">
+            <div id="pin-error"></div>
             <p style="font-size:10px; color:#aaa; margin-top:-5px;">PIN asal: 1234 (sila tukar selepas masuk)</p>
             <button class="btn-main" onclick="checkParentPIN()">MASUK 🔓</button>
             <button class="btn-main btn-alt" onclick="closeParentPIN()">KEMBALI</button>
@@ -796,24 +810,86 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         function getParentPIN() { return localStorage.getItem('jaguh_parent_pin') || "1234"; }
 
+        // v9.4.0: Had cubaan PIN — 5 kali salah, kunci 30 saat
+        const PIN_MAX_TRIES = 5, PIN_LOCK_SEC = 30;
+        let pinWrongCount = 0, pinLockUntil = 0, pinLockTimer = null;
+
+        function showPinError(msg) {
+            const err = document.getElementById('pin-error');
+            err.innerHTML = msg;
+            err.style.display = 'block';
+        }
+        function clearPinError() {
+            document.getElementById('pin-error').style.display = 'none';
+            document.getElementById('parent-pin-input').classList.remove('pin-wrong');
+        }
+
         function openParentPIN() {
-            document.getElementById('parent-pin-input').value = "";
+            const input = document.getElementById('parent-pin-input');
+            input.value = "";
+            clearPinError();
             document.getElementById('parent-pin-modal').style.display = 'flex';
-            setTimeout(() => document.getElementById('parent-pin-input').focus(), 100);
+            if (Date.now() < pinLockUntil) startPinLockCountdown();
+            else setTimeout(() => input.focus(), 100);
         }
         function closeParentPIN() {
+            clearPinError();
             document.getElementById('parent-pin-modal').style.display = 'none';
+        }
+
+        function startPinLockCountdown() {
+            const input = document.getElementById('parent-pin-input');
+            input.disabled = true;
+            clearInterval(pinLockTimer);
+            const tick = () => {
+                const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
+                if (left <= 0) {
+                    clearInterval(pinLockTimer);
+                    input.disabled = false;
+                    pinWrongCount = 0;
+                    clearPinError();
+                    input.focus();
+                    return;
+                }
+                showPinError(`🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`);
+            };
+            tick();
+            pinLockTimer = setInterval(tick, 1000);
         }
 
         function checkParentPIN() {
             const input = document.getElementById('parent-pin-input');
+            if (Date.now() < pinLockUntil) return startPinLockCountdown();
+
+            if (!input.value) { showPinError("⚠️ Sila masukkan PIN dahulu."); return; }
+            if (input.value.length < 4) {
+                showPinError("⚠️ PIN mesti 4 digit.");
+                input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong');
+                return;
+            }
+
             if (input.value === getParentPIN()) {
+                pinWrongCount = 0;
                 input.value = "";
+                clearPinError();
                 renderParentStats();
                 showPage('parent-page');
+                return;
+            }
+
+            // PIN salah
+            pinWrongCount++;
+            input.value = "";
+            input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong'); // ulang animasi goncang
+            if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
+
+            if (pinWrongCount >= PIN_MAX_TRIES) {
+                pinLockUntil = Date.now() + PIN_LOCK_SEC * 1000;
+                startPinLockCountdown();
             } else {
-                jaguhAlert("PIN Salah! Cuba lagi.");
-                input.value = "";
+                const left = PIN_MAX_TRIES - pinWrongCount;
+                showPinError(`❌ PIN salah! Cuba lagi.<br><small style="font-weight:400;">Baki cubaan: ${left}</small>`);
+                input.focus();
             }
         }
 
@@ -1726,6 +1802,7 @@ function toggleMeaning(el) {
         }
         document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAnswer(); });
         document.getElementById('parent-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkParentPIN(); });
+        document.getElementById('parent-pin-input').addEventListener('input', () => { if (Date.now() >= pinLockUntil) clearPinError(); });
 
         document.addEventListener("visibilitychange", function() {
             const v = document.getElementById('game-video');
