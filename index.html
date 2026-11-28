@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.0.0
+VERSION: 8.1.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -333,6 +333,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin</span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
+        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="showPage('menu-page')">KEMBALI KE PUSAT JAGUH</button>
         <button class="btn-main btn-alt" onclick="openResetModal()">RESET DATA</button>
     </div>
 
@@ -356,7 +357,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 </div>
 <div style="display: flex; align-items: center; gap: 8px;">
 <div style="background: #ffd32a; padding: 6px 15px; border-radius: 15px; font-weight: bold; font-size: 14px;" id="score-container">💰 <span id="score">0</span></div>
-<button onclick="showQuitPage()" style="background: #ff4757; color: white; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: bold;">✕</button>
+<button onclick="cancelNextLevel(); showPage('menu-page')" style="background: #6c5ce7; color: white; border: none; border-radius: 12px; padding: 5px 10px; cursor: pointer; font-weight: bold; font-size: 16px;">🏠 MENU</button>
 </div>
 </div>
 
