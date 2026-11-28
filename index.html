@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.4.0
+VERSION: 8.5.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -261,6 +261,16 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
     background: rgba(0,0,0,0.9); z-index: 20000; justify-content: center; align-items: center; padding: 20px;
 }
+/* Warna khas untuk Bintang */
+.star-container {
+    background: #fffae5;
+    color: #f1c40f;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 13px;
+    border: 1px solid #f1c40f;
+}
     </style>
 </head>
 <body>
@@ -328,9 +338,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="avatar-circle" id="dash-avatar">🤖</div>
         <div class="player-name-big" id="dash-name">Pemain</div>
         <div id="dash-gelaran" class="rank-badge">PELAJAR TEKUN 🎓</div>
-        <div class="stats-grid">
-            <div class="stat-card"><span class="stat-value" id="dash-level">1</span><span class="stat-label">Soalan</span></div>
-            <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin</span></div>
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card"><span class="stat-value" id="dash-level">1</span><span class="stat-label">Level</span></div>
+            <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin 💰</span></div>
+            <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
         <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="showPage('menu-page')">KEMBALI KE PUSAT JAGUH</button>
@@ -440,7 +451,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.4.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.5.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -471,7 +482,16 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
 
     <!-- SKRIN 7: ULANGKAJI (ARENA TERBUKA) -->
     <div id="ulangkaji-page" class="container">
-        <h1 class="brand">🧠 ARENA ULANGKAJI</h1>
+        <!-- TOP BAR ULANGKAJI -->
+        <div style="width:100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="rev-avatar" style="font-size: 20px;">🤖</span>
+                <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
+            </div>
+            <div class="star-container">⭐ <span id="rev-stars">0</span></div>
+        </div>
+
+        <h1 class="brand" style="font-size: 24px;">🧠 ARENA ULANGKAJI</h1>
 
         <!-- 1. KOTAK SOALAN UTAMA -->
         <div style="background: #ffffff; padding: 15px; border-radius: 20px; border: 3px solid #6c5ce7; margin-bottom: 10px; width: 100%; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.1);">
@@ -527,7 +547,7 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
                 alertBox.style.display = 'none';
             }, 2500);
         }
-        let score = 0, currentLevel = 0, maxLevelReached = 0, chosenAvatar = "🤖", activeTab = 'q', isMuted = false;
+        let score = 0, stars = 0, currentLevel = 0, maxLevelReached = 0, chosenAvatar = "🤖", activeTab = 'q', isMuted = false;
         let gameData = [];
         let nextLevelTimer = null; // Timer pindah ke soalan seterusnya
         function cancelNextLevel() { clearTimeout(nextLevelTimer); nextLevelTimer = null; }
@@ -679,6 +699,11 @@ function openUlangkaji() {
 let currentRevData = null; // Simpan data soalan semasa
 
 function setupRevision() {
+    syncStats(); // Pastikan stats paling latest
+    document.querySelector('.rev-avatar').innerText = localStorage.getItem('jaguh_avatar') || "🤖";
+    document.querySelector('.rev-player-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
+    document.getElementById('rev-stars').innerText = stars;
+
     const slot = document.getElementById('rev-slot-box');
     const optBox = document.getElementById('rev-options-container');
     const nextBtn = document.getElementById('btn-next-rev');
@@ -692,35 +717,33 @@ function setupRevision() {
     nextBtn.style.display = "none";
     resText.innerText = "";
 
-    // 1. Pilih data rawak daripada level yang sudah dicapai
     currentRevData = gameData[Math.floor(Math.random() * Math.min(maxLevelReached || 1, gameData.length))];
     currentRevAns = currentRevData.word.trim().toLowerCase();
 
-    // 2. Pilih Situasi Utama (Rawak antara Ayat Contoh atau Maksud)
+    // Pilih Situasi Utama
     const situations = [];
     if (currentRevData.example) situations.push("example");
     if (currentRevData.h1) situations.push("h1");
-    
     let mainChoice = situations.length ? situations[Math.floor(Math.random() * situations.length)] : "q";
     
     let questionDisplay = currentRevData.q || "Pilih perkataan yang betul!";
     if (mainChoice === "example") questionDisplay = currentRevData.example.replace(/_+/g, "_______");
     if (mainChoice === "h1") questionDisplay = currentRevData.h1;
-    
     document.getElementById('rev-question').innerText = questionDisplay;
 
-    // 3. Paparkan Klu & Situasi Lain secara automatik
+    // --- FIX: BUANG PERKATAAN 'SITUASI LAIN' ---
     let otherHints = [];
     if (currentRevData.h1 && mainChoice !== "h1") otherHints.push(`• ${currentRevData.h1}`);
     if (currentRevData.h2) otherHints.push(`• ${currentRevData.h2}`);
-    if (currentRevData.example && mainChoice !== "example") otherHints.push(`• Situasi lain: ${currentRevData.example.replace(/_+/g, "______")}`);
+    if (currentRevData.example && mainChoice !== "example") {
+        // Terus paparkan ayat tanpa perkataan 'Situasi lain'
+        otherHints.push(`• ${currentRevData.example.replace(/_+/g, "______")}`);
+    }
     
-    // Jika tiada klu lain, beri klu jumlah huruf
     if (otherHints.length === 0) otherHints.push(`• Perkataan ini mempunyai ${currentRevData.word.trim().length} huruf.`);
-    
     extraText.innerText = otherHints.join("\n");
 
-    // 4. Sediakan pilihan jawapan
+    // Sediakan pilihan jawapan
     let opts = [currentRevData.word];
     let tries = 0;
     while (opts.length < 3 && tries < 200) {
@@ -737,18 +760,24 @@ function setupRevision() {
         b.onclick = () => {
             if (revSolved) return;
             slot.innerText = o.toUpperCase();
-            slot.style.color = "#fff";
-
             if (o.trim().toLowerCase() === currentRevAns) {
                 revSolved = true;
                 slot.style.background = "#2ed573";
+                slot.style.color = "#fff";
                 confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
-                resText.innerText = "TEPAT SEKALI! 🎉";
+                
+                // --- FIX: REWARD BINTANG ---
+                stars += 1; 
+                localStorage.setItem('jaguh_stars', stars);
+                document.getElementById('rev-stars').innerText = stars;
+                
+                resText.innerText = "TEPAT! +1 ⭐";
                 resText.style.color = "#2ed573";
                 nextBtn.style.display = "block";
                 if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
             } else {
                 slot.style.background = "#ff4757";
+                slot.style.color = "#fff";
                 resText.innerText = "SALAH! Cuba lagi 🙊";
                 resText.style.color = "#ff4757";
                 if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
@@ -760,6 +789,7 @@ function setupRevision() {
         function syncStats() {
             maxLevelReached = parseInt(localStorage.getItem('jaguh_max')) || 0;
             score = parseInt(localStorage.getItem('jaguh_score')) || 0;
+            stars = parseInt(localStorage.getItem('jaguh_stars')) || 0; // Ambil data bintang
         }
 
         function toggleSound() { 
@@ -1025,6 +1055,7 @@ function checkAnswer() {
             document.getElementById('dash-avatar').innerText = localStorage.getItem('jaguh_avatar') || "🤖";
             document.getElementById('dash-level').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
             document.getElementById('dash-score-display').innerText = score;
+            document.getElementById('dash-stars-display').innerText = stars; // Papar bintang kat profile
             const levelIdx = Math.min(Math.floor(maxLevelReached / 50), ranks.length - 1);
             document.getElementById('dash-gelaran').innerText = ranks[levelIdx].title;
             showPage('dashboard-page'); 
