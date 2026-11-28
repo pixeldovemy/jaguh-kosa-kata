@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.1.0
+VERSION: 8.2.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -355,9 +355,11 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <span id="game-avatar" style="font-size: 24px;">🤖</span>
 <span id="game-name" style="font-weight:600; font-size:16px;">Pemain</span>
 </div>
-<div style="display: flex; align-items: center; gap: 8px;">
-<div style="background: #ffd32a; padding: 6px 15px; border-radius: 15px; font-weight: bold; font-size: 14px;" id="score-container">💰 <span id="score">0</span></div>
-<button onclick="cancelNextLevel(); showPage('menu-page')" style="background: #6c5ce7; color: white; border: none; border-radius: 12px; padding: 5px 10px; cursor: pointer; font-weight: bold; font-size: 16px;">🏠 MENU</button>
+<div style="display: flex; align-items: center; gap: 6px;">
+<div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container">💰 <span id="score">0</span></div>
+<!-- IKON SETTING DITAMBAH SEMULA -->
+<button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
+<button onclick="cancelNextLevel(); showPage('menu-page')" style="background: #6c5ce7; color: white; border: none; border-radius: 12px; padding: 7px 10px; cursor: pointer; font-weight: bold; font-size: 14px;">🏠</button>
 </div>
 </div>
 
@@ -1089,8 +1091,27 @@ function toggleMeaning(el) {
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
         
-        function openSettings() { showPage('settings-page'); }
-        function closeSettings() { if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page'); }
+        // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
+        let settingsFromGame = false, pendingAdvance = false;
+        function openSettings() {
+            settingsFromGame = document.getElementById('game-page').style.display === 'flex';
+            // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
+            if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
+            showPage('settings-page');
+        }
+        function closeSettings() {
+            if (settingsFromGame) {
+                settingsFromGame = false;
+                showPage('game-page');
+                if (pendingAdvance) {
+                    pendingAdvance = false;
+                    currentLevel++;
+                    if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
+                }
+                return;
+            }
+            if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
+        }
         function continueGame() { showPage('game-page'); }
         function showQuitPage() { showPage('quit-page'); }
         function openResetModal() { document.getElementById('reset-modal').style.display = 'flex'; }
