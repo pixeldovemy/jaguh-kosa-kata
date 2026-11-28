@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.7.0
+VERSION: 9.8.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -364,6 +364,20 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 }
 .msg-type-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
 .msg-type-btn.active { border-color: #6c5ce7; background: #eeebff; color: #6c5ce7; }
+/* v9.8.0: IKON GAMBAR (Images/Icons/) - SAIZ DIBESARKAN */
+.ico { width: 1.9em; height: 1.9em; object-fit: contain; vertical-align: middle; display: inline-block; margin: -0.3em 0; }
+.btn-gear, .btn-home { padding: 0; }
+.btn-gear img, .btn-home img { width: 88%; height: 88%; object-fit: contain; display: block; margin: auto; }
+.btn-home { display: flex; align-items: center; justify-content: center; }
+.hero-badge { display: flex; align-items: center; justify-content: center; }
+.hero-badge img { width: 92%; height: 92%; object-fit: contain; }
+.streak-dot.bonus { width: 32px; height: 32px; }
+.streak-dot.bonus img { width: 100%; height: 100%; object-fit: contain; }
+.msg-icon img { width: 90%; height: 90%; object-fit: contain; }
+.msg-type-btn span img { width: 32px; height: 32px; object-fit: contain; }
+.stat-label .ico { width: 20px; height: 20px; margin: -4px 0 0; }
+#score-container .ico, .star-container .ico { width: 24px; height: 24px; }
+
 /* v9.6.0: AVATAR GAMBAR */
 #avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 18px; width: 100%; }
 .avatar-item {
@@ -420,7 +434,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <div id="welcome-page" class="container" style="display: none;">
         <div id="welcome-hero-area" style="width: 100%; margin-bottom: 20px;">
             <!-- Nanti kita letak gambar Hero hasil Image Generator kat sini -->
-            <div style="font-size: 80px;">🏆</div> 
+            <div><img src="Images/Icons/trofi.png" alt="Trofi" style="width:110px; height:110px; object-fit:contain;"></div> 
         </div>
         <h1 class="brand">SELAMAT DATANG, PAHLAWAN!</h1>
         <p style="color: #636e72; font-size: 15px; line-height: 1.6; padding: 0 10px;">
@@ -436,11 +450,11 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
     <div id="menu-page" class="container">
         <div style="width: 100%; display: flex; justify-content: flex-end;">
-            <button class="btn-gear" onclick="openSettings()">⚙️</button>
+            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
         </div>
         <!-- v9.4.0: TAJUK UTAMA LAMAN UTAMA -->
         <div class="hero-title-wrap">
-            <div class="hero-badge">🏆</div>
+            <div class="hero-badge"><img src="Images/Icons/trofi.png" alt=""></div>
             <h1 class="hero-title">JAGUH<br><span>KOSA KATA</span></h1>
             <p class="hero-sub">Permainan Interaktif Memperkasa Bahasa Melayu</p>
         </div>
@@ -452,7 +466,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
         <div id="reward-banner">
-            <div class="msg-icon" id="msg-icon">🎁</div>
+            <div class="msg-icon" id="msg-icon"></div>
             <div style="flex:1; min-width:0;">
                 <div class="msg-label" id="msg-label">Ganjaran</div>
                 <div class="msg-text" id="reward-banner-text"></div>
@@ -472,11 +486,11 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div style="font-size: 10px; color: #6c5ce7; font-weight: bold; text-transform: uppercase; margin-bottom: 10px;">Status Pahlawan:</div>
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
         <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;">💰 <span id="mini-score">0</span></div>
+        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="mini-score">0</span></div>
         <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">KOIN</small>
         </div>
         <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;">⭐ <span id="mini-stars">0</span></div>
+        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="mini-stars">0</span></div>
         <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">BINTANG</small>
         </div>
         <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
@@ -506,7 +520,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <!-- 2. DASHBOARD -->
     <div id="dashboard-page" class="container">
         <div style="width: 100%; display: flex; justify-content: flex-end;">
-            <button class="btn-gear" onclick="openSettings()">⚙️</button>
+            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
         </div>
         <h1 class="brand" style="margin-top: -10px;">PROFIL JAGUH</h1>
         <div class="avatar-circle" id="dash-avatar"></div>
@@ -515,8 +529,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
         <div class="stat-card"><span class="stat-value" id="dash-level-num">1</span><span class="stat-label">Level</span></div>
         <div class="stat-card"><span class="stat-value" id="dash-soalan">1</span><span class="stat-label">Soalan</span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin 💰</span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin <img src="Images/Icons/koin.png" class="ico" alt=""></span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang <img src="Images/Icons/bintang.png" class="ico" alt=""></span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
         <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE LAMAN UTAMA</button>
@@ -528,7 +542,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <button onclick="showDashboard()" style="background:none; border:none; color:#6c5ce7; font-weight:bold; cursor:pointer; font-size:16px;">← PROFIL</button>
             <h1 class="brand" style="margin:0; font-size:20px; width:auto;">PETA LEVEL</h1>
-            <button class="btn-gear" onclick="openSettings()">⚙️</button>
+            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
         </div>
         <div id="map-area"></div>
         <button class="btn-main btn-alt" onclick="showDashboard()">KEMBALI</button>
@@ -542,10 +556,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <span id="game-name" style="font-weight:600; font-size:16px;">Pemain</span>
 </div>
 <div style="display: flex; align-items: center; gap: 6px;">
-<div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container">💰 <span id="score">0</span></div>
+<div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="score">0</span></div>
 <!-- IKON SETTING DITAMBAH SEMULA -->
-<button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-<button class="btn-home" onclick="showQuitPage()" title="Laman Utama">🏠</button>
+<button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+<button class="btn-home" onclick="showQuitPage()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
 </div>
 </div>
 
@@ -562,7 +576,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <div class="streak-dot"></div>
     <div class="streak-dot"></div>
     <div class="streak-dot"></div>
-    <div class="streak-dot bonus" title="Bonus Ganjaran!">🎁</div>
+    <div class="streak-dot bonus" title="Bonus Ganjaran!"><img src="Images/Icons/hadiah.png" alt=""></div>
 </div>
 <div id="streak-msg" style="font-size: 10px; color: #6c5ce7; font-weight: bold; margin-top: -15px; margin-bottom: 15px;">STREAK BIJAKSANA: 0/5</div>
 
@@ -591,7 +605,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
 <!-- 2. BUTANG BELI KLU -->
 <button id="btn-buy-hint" onclick="buyHint()" style="background: #f1c40f; color: #000; border: none; border-radius: 15px; padding: 10px; font-weight: bold; font-size: 12px; cursor: pointer; margin-bottom: 10px; width: 80%; box-shadow: 0 4px 0 #d35400;">
-💡 BELI KLU (💰4)
+💡 BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin">4)
 </button>
 
 <!-- 3. BUTANG HANTAR -->
@@ -627,7 +641,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.7.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -655,8 +669,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
+                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
             </div>
         </div>
 
@@ -685,9 +699,9 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <div class="star-container">⭐ <span id="rev-stars">0</span></div>
-                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
+                <div class="star-container"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="rev-stars">0</span></div>
+                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
             </div>
         </div>
 
@@ -801,7 +815,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <b style="font-size:13px; color:#2d3436;">💌 MESEJ UNTUK ANAK:</b>
             <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Laman Utama. Pilih jenis mesej:</p>
             <div class="msg-type-grid">
-                <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span>🎁</span>Ganjaran</button>
+                <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span><img src="Images/Icons/hadiah.png" alt=""></span>Ganjaran</button>
                 <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span>✉️</span>Pesanan</button>
                 <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span>❤️</span>Motivasi</button>
             </div>
@@ -1095,7 +1109,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         // Jenis mesej: ikon, label, warna & contoh
         const MSG_TYPES = {
-            gift:  { icon: "🎁", label: "Ganjaran",      color: "#e17055", bg: "#ffeee8", hint: "Contoh: Jom makan KFC!" },
+            gift:  { icon: "🎁", img: "hadiah", label: "Ganjaran",      color: "#e17055", bg: "#ffeee8", hint: "Contoh: Jom makan KFC!" },
             mail:  { icon: "✉️", label: "Pesanan",       color: "#0984e3", bg: "#e6f1fb", hint: "Contoh: Sila praktis 30 minit / Mula latihan pukul 4pm" },
             heart: { icon: "❤️", label: "Kata Motivasi", color: "#e84393", bg: "#fdeaf3", hint: "Contoh: Syabas, teruskan usaha!" }
         };
@@ -1156,7 +1170,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 const t = MSG_TYPES[localStorage.getItem('jaguh_msg_type')] || MSG_TYPES.gift;
                 const from = localStorage.getItem('jaguh_msg_from');
                 const icon = document.getElementById('msg-icon');
-                icon.innerText = t.icon;
+                if (t.img) icon.innerHTML = `<img src="Images/Icons/${t.img}.png" alt="">`;
+                else icon.innerText = t.icon;
                 icon.style.background = t.bg;
                 icon.style.border = `2px solid ${t.color}`;
                 const label = document.getElementById('msg-label');
