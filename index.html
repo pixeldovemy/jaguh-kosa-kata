@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.2.0
+VERSION: 8.3.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -440,7 +440,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">6.0.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.2.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -472,12 +472,30 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
     <!-- SKRIN 7: ULANGKAJI (TAP TO MATCH) -->
     <div id="ulangkaji-page" class="container">
         <h1 class="brand">🧠 ARENA ULANGKAJI</h1>
-        <p id="rev-question" style="line-height:1.5;"></p>
+
+        <!-- Ruang Situasi Utama -->
+        <div style="background: #fff; padding: 15px; border-radius: 20px; border: 2px dashed #6c5ce7; margin-bottom: 10px; width: 100%;">
+            <small style="color: #a29bfe; font-weight: bold;">SITUASI / AYAT:</small>
+            <p id="rev-question" style="line-height:1.5; font-size: 16px; margin: 10px 0; font-weight: 600;"></p>
+        </div>
+
+        <!-- Ruang Klu/Situasi Tambahan (Baru) -->
+        <div id="rev-extra-clue" style="display:none; background: #eeebff; padding: 10px; border-radius: 15px; margin-bottom: 15px; font-size: 13px; color: #6c5ce7; border-left: 5px solid #6c5ce7; text-align: left; width: 100%;">
+            <small>💡 <b>Klu Tambahan:</b></small>
+            <div id="rev-extra-text" style="white-space: pre-line;"></div>
+        </div>
+
         <div class="rev-slot" id="rev-slot-box">KETIK JAWAPAN</div>
         <div id="rev-options-container"></div>
+
         <div id="rev-result-text" style="margin:10px; font-weight:bold;"></div>
-        <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN ➡️</button>
-        <button class="btn-main btn-alt" onclick="showPage('menu-page')">KEMBALI KE MENU</button>
+
+        <div style="display: flex; gap: 10px; width: 100%;">
+            <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN ➡️</button>
+            <button id="btn-show-hint-rev" class="btn-main" style="background: #fdcb6e; box-shadow: 0 8px 0 #e17055; font-size: 14px;" onclick="showRevHint()">NAK KLU? (FREE)</button>
+        </div>
+
+        <button class="btn-main btn-alt" style="margin-top: 15px;" onclick="showPage('menu-page')">KEMBALI KE MENU</button>
     </div>
 
     <!-- MODAL VIDEO KAMUS (ketik kawasan gelap di luar kotak untuk tutup) -->
@@ -658,50 +676,99 @@ function openUlangkaji() {
     setupRevision();
 }
 
+let currentRevData = null; // Simpan data soalan semasa
+let currentRevMain = "";   // Situasi yang sedang dipaparkan sebagai soalan
+
 function setupRevision() {
     const slot = document.getElementById('rev-slot-box');
     const optBox = document.getElementById('rev-options-container');
     const nextBtn = document.getElementById('btn-next-rev');
+    const hintBtn = document.getElementById('btn-show-hint-rev');
     const resText = document.getElementById('rev-result-text');
+    const extraClueBox = document.getElementById('rev-extra-clue');
+
     revSolved = false;
-    slot.innerText = "KETIK JAWAPAN"; slot.style.background = "#f1f2f6"; slot.style.color = "#6c5ce7";
-    nextBtn.style.display = "none"; resText.innerText = "";
+    extraClueBox.style.display = "none"; // Reset klu tambahan
+    slot.innerText = "KETIK JAWAPAN";
+    slot.style.background = "#f1f2f6";
+    slot.style.color = "#6c5ce7";
+    nextBtn.style.display = "none";
+    hintBtn.style.display = "block";
+    resText.innerText = "";
 
-    let data = gameData[Math.floor(Math.random() * Math.min(maxLevelReached, gameData.length))];
-    currentRevAns = data.word.trim().toLowerCase();
-    document.getElementById('rev-question').innerText = data.example
-        ? data.example.replace(/_+/g, "_______")
-        : (data.h1 || data.q || "Pilih perkataan yang betul!");
+    // Pilih data rawak
+    currentRevData = gameData[Math.floor(Math.random() * Math.min(maxLevelReached, gameData.length))];
+    currentRevAns = currentRevData.word.trim().toLowerCase();
 
-    // 3 pilihan tak berulang (ada had cubaan supaya tak loop selamanya)
-    let opts = [data.word];
+    // Logik Pilih Situasi Secara Rawak (Ayat contoh ATAU Maksud)
+    const situations = [];
+    if (currentRevData.example) situations.push("example");
+    if (currentRevData.h1) situations.push("h1");
+
+    // Pilih satu secara rawak untuk dipaparkan sebagai soalan
+    currentRevMain = situations.length ? situations[Math.floor(Math.random() * situations.length)] : "";
+    let mainText = currentRevData.q || "Pilih perkataan yang betul!";
+    if (currentRevMain === "example") mainText = currentRevData.example.replace(/_+/g, "_______");
+    if (currentRevMain === "h1") mainText = currentRevData.h1;
+    document.getElementById('rev-question').innerText = mainText;
+
+    // Sediakan pilihan jawapan (1 betul, 2 salah)
+    let opts = [currentRevData.word];
     let tries = 0;
     while (opts.length < 3 && tries < 200) {
         tries++;
         let r = gameData[Math.floor(Math.random() * gameData.length)].word;
         if (!opts.some(o => o.toLowerCase() === r.toLowerCase())) opts.push(r);
     }
+
     optBox.innerHTML = "";
     opts.sort(() => Math.random() - 0.5).forEach(o => {
-        let b = document.createElement('div'); b.className = "rev-option";
+        let b = document.createElement('div');
+        b.className = "rev-option";
         b.innerText = o;
         b.onclick = () => {
             if (revSolved) return;
-            slot.innerText = o.toUpperCase(); slot.style.color = "#fff";
+            slot.innerText = o.toUpperCase();
+            slot.style.color = "#fff";
+
             if (o.trim().toLowerCase() === currentRevAns) {
                 revSolved = true;
-                slot.style.background = "#2ed573"; confetti();
-                resText.innerText = "TEPAT SEKALI! 🎉"; resText.style.color = "#2ed573";
+                slot.style.background = "#2ed573";
+                confetti();
+                resText.innerText = "TEPAT SEKALI! 🎉";
+                resText.style.color = "#2ed573";
                 nextBtn.style.display = "block";
+                hintBtn.style.display = "none";
                 if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
             } else {
                 slot.style.background = "#ff4757";
-                resText.innerText = "SALAH! Cuba lagi 🙊"; resText.style.color = "#ff4757";
+                resText.innerText = "SALAH! Cuba lagi 🙊";
+                resText.style.color = "#ff4757";
                 if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
             }
         };
         optBox.appendChild(b);
     });
+}
+
+// Fungsi baru untuk tunjuk Situasi Lain / Klu
+function showRevHint() {
+    if (!currentRevData) return;
+    const extraClueBox = document.getElementById('rev-extra-clue');
+    const extraText = document.getElementById('rev-extra-text');
+
+    // Paparkan klu yang BELUM ditunjuk sebagai soalan (elak ulang ayat yang sama)
+    let hints = [];
+    if (currentRevData.h1 && currentRevMain !== "h1") hints.push(`• ${currentRevData.h1}`);
+    if (currentRevData.h2) hints.push(`• ${currentRevData.h2}`);
+    if (currentRevData.example && currentRevMain !== "example") hints.push(`• Contoh: ${currentRevData.example.replace(/_+/g, "______")}`);
+    if (!hints.length) hints.push(`• Perkataan ini ada ${currentRevData.word.trim().length} huruf.`);
+
+    extraText.innerText = hints.join("\n");
+    extraClueBox.style.display = "block";
+
+    // Sorok butang klu lepas tekan
+    document.getElementById('btn-show-hint-rev').style.display = "none";
 }
         function syncStats() {
             maxLevelReached = parseInt(localStorage.getItem('jaguh_max')) || 0;
