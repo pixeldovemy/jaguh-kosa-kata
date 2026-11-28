@@ -345,7 +345,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 #parent-reward-msg:focus { border-color: #6c5ce7; }
 
 /* v9.4.0: RALAT PIN */
-#pin-error {
+#pin-error, .pin-msg-box {
     display: none; width: 80%; background: #fff5f5; border: 2px solid #ff4757; color: #ff4757;
     border-radius: 15px; padding: 10px 12px; font-size: 13px; font-weight: 600;
     margin: -5px auto 15px; line-height: 1.4; animation: slideDown 0.3s ease-out;
@@ -693,6 +693,37 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <p style="font-size:10px; color:#aaa; margin-top:-5px;">PIN asal: 1234 (sila tukar selepas masuk)</p>
             <button class="btn-main" onclick="checkParentPIN()">MASUK 🔓</button>
             <button class="btn-main btn-alt" onclick="closeParentPIN()">KEMBALI</button>
+            <div class="parent-link" style="margin-top:0;" onclick="openForgotPIN()">Lupa PIN?</div>
+        </div>
+    </div>
+
+    <!-- v9.4.0: MODAL LUPA PIN (SOALAN KESELAMATAN) -->
+    <div id="parent-forgot-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30001; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
+        <div class="container" style="display:flex; border-color:#6c5ce7;">
+            <div style="font-size: 50px; margin-bottom: 5px;">🔑</div>
+            <h1 class="brand" style="font-size:24px;">LUPA PIN</h1>
+
+            <!-- Kalau soalan keselamatan SUDAH ditetapkan -->
+            <div id="forgot-has-q" style="width:100%; display:none; flex-direction:column; align-items:center;">
+                <p style="font-size:13px; color:#666; margin-top:0;">Jawab soalan keselamatan anda:</p>
+                <div style="background:#eeebff; border-radius:20px; padding:14px; width:100%; margin-bottom:15px; text-align:left;">
+                    <small style="font-size:10px; color:#6c5ce7; font-weight:bold;">SOALAN:</small>
+                    <div id="forgot-question" style="font-size:15px; color:#2d3436; font-weight:600; margin-top:3px; word-break:break-word;"></div>
+                </div>
+                <input type="text" id="forgot-answer" placeholder="Jawapan anda..." autocomplete="off" style="font-size:16px;">
+                <div id="forgot-error" class="pin-msg-box"></div>
+                <button class="btn-main" onclick="checkForgotAnswer()">SAHKAN ✅</button>
+            </div>
+
+            <!-- Kalau soalan keselamatan BELUM ditetapkan -->
+            <div id="forgot-no-q" style="width:100%; display:none;">
+                <div style="background:#fff5f5; border:2px solid #ffe0e0; border-radius:20px; padding:14px; margin-bottom:15px; text-align:left; font-size:13px; color:#2d3436; line-height:1.6;">
+                    ⚠️ Soalan keselamatan belum ditetapkan, jadi PIN tidak boleh dipulihkan di sini.<br><br>
+                    Untuk masa depan, tetapkan soalan keselamatan dalam halaman Laporan Prestasi selepas masuk.
+                </div>
+            </div>
+
+            <button class="btn-main btn-alt" onclick="closeForgotPIN()">KEMBALI</button>
         </div>
     </div>
 
@@ -751,6 +782,17 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <b style="font-size:13px; color:#2d3436;">🔑 TUKAR PIN:</b>
             <input type="password" id="parent-new-pin" maxlength="4" inputmode="numeric" placeholder="PIN baru (4 digit)" style="padding:10px; margin:8px 0 0; font-size:14px;">
             <button class="btn-main btn-small" onclick="changeParentPIN()">TUKAR PIN</button>
+        </div>
+
+        <!-- v9.4.0: SOALAN KESELAMATAN (UNTUK LUPA PIN) -->
+        <div class="parent-card">
+            <b style="font-size:13px; color:#2d3436;">🛡️ SOALAN KESELAMATAN:</b>
+            <p style="font-size:11px; color:#666; margin:5px 0 0;">Digunakan jika anda lupa PIN. Pilih soalan yang anak tidak tahu jawapannya.</p>
+            <div id="sec-status" style="font-size:11px; font-weight:600; margin-top:8px;"></div>
+            <input type="text" id="sec-question" maxlength="80" placeholder="Soalan: cth. Nama sekolah rendah ayah?" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
+            <input type="text" id="sec-answer" maxlength="40" placeholder="Jawapan" autocomplete="off" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
+            <p style="font-size:10px; color:#aaa; margin:0;">Jawapan tidak sensitif huruf besar/kecil.</p>
+            <button class="btn-main btn-small" onclick="saveSecurityQA()">SIMPAN SOALAN</button>
         </div>
 
         <button class="btn-main" style="background:#ff7675; box-shadow:0 8px 0 #d63031; font-size:14px; padding:12px;" onclick="resetParentStats()">KOSONGKAN LAPORAN 🗑️</button>
@@ -860,6 +902,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         function checkParentPIN() {
             const input = document.getElementById('parent-pin-input');
             if (Date.now() < pinLockUntil) return startPinLockCountdown();
+            if (pinLockUntil && pinWrongCount >= PIN_MAX_TRIES) { pinWrongCount = 0; pinLockUntil = 0; } // kunci dah tamat
 
             if (!input.value) { showPinError("⚠️ Sila masukkan PIN dahulu."); return; }
             if (input.value.length < 4) {
@@ -926,7 +969,94 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             document.getElementById('parent-msg-from').value = localStorage.getItem('jaguh_msg_from') || "";
             selectMsgType(localStorage.getItem('jaguh_msg_type') || 'gift');
             document.getElementById('parent-new-pin').value = "";
+            renderSecurityQA();
         }
+
+        /* ===== v9.4.0: SOALAN KESELAMATAN / LUPA PIN ===== */
+        const normAns = s => (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+        function renderSecurityQA() {
+            const q = localStorage.getItem('jaguh_sec_q');
+            const status = document.getElementById('sec-status');
+            document.getElementById('sec-question').value = q || "";
+            document.getElementById('sec-answer').value = "";
+            if (q && localStorage.getItem('jaguh_sec_a')) {
+                status.innerText = "✅ Sudah ditetapkan. Isi semula untuk menukar.";
+                status.style.color = "#2ed573";
+            } else {
+                status.innerText = "⚠️ Belum ditetapkan — sila tetapkan sekarang.";
+                status.style.color = "#e17055";
+            }
+        }
+
+        function saveSecurityQA() {
+            const q = document.getElementById('sec-question').value.trim();
+            const a = normAns(document.getElementById('sec-answer').value);
+            if (q.length < 5) return jaguhAlert("Sila tulis soalan yang lengkap!");
+            if (!a) return jaguhAlert("Sila isi jawapan!");
+            localStorage.setItem('jaguh_sec_q', q);
+            localStorage.setItem('jaguh_sec_a', a);
+            renderSecurityQA();
+            jaguhAlert("Soalan keselamatan disimpan! 🛡️", "#2ed573");
+        }
+
+        function openForgotPIN() {
+            const q = localStorage.getItem('jaguh_sec_q');
+            const hasQ = q && localStorage.getItem('jaguh_sec_a');
+            document.getElementById('forgot-has-q').style.display = hasQ ? 'flex' : 'none';
+            document.getElementById('forgot-no-q').style.display = hasQ ? 'none' : 'block';
+            document.getElementById('forgot-error').style.display = 'none';
+            document.getElementById('forgot-answer').value = "";
+            if (hasQ) document.getElementById('forgot-question').innerText = q;
+            document.getElementById('parent-forgot-modal').style.display = 'flex';
+            if (hasQ) setTimeout(() => document.getElementById('forgot-answer').focus(), 100);
+        }
+        function closeForgotPIN() {
+            document.getElementById('parent-forgot-modal').style.display = 'none';
+        }
+
+        function checkForgotAnswer() {
+            const input = document.getElementById('forgot-answer');
+            const err = document.getElementById('forgot-error');
+            if (Date.now() < pinLockUntil) {
+                const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
+                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`;
+                err.style.display = 'block';
+                return;
+            }
+            if (pinLockUntil && pinWrongCount >= PIN_MAX_TRIES) { pinWrongCount = 0; pinLockUntil = 0; } // kunci dah tamat
+            if (!input.value.trim()) {
+                err.innerHTML = "⚠️ Sila tulis jawapan dahulu.";
+                err.style.display = 'block';
+                return;
+            }
+            if (normAns(input.value) === localStorage.getItem('jaguh_sec_a')) {
+                // Betul: PIN kembali ke 1234 & terus masuk laporan
+                localStorage.removeItem('jaguh_parent_pin');
+                pinWrongCount = 0; pinLockUntil = 0;
+                clearInterval(pinLockTimer);
+                document.getElementById('parent-pin-input').disabled = false;
+                closeForgotPIN();
+                closeParentPIN();
+                renderParentStats();
+                showPage('parent-page');
+                jaguhAlert("PIN ditetap semula ke 1234. Sila tukar PIN baru!", "#2ed573");
+                setTimeout(() => document.getElementById('parent-new-pin').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+                return;
+            }
+            // Salah: kongsi had cubaan dengan PIN (5 kali → kunci 30 saat)
+            pinWrongCount++;
+            input.value = "";
+            if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
+            if (pinWrongCount >= PIN_MAX_TRIES) {
+                pinLockUntil = Date.now() + PIN_LOCK_SEC * 1000;
+                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${PIN_LOCK_SEC}</b> saat.`;
+            } else {
+                err.innerHTML = `❌ Jawapan salah!<br><small style="font-weight:400;">Baki cubaan: ${PIN_MAX_TRIES - pinWrongCount}</small>`;
+            }
+            err.style.display = 'block';
+        }
+        /* ===== TAMAT LUPA PIN ===== */
 
         // Jenis mesej: ikon, label, warna & contoh
         const MSG_TYPES = {
@@ -1604,7 +1734,7 @@ function checkAnswer() {
         function showPage(id) { 
             // Tambah 'security-page' dalam list ni
             updatePlayTime(); // v9.3.0: Simpan masa setiap kali tukar skrin
-            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal'];
+            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal', 'parent-forgot-modal'];
             pages.forEach(p => { const el = document.getElementById(p); if(el) el.style.display = 'none'; });
             
             const v = document.getElementById('game-video');
@@ -1750,146 +1880,4 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, pendingAdvance = false;
-        function openSettings() {
-            settingsFromMenu = document.getElementById('menu-page').style.display === 'flex';
-            settingsFromGame = document.getElementById('game-page').style.display === 'flex';
-            settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
-            settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
-            // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
-            if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
-            showPage('settings-page');
-        }
-        function closeSettings() {
-            if (settingsFromGame) {
-                settingsFromGame = false;
-                showPage('game-page');
-                if (pendingAdvance) {
-                    pendingAdvance = false;
-                    currentLevel++;
-                    if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
-                }
-                return;
-            }
-            if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
-            // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
-            if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
-            // Balik ke Pusat Jaguh kalau Tetapan dibuka dari situ
-            if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
-            if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
-        }
-        // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
-        function holdNextLevel() { if (nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; } }
-        function releaseNextLevel() {
-            if (!pendingAdvance) return;
-            pendingAdvance = false;
-            currentLevel++;
-            if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
-        }
-        function showQuitPage() { holdNextLevel(); showPage('quit-page'); }
-        function continueGame() { showPage('game-page'); releaseNextLevel(); }
-        function quitToHub() { pendingAdvance = false; mulaMisi(); }
-        function openResetModal() { document.getElementById('reset-modal').style.display = 'flex'; }
-        function closeResetModal() { document.getElementById('reset-modal').style.display = 'none'; }
-        function confirmReset() {
-            const auth = localStorage.getItem('jaguh_authorized'); // Simpan status akses
-            const pin = localStorage.getItem('jaguh_parent_pin'); // v9.3.0: PIN ibu bapa kekal
-            localStorage.clear(); // Ini akan padam semua termasuk jaguh_bought_hints & laporan
-            localStorage.removeItem('jaguh_streak'); // Pastikan dot streak pun reset
-            if (auth) localStorage.setItem('jaguh_authorized', auth);
-            if (pin) localStorage.setItem('jaguh_parent_pin', pin);
-            window.location.reload();
-        }
-        document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAnswer(); });
-        document.getElementById('parent-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkParentPIN(); });
-        document.getElementById('parent-pin-input').addEventListener('input', () => { if (Date.now() >= pinLockUntil) clearPinError(); });
-
-        document.addEventListener("visibilitychange", function() {
-            const v = document.getElementById('game-video');
-            if (document.hidden) {
-                updatePlayTime(); // v9.3.0: Simpan masa bila app ditutup / ke background
-                if (v) { v.pause(); document.getElementById('btn-video-toggle').innerText = "▶️"; }
-            } else {
-                startTime = Date.now(); // Mula kira semula bila kembali
-            }
-        });
-        window.addEventListener('pagehide', updatePlayTime);
-
-    function buyHint() {
-        // 1. Ambil rekod klu yang pernah dibeli dari simpanan (localStorage)
-    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
-    
-    // 2. Kalau dah pernah beli untuk level ni, terus tunjuk klu (jangan tolak koin)
-    if (boughtHints.includes(currentLevel)) {
-        renderScramble();
-        return;
-    }
-
-    // 3. Proses tolak koin (hanya kalau belum pernah beli)
-    if (score < 4) {
-        jaguhAlert("Koin tak cukup! Kena kumpul koin lagi. 💰");
-        return;
-    }
-
-    // Tolak koin & simpan score baru
-    score -= 4;
-    localStorage.setItem('jaguh_score', score);
-    document.getElementById('score').innerText = score;
-
-    // 4. Simpan level ni dalam senarai "Dah Beli"
-    boughtHints.push(currentLevel);
-    localStorage.setItem('jaguh_bought_hints', JSON.stringify(boughtHints));
-
-    // 5. Tampilkan klu kat skrin
-    renderScramble();
-}
-
-       
-    function renderScramble() {
-    const data = gameData[currentLevel];
-    const word = data.word.toUpperCase();
-    
-    // Pecahkan huruf dan bersepahkan secara rawak
-    const scrambledArray = word.split('').sort(() => Math.random() - 0.5);
-    const displayArea = document.getElementById('scramble-letters');
-    
-    displayArea.innerHTML = "";
-    scrambledArray.forEach(char => {
-        const box = document.createElement('span');
-        box.innerText = char;
-        // Styling huruf bantuan
-        box.style.cssText = "background: #fff; border: 2px solid #6c5ce7; color: #6c5ce7; padding: 5px 12px; border-radius: 10px; font-weight: bold; font-size: 18px; box-shadow: 0 3px 0 #eeebff;";
-        displayArea.appendChild(box);
-    });
-    
-    // Sorok butang beli, tunjuk container huruf
-    document.getElementById('scramble-container').style.display = 'block';
-    document.getElementById('btn-buy-hint').style.display = 'none';
-} 
-
-   if ('serviceWorker' in navigator) {
-     window.addEventListener('load', () => {
-       navigator.serviceWorker.register('./sw.js')
-         .then(reg => console.log('Service Worker registered!', reg))
-         .catch(err => console.error('Service Worker failed!', err));
-     });
-   }
-
-function updateStreakUI() {
-    const dots = document.querySelectorAll('.streak-dot');
-    const msg = document.getElementById('streak-msg');
-    
-    dots.forEach((dot, index) => {
-        if (index < noHintStreak) {
-            dot.classList.add('active');
-        } else {
-            dot.classList.remove('active');
-        }
-    });
-    
-    msg.innerText = `STREAK BIJAKSANA: ${noHintStreak}/5`;
-}
-        
-    </script>
-</body>
-</html>
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMen
