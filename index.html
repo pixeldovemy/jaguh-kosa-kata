@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.6.0
+VERSION: 8.7.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -305,7 +305,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! ⚔️</button>
     </div>
 
-    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 8.6.0 -->
+    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 8.7.0 -->
     <div id="menu-page" class="container">
         <h1 class="brand">PUSAT JAGUH</h1>
         
@@ -469,7 +469,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.6.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.7.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -615,24 +615,27 @@ for (let i = 0; i < nodes.length; i++) {
 };
 
 function initGame(isReturning = false) {
-fetch('./data.json?v=' + Date.now())
-.then(res => {
-if (!res.ok) throw new Error("HTTP " + res.status);
-return res.json();
-})
-.then(data => {
-gameData = data;
-syncStats();
-console.log("Data Jaguh Ready!");
-if (isReturning) {
-mulaMisi(); // Terus hantar ke Dashboard/Startup
-}
-})
-.catch(err => {
-console.error("Data error:", err);
-jaguhAlert("Ralat memuatkan data! Semak internet & cuba lagi.", "#ff4757");
-if (isReturning) mulaMisi(); // Elak skrin kosong
-});
+    // Tentukan ke mana: pemain sedia ada → Pusat Jaguh, pemain baru → Welcome
+    const routeReturning = () => {
+        if (localStorage.getItem('jaguh_name')) mulaMisi();
+        else showPage('welcome-page');
+    };
+    fetch('./data.json?v=' + Date.now())
+    .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+    })
+    .then(data => {
+        gameData = data;
+        syncStats();
+        console.log("Data Jaguh Ready!");
+        if (isReturning) routeReturning();
+    })
+    .catch(err => {
+        console.error("Data error:", err);
+        jaguhAlert("Ralat memuatkan data!", "#ff4757");
+        if (isReturning) routeReturning(); // Elak skrin ungu kosong bila offline
+    });
 }
 
 // Function untuk verify password
@@ -650,22 +653,28 @@ if (isReturning) mulaMisi(); // Elak skrin kosong
         }
 // --- SAMPAI SINI ---
 
-function mulaMisi() {
-    syncStats();
-    const name = localStorage.getItem('jaguh_name') || "Pahlawan";
-    const avatar = localStorage.getItem('jaguh_avatar') || "🤖";
-    
-    // Update Greeting
-    document.getElementById('user-hi-name').innerText = name;
-    document.getElementById('user-hi-avatar').innerText = avatar;
-    
-    // Update Mini Profile
-    document.getElementById('mini-score').innerText = score;
-    document.getElementById('mini-stars').innerText = stars;
-    document.getElementById('mini-level').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
-    
-    showPage('menu-page');
-}
+        function mulaMisi() {
+            syncStats();
+            const name = localStorage.getItem('jaguh_name');
+            const avatar = localStorage.getItem('jaguh_avatar') || "🤖";
+
+            // Check kalau pemain baru klik "SAYA SEDIA" tapi belum ada nama
+            if (!name) {
+                showPage('startup-page');
+                return;
+            }
+
+            // Update Greeting di Pusat Jaguh
+            document.getElementById('user-hi-name').innerText = name;
+            document.getElementById('user-hi-avatar').innerText = avatar;
+
+            // Update Mini Profile di Pusat Jaguh
+            document.getElementById('mini-score').innerText = score;
+            document.getElementById('mini-stars').innerText = stars;
+            document.getElementById('mini-level').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
+
+            showPage('menu-page');
+        }
 
 /* LOGIK GEDUNG KOSA KATA */
 function openKamus() {
@@ -860,8 +869,13 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
         function saveAndStart() {
             const n = document.getElementById('player-name').value.trim();
             if (!n) return jaguhAlert("Sila letak nama!");
-            localStorage.setItem('jaguh_name', n); localStorage.setItem('jaguh_avatar', chosenAvatar);
-            startLevel(maxLevelReached);
+
+            // Simpan data profil
+            localStorage.setItem('jaguh_name', n);
+            localStorage.setItem('jaguh_avatar', chosenAvatar);
+
+            // Hantar ke Pusat Jaguh
+            mulaMisi();
         }
 
         function startLevel(idx) {
