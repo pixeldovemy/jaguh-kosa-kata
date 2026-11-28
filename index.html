@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.5.0
+VERSION: 9.4.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -364,6 +364,27 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 }
 .msg-type-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
 .msg-type-btn.active { border-color: #6c5ce7; background: #eeebff; color: #6c5ce7; }
+/* v9.4.0: TAJUK BESAR LAMAN UTAMA */
+.hero-title-wrap { width: 100%; margin: -15px 0 18px; display: flex; flex-direction: column; align-items: center; }
+.hero-badge {
+    font-size: 34px; width: 64px; height: 64px; line-height: 64px; border-radius: 50%;
+    background: #fffae5; border: 3px solid #f1c40f; margin-bottom: 8px;
+    box-shadow: 0 6px 0 #e1b70c; animation: heroBounce 2.4s ease-in-out infinite;
+}
+@keyframes heroBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.hero-title {
+    margin: 0; font-size: 40px; line-height: 0.95; font-weight: 600; letter-spacing: -1px;
+    color: #6c5ce7; text-shadow: 0 4px 0 #d1d1ff;
+}
+.hero-title span {
+    font-size: 34px;
+    background: linear-gradient(90deg, #6c5ce7, #e84393, #e17055);
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+}
+.hero-sub {
+    margin: 10px 0 0; font-size: 12px; color: #636e72; font-weight: 600;
+    background: #eeebff; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.2px;
+}
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
     </style>
 </head>
@@ -404,7 +425,12 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div style="width: 100%; display: flex; justify-content: flex-end;">
             <button class="btn-gear" onclick="openSettings()">⚙️</button>
         </div>
-        <h1 class="brand" style="margin-top: -10px;">PUSAT JAGUH</h1>
+        <!-- v9.4.0: TAJUK UTAMA LAMAN UTAMA -->
+        <div class="hero-title-wrap">
+            <div class="hero-badge">🏆</div>
+            <h1 class="hero-title">JAGUH<br><span>KOSA KATA</span></h1>
+            <p class="hero-sub">Permainan Interaktif Memperkasa Bahasa Melayu</p>
+        </div>
         
         <!-- 1. GREETING (ANTARA TAJUK & BUTTON) -->
         <div id="menu-greeting" style="margin-bottom: 20px; font-weight: 600; color: #6c5ce7; font-size: 18px;">
@@ -484,7 +510,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang ⭐</span></div>
         </div>
         <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
-        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE PUSAT JAGUH</button>
+        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE LAMAN UTAMA</button>
         <button class="btn-main btn-alt" onclick="openResetModal()">RESET DATA</button>
     </div>
 
@@ -510,7 +536,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container">💰 <span id="score">0</span></div>
 <!-- IKON SETTING DITAMBAH SEMULA -->
 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-<button class="btn-home" onclick="showQuitPage()" title="Pusat Jaguh">🏠</button>
+<button class="btn-home" onclick="showQuitPage()" title="Laman Utama">🏠</button>
 </div>
 </div>
 
@@ -609,7 +635,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 </p>
 
 <button class="btn-main" onclick="continueGame()">SAMBUNG MAIN 🔥</button>
-<button class="btn-main btn-alt" onclick="quitToHub()">KE PUSAT JAGUH 🏠</button>
+<button class="btn-main btn-alt" onclick="quitToHub()">KE LAMAN UTAMA 🏠</button>
 </div>
 </div>
     <div id="reset-modal"><div class="container" style="display:flex;"><h1>⚠️</h1><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
@@ -621,7 +647,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
             <div style="display: flex; align-items: center; gap: 6px;">
                 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
             </div>
         </div>
 
@@ -652,7 +678,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <div style="display: flex; align-items: center; gap: 6px;">
                 <div class="star-container">⭐ <span id="rev-stars">0</span></div>
                 <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;">⚙️</button>
-                <button class="btn-home" onclick="mulaMisi()" title="Pusat Jaguh">🏠</button>
+                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama">🏠</button>
             </div>
         </div>
 
@@ -764,7 +790,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         <div class="parent-card">
             <b style="font-size:13px; color:#2d3436;">💌 MESEJ UNTUK ANAK:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Pusat Jaguh. Pilih jenis mesej:</p>
+            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Laman Utama. Pilih jenis mesej:</p>
             <div class="msg-type-grid">
                 <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span>🎁</span>Ganjaran</button>
                 <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span>✉️</span>Pesanan</button>
@@ -1200,7 +1226,7 @@ for (let i = 0; i < nodes.length; i++) {
 };
 
 function initGame(isReturning = false) {
-    // Tentukan ke mana: pemain sedia ada → Pusat Jaguh, pemain baru → Welcome
+    // Tentukan ke mana: pemain sedia ada → Laman Utama, pemain baru → Welcome
     const routeReturning = () => {
         if (localStorage.getItem('jaguh_name')) mulaMisi();
         else showPage('welcome-page');
@@ -1249,11 +1275,11 @@ function initGame(isReturning = false) {
                 return;
             }
 
-            // Update Greeting di Pusat Jaguh
+            // Update Greeting di Laman Utama
             document.getElementById('user-hi-name').innerText = name;
             document.getElementById('user-hi-avatar').innerText = avatar;
 
-            // Update Mini Profile di Pusat Jaguh
+            // Update Mini Profile di Laman Utama
             document.getElementById('mini-score').innerText = score;
             document.getElementById('mini-stars').innerText = stars;
             document.getElementById('mini-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
@@ -1514,7 +1540,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             localStorage.setItem('jaguh_name', n);
             localStorage.setItem('jaguh_avatar', chosenAvatar);
 
-            // Hantar ke Pusat Jaguh
+            // Hantar ke Laman Utama
             mulaMisi();
         }
 
@@ -1904,7 +1930,7 @@ function toggleMeaning(el) {
             if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
             // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
             if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
-            // Balik ke Pusat Jaguh kalau Tetapan dibuka dari situ
+            // Balik ke Laman Utama kalau Tetapan dibuka dari situ
             if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
             if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
         }
