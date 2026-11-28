@@ -1880,4 +1880,151 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMen
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, pendingAdvance = false;
+        function openSettings() {
+            settingsFromMenu = document.getElementById('menu-page').style.display === 'flex';
+            settingsFromGame = document.getElementById('game-page').style.display === 'flex';
+            settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
+            settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
+            // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
+            if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
+            showPage('settings-page');
+        }
+        function closeSettings() {
+            if (settingsFromGame) {
+                settingsFromGame = false;
+                showPage('game-page');
+                if (pendingAdvance) {
+                    pendingAdvance = false;
+                    currentLevel++;
+                    if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
+                }
+                return;
+            }
+            if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
+            // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
+            if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
+            // Balik ke Pusat Jaguh kalau Tetapan dibuka dari situ
+            if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
+            if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
+        }
+        // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
+        function holdNextLevel() { if (nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; } }
+        function releaseNextLevel() {
+            if (!pendingAdvance) return;
+            pendingAdvance = false;
+            currentLevel++;
+            if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
+        }
+        function showQuitPage() { holdNextLevel(); showPage('quit-page'); }
+        function continueGame() { showPage('game-page'); releaseNextLevel(); }
+        function quitToHub() { pendingAdvance = false; mulaMisi(); }
+        function openResetModal() { document.getElementById('reset-modal').style.display = 'flex'; }
+        function closeResetModal() { document.getElementById('reset-modal').style.display = 'none'; }
+        function confirmReset() {
+            const auth = localStorage.getItem('jaguh_authorized'); // Simpan status akses
+            const pin = localStorage.getItem('jaguh_parent_pin'); // v9.3.0: PIN ibu bapa kekal
+            const secQ = localStorage.getItem('jaguh_sec_q'), secA = localStorage.getItem('jaguh_sec_a');
+            localStorage.clear(); // Ini akan padam semua termasuk jaguh_bought_hints & laporan
+            localStorage.removeItem('jaguh_streak'); // Pastikan dot streak pun reset
+            if (auth) localStorage.setItem('jaguh_authorized', auth);
+            if (pin) localStorage.setItem('jaguh_parent_pin', pin);
+            if (secQ) localStorage.setItem('jaguh_sec_q', secQ); // v9.4.0: soalan keselamatan kekal
+            if (secA) localStorage.setItem('jaguh_sec_a', secA);
+            window.location.reload();
+        }
+        document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAnswer(); });
+        document.getElementById('parent-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkParentPIN(); });
+        document.getElementById('parent-pin-input').addEventListener('input', () => { if (Date.now() >= pinLockUntil) clearPinError(); });
+        document.getElementById('forgot-answer').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkForgotAnswer(); });
+        document.getElementById('forgot-answer').addEventListener('input', () => { if (Date.now() >= pinLockUntil) document.getElementById('forgot-error').style.display = 'none'; });
+
+        document.addEventListener("visibilitychange", function() {
+            const v = document.getElementById('game-video');
+            if (document.hidden) {
+                updatePlayTime(); // v9.3.0: Simpan masa bila app ditutup / ke background
+                if (v) { v.pause(); document.getElementById('btn-video-toggle').innerText = "▶️"; }
+            } else {
+                startTime = Date.now(); // Mula kira semula bila kembali
+            }
+        });
+        window.addEventListener('pagehide', updatePlayTime);
+
+    function buyHint() {
+        // 1. Ambil rekod klu yang pernah dibeli dari simpanan (localStorage)
+    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
+    
+    // 2. Kalau dah pernah beli untuk level ni, terus tunjuk klu (jangan tolak koin)
+    if (boughtHints.includes(currentLevel)) {
+        renderScramble();
+        return;
+    }
+
+    // 3. Proses tolak koin (hanya kalau belum pernah beli)
+    if (score < 4) {
+        jaguhAlert("Koin tak cukup! Kena kumpul koin lagi. 💰");
+        return;
+    }
+
+    // Tolak koin & simpan score baru
+    score -= 4;
+    localStorage.setItem('jaguh_score', score);
+    document.getElementById('score').innerText = score;
+
+    // 4. Simpan level ni dalam senarai "Dah Beli"
+    boughtHints.push(currentLevel);
+    localStorage.setItem('jaguh_bought_hints', JSON.stringify(boughtHints));
+
+    // 5. Tampilkan klu kat skrin
+    renderScramble();
+}
+
+       
+    function renderScramble() {
+    const data = gameData[currentLevel];
+    const word = data.word.toUpperCase();
+    
+    // Pecahkan huruf dan bersepahkan secara rawak
+    const scrambledArray = word.split('').sort(() => Math.random() - 0.5);
+    const displayArea = document.getElementById('scramble-letters');
+    
+    displayArea.innerHTML = "";
+    scrambledArray.forEach(char => {
+        const box = document.createElement('span');
+        box.innerText = char;
+        // Styling huruf bantuan
+        box.style.cssText = "background: #fff; border: 2px solid #6c5ce7; color: #6c5ce7; padding: 5px 12px; border-radius: 10px; font-weight: bold; font-size: 18px; box-shadow: 0 3px 0 #eeebff;";
+        displayArea.appendChild(box);
+    });
+    
+    // Sorok butang beli, tunjuk container huruf
+    document.getElementById('scramble-container').style.display = 'block';
+    document.getElementById('btn-buy-hint').style.display = 'none';
+} 
+
+   if ('serviceWorker' in navigator) {
+     window.addEventListener('load', () => {
+       navigator.serviceWorker.register('./sw.js')
+         .then(reg => console.log('Service Worker registered!', reg))
+         .catch(err => console.error('Service Worker failed!', err));
+     });
+   }
+
+function updateStreakUI() {
+    const dots = document.querySelectorAll('.streak-dot');
+    const msg = document.getElementById('streak-msg');
+    
+    dots.forEach((dot, index) => {
+        if (index < noHintStreak) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+    
+    msg.innerText = `STREAK BIJAKSANA: ${noHintStreak}/5`;
+}
+        
+    </script>
+</body>
+</html>
