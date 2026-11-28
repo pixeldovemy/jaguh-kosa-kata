@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 8.8.0
+VERSION: 9.0.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -242,7 +242,38 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     border-radius: 20px; border: 2px solid #eeebff; text-align: left;
     box-shadow: 0 4px 10px rgba(108, 92, 231, 0.1);
 }
+.kamus-item.active-vid { border-color: #6c5ce7; }
+.kamus-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kamus-vid-btn {
+    flex-shrink: 0; background: #eeebff; border: 2px solid #6c5ce7; border-radius: 12px;
+    width: 38px; height: 38px; font-size: 18px; cursor: pointer; padding: 0;
+    box-shadow: 0 3px 0 #a29bfe;
+}
+.kamus-vid-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a29bfe; }
 .kamus-word { font-size: 18px; font-weight: bold; color: #6c5ce7; text-transform: uppercase; }
+
+/* Peta Level: Ikon lebih kecil */
+.level-node {
+    width: 40px; height: 40px; /* Kecilkan sikit */
+    font-size: 13px; border-radius: 10px; justify-self: center;
+}
+
+/* Kamus: Layout Grid & Video Icon */
+.kamus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; align-content: start;
+}
+.vid-badge {
+    position: absolute; top: 4px; right: 4px;
+    font-size: 12px; background: #eeebff;
+    border-radius: 6px; padding: 2px; cursor: pointer;
+}
+
+/* Panel Video Accordion */
+.kamus-video-panel {
+    background: #000; border-radius: 20px;
+    overflow: hidden; margin: -4px 0 15px 0; border: 4px solid #6c5ce7;
+    animation: slideDown 0.3s ease-out; aspect-ratio: 16/9;
+}
 
 .rev-slot {
     min-height: 80px; background: #f1f2f6; border: 3px dashed #6c5ce7;
@@ -305,7 +336,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! ⚔️</button>
     </div>
 
-    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 8.8.0 -->
+    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.0.0 -->
     <div id="menu-page" class="container">
         <h1 class="brand">PUSAT JAGUH</h1>
         
@@ -483,7 +514,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">8.8.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.0.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -507,8 +538,17 @@ Jangan risau! Progress anda disimpan secara automatik pada peranti ini.
     <!-- SKRIN 6: KAMUS -->
     <div id="kamus-page" class="container">
         <h1 class="brand">📖 GEDUNG KOSA KATA</h1>
+
+        <!-- STATISTIK KAMUS (BARU) -->
+        <div style="background: #eeebff; padding: 10px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid #6c5ce7; text-align: left; width: 100%;">
+            <p id="kamus-stats-text" style="font-size: 12px; color: #6c5ce7; margin: 0; font-weight: 600;"></p>
+        </div>
+
         <input type="text" id="search-kamus" placeholder="Cari perkataan..." oninput="renderKamus()">
-        <div id="kamus-list" style="width: 100%; max-height: 60vh; overflow-y: auto; margin-bottom: 15px;"></div>
+
+        <!-- TUKAR KE GRID -->
+        <div id="kamus-list" style="width: 100%; max-height: 55vh; overflow-y: auto; margin-bottom: 15px;"></div>
+
         <button class="btn-main btn-alt" onclick="mulaMisi()">KEMBALI</button>
     </div>
 
@@ -700,29 +740,73 @@ function openKamus() {
 
 function renderKamus() {
     const list = document.getElementById('kamus-list');
+    const statsEl = document.getElementById('kamus-stats-text');
     const search = document.getElementById('search-kamus').value.toLowerCase();
     list.innerHTML = "";
-    // Hanya tunjuk yang dah unlock (maxLevelReached)
+
     const unlocked = gameData.slice(0, maxLevelReached).sort((a,b) => a.word.localeCompare(b.word));
     const results = unlocked.filter(d => d.word.toLowerCase().includes(search));
 
-    if (!unlocked.length) { list.innerHTML = "<p>Gedung kosong. Jawab soalan dulu!</p>"; return; }
-    if (!results.length) { list.innerHTML = "<p>Tiada perkataan dijumpai 🔍</p>"; return; }
+    // Update Statistik dengan ayat yang lebih puitis
+    statsEl.innerText = unlocked.length
+        ? `Luar biasa! Pahlawan telah berjaya menguasai ${unlocked.length} kosa kata hebat setakat ini. ✨`
+        : `Gedung masih menanti kosa kata pertama Pahlawan. Jom mula misi! ⚔️`;
+
+    if (!unlocked.length) { list.innerHTML = "<p style='grid-column:1/-1'>Gedung kosong. Jawab soalan dulu!</p>"; return; }
+    if (!results.length) { list.innerHTML = "<p style='grid-column:1/-1'>Tiada kosa kata dijumpai 🔍</p>"; return; }
 
     results.forEach(data => {
-        let div = document.createElement('div'); div.className = "kamus-item";
-        div.innerHTML = `<div class="kamus-word">${data.word}</div><p style="font-size:12px;">${data.h1 || 'Maksud belum tersedia.'}</p>`;
+        let div = document.createElement('div');
+        div.className = "kamus-item";
+        div.innerHTML = `
+            <div class="kamus-head">
+                <div class="kamus-word">${data.word}</div>
+            </div>
+            <p style="font-size:12px; color:#666; margin:5px 0;">${data.h1 || 'Maksud belum tersedia.'}</p>
+        `;
         if (data.vid) {
-            // Guna onclick JS (bukan dalam string HTML) supaya tanda ' dalam perkataan tak rosakkan butang
+            // Ikon video kecil di atas kanan, sebaris dengan perkataan
             let btn = document.createElement('button');
-            btn.className = "btn-main";
-            btn.style.cssText = "padding:8px; font-size:11px; width:auto; margin-top:5px;";
-            btn.innerText = "VIDEO 📺";
-            btn.onclick = () => playKamusVideo(data.vid, data.word);
-            div.appendChild(btn);
+            btn.className = "kamus-vid-btn";
+            btn.title = "Tonton video";
+            btn.innerText = "📺";
+            btn.onclick = () => toggleKamusVid(btn, data.vid);
+            div.querySelector('.kamus-head').appendChild(btn);
         }
         list.appendChild(div);
     });
+}
+
+function toggleKamusVid(btn, vidSrc) {
+    const list = document.getElementById('kamus-list');
+    const item = btn.closest('.kamus-item');
+    const existingPanel = list.querySelector('.kamus-video-panel');
+    const isAlreadyActive = item.classList.contains('active-vid');
+
+    // Reset: tutup video lain yang sedang terbuka
+    list.querySelectorAll('.kamus-item').forEach(i => {
+        i.classList.remove('active-vid');
+        const b = i.querySelector('.kamus-vid-btn');
+        if (b) b.innerText = "📺";
+    });
+    if (existingPanel) existingPanel.remove();
+    if (isAlreadyActive) return;
+
+    // Set Active
+    item.classList.add('active-vid');
+    btn.innerText = "✖️";
+
+    // Buat Panel Video (accordion terus bawah perkataan)
+    const panel = document.createElement('div');
+    panel.className = 'kamus-video-panel';
+    const video = document.createElement('video');
+    video.src = vidSrc; video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.muted = isMuted;
+    video.style.cssText = "width:100%; height:100%;";
+    panel.appendChild(video);
+
+    item.after(panel);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function playKamusVideo(src, word) {
@@ -1116,6 +1200,8 @@ function checkAnswer() {
             
             const v = document.getElementById('game-video');
             if (id !== 'game-page' && v) v.pause();
+            // Tutup video Gedung bila keluar halaman (elak bunyi main di belakang)
+            if (id !== 'kamus-page') document.querySelectorAll('.kamus-video-panel').forEach(pn => pn.remove());
             
             const target = document.getElementById(id); 
             if(target) target.style.display = 'flex';
