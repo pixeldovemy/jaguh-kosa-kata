@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.6.0
+VERSION: 9.7.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -364,6 +364,19 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 }
 .msg-type-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
 .msg-type-btn.active { border-color: #6c5ce7; background: #eeebff; color: #6c5ce7; }
+/* v9.6.0: AVATAR GAMBAR */
+#avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 18px; width: 100%; }
+.avatar-item {
+    cursor: pointer; background: #f1f2f6; border-radius: 20px; padding: 8px 6px;
+    border: 3px solid transparent; transition: 0.2s; text-align: center;
+}
+.avatar-item img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+.avatar-item b { display: block; font-size: 11px; color: #2d3436; margin-top: 4px; line-height: 1.2; }
+.avatar-item.selected { border-color: #6c5ce7; background: #eeebff; transform: scale(1.04); }
+.avatar-circle { overflow: hidden; }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-inline { width: 1.4em; height: 1.4em; object-fit: cover; vertical-align: middle; border-radius: 50%; background: #eeebff; }
+
 /* v9.4.0: TAJUK BESAR LAMAN UTAMA */
 .hero-title-wrap { width: 100%; margin: -15px 0 18px; display: flex; flex-direction: column; align-items: center; }
 .hero-badge {
@@ -434,7 +447,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         
         <!-- 1. GREETING (ANTARA TAJUK & BUTTON) -->
         <div id="menu-greeting" style="margin-bottom: 20px; font-weight: 600; color: #6c5ce7; font-size: 18px;">
-            Hai, <span id="user-hi-name">Pahlawan</span> <span id="user-hi-avatar">🤖</span>
+            Hai, <span id="user-hi-name">Pahlawan</span> <span id="user-hi-avatar"></span>
         </div>
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
@@ -485,12 +498,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <h1 class="brand">JAGUH KOSA KATA</h1>
         <p style="color: #636e72; font-size: 14px;">Daftar profil jaguh anda</p>
         <input type="text" id="player-name" placeholder="Nama Hero..." maxlength="12">
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 15px 0; width: 100%;">
-            <div class="avatar-item" style="cursor:pointer; font-size:35px; background:#f1f2f6; border-radius:20px; padding:12px;" onclick="selectAvatar(this, '🤖')">🤖</div>
-            <div class="avatar-item" style="cursor:pointer; font-size:35px; background:#f1f2f6; border-radius:20px; padding:12px;" onclick="selectAvatar(this, '👨‍🚀')">👨‍🚀</div>
-            <div class="avatar-item" style="cursor:pointer; font-size:35px; background:#f1f2f6; border-radius:20px; padding:12px;" onclick="selectAvatar(this, '🥷')">🥷</div>
-            <div class="avatar-item" style="cursor:pointer; font-size:35px; background:#f1f2f6; border-radius:20px; padding:12px;" onclick="selectAvatar(this, '🦸‍♀️')">🦸‍♀️</div>
-        </div>
+        <p style="font-size:12px; color:#6c5ce7; font-weight:600; margin:0;">Pilih avatar jaguh anda:</p>
+        <div id="avatar-grid"></div>
         <button class="btn-main" onclick="saveAndStart()">JOM MULA 🚀</button>
     </div>
 
@@ -500,7 +509,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-gear" onclick="openSettings()">⚙️</button>
         </div>
         <h1 class="brand" style="margin-top: -10px;">PROFIL JAGUH</h1>
-        <div class="avatar-circle" id="dash-avatar">🤖</div>
+        <div class="avatar-circle" id="dash-avatar"></div>
         <div class="player-name-big" id="dash-name">Pemain</div>
         <div id="dash-gelaran" class="rank-badge">PELAJAR TEKUN 🎓</div>
         <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
@@ -529,7 +538,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div id="game-page" class="container">
 <div style="width:100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
 <div style="display: flex; align-items: center; gap: 10px;">
-<span id="game-avatar" style="font-size: 24px;">🤖</span>
+<span id="game-avatar" style="font-size: 24px;"></span>
 <span id="game-name" style="font-weight:600; font-size:16px;">Pemain</span>
 </div>
 <div style="display: flex; align-items: center; gap: 6px;">
@@ -618,7 +627,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.6.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.7.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -672,7 +681,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         <!-- TOP BAR ULANGKAJI -->
         <div style="width:100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
             <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="rev-avatar" style="font-size: 20px;">🤖</span>
+                <span class="rev-avatar" style="font-size: 20px;"></span>
                 <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
@@ -1176,7 +1185,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 alertBox.style.display = 'none';
             }, 2500);
         }
-        let score = 0, stars = 0, currentLevel = 0, maxLevelReached = 0, chosenAvatar = "🤖", activeTab = 'q', isMuted = false;
+        let score = 0, stars = 0, currentLevel = 0, maxLevelReached = 0, chosenAvatar = 'boy', activeTab = 'q', isMuted = false;
         let gameData = [];
         let nextLevelTimer = null; // Timer pindah ke soalan seterusnya
         function cancelNextLevel() { clearTimeout(nextLevelTimer); nextLevelTimer = null; }
@@ -1212,6 +1221,11 @@ for (let i = 0; i < nodes.length; i++) {
                 if (playCount < 3) { video.play().catch(() => {}); document.getElementById('btn-video-toggle').innerText = "⏸️"; } 
                 else { document.getElementById('btn-video-toggle').innerText = "▶️"; }
             };
+
+            // v9.6.0: Reset avatar emoji lama -> avatar gambar default
+            const savedAv = localStorage.getItem('jaguh_avatar');
+            if (savedAv && !AVATARS.some(a => a.id === savedAv)) localStorage.setItem('jaguh_avatar', 'boy');
+            renderAvatarGrid();
 
             isMuted = localStorage.getItem('jaguh_muted') === 'true';
             document.getElementById('sound-toggle').checked = !isMuted;
@@ -1267,7 +1281,6 @@ function initGame(isReturning = false) {
         function mulaMisi() {
             syncStats();
             const name = localStorage.getItem('jaguh_name');
-            const avatar = localStorage.getItem('jaguh_avatar') || "🤖";
 
             // Check kalau pemain baru klik "SAYA SEDIA" tapi belum ada nama
             if (!name) {
@@ -1277,7 +1290,7 @@ function initGame(isReturning = false) {
 
             // Update Greeting di Laman Utama
             document.getElementById('user-hi-name').innerText = name;
-            document.getElementById('user-hi-avatar').innerText = avatar;
+            setAvatarEl(document.getElementById('user-hi-avatar'), true);
 
             // Update Mini Profile di Laman Utama
             document.getElementById('mini-score').innerText = score;
@@ -1399,7 +1412,7 @@ let currentRevData = null; // Simpan data soalan semasa
 
 function setupRevision() {
     syncStats(); // Pastikan stats paling latest
-    document.querySelector('.rev-avatar').innerText = localStorage.getItem('jaguh_avatar') || "🤖";
+    setAvatarEl(document.querySelector('.rev-avatar'), true);
     document.querySelector('.rev-player-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
     document.getElementById('rev-stars').innerText = stars;
 
@@ -1570,7 +1583,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
     const submitBtn = document.getElementById('submit-btn');
     
             document.getElementById('game-name').innerText = localStorage.getItem('jaguh_name'); 
-            document.getElementById('game-avatar').innerText = localStorage.getItem('jaguh_avatar'); 
+            setAvatarEl(document.getElementById('game-avatar'), true);
             document.getElementById('game-level-title').innerText = `LEVEL ${levelNum}: ${ranks[levelNum-1].title}`;
             document.getElementById('level-text').innerText = `SOALAN ${idx + 1}`;
             document.getElementById('game-question').innerText = data.q || "Tonton video dan teka aksi ini!";
@@ -1778,7 +1791,7 @@ function checkAnswer() {
             if (!localStorage.getItem('jaguh_name')) { showPage('startup-page'); return; }
             syncStats();
             document.getElementById('dash-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
-            document.getElementById('dash-avatar').innerText = localStorage.getItem('jaguh_avatar') || "🤖";
+            setAvatarEl(document.getElementById('dash-avatar'));
             document.getElementById('dash-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
             document.getElementById('dash-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
             document.getElementById('dash-score-display').innerText = score;
@@ -1843,7 +1856,45 @@ loadLevel(currentLevel);
 console.log("Selesaikan soalan ni dulu, bro!");
 }
 }
-        function selectAvatar(el, a) { chosenAvatar = a; document.querySelectorAll('.avatar-item').forEach(i => i.style.border = "none"); el.style.border = "3px solid #6c5ce7"; }
+        /* ===== v9.6.0: AVATAR GAMBAR (folder Images/) ===== */
+        const AVATARS = [
+            { id: 'boy',     name: 'Pendekar Siber', desc: 'Tradisional Moden' },
+            { id: 'kakak',   name: 'Srikandi Bijak', desc: 'Bertudung & Pintar' },
+            { id: 'girl',    name: 'Suria Peneroka', desc: 'Ponytail & Lincah' },
+            { id: 'oyen',    name: 'Profesor Oyen',  desc: 'Comel & Bijak' },
+            { id: 'kancil',  name: 'Mecha-Kancil',   desc: 'Logik & Canggih' },
+            { id: 'misteri', name: 'Bayang Sakti',   desc: 'Cool & Rahsia' }
+        ];
+        const avatarSrc = id => `Images/${id}.png`;
+        const getAvatar = () => AVATARS.find(a => a.id === localStorage.getItem('jaguh_avatar')) || AVATARS[0];
+
+        // Papar avatar dalam elemen (inline = saiz kecil sebaris dengan teks)
+        function setAvatarEl(el, inline = false) {
+            if (!el) return;
+            const a = getAvatar();
+            el.innerHTML = `<img src="${avatarSrc(a.id)}" alt="${a.name}" class="${inline ? 'avatar-inline' : 'avatar-img'}">`;
+        }
+
+        // Bina grid pilihan avatar di halaman daftar
+        function renderAvatarGrid() {
+            const grid = document.getElementById('avatar-grid');
+            if (!grid) return;
+            grid.innerHTML = "";
+            AVATARS.forEach(a => {
+                const div = document.createElement('div');
+                div.className = 'avatar-item' + (a.id === chosenAvatar ? ' selected' : '');
+                div.innerHTML = `<img src="${avatarSrc(a.id)}" alt="${a.name}"><b>${a.name}</b>`;
+                div.onclick = () => selectAvatar(div, a.id);
+                grid.appendChild(div);
+            });
+        }
+
+        function selectAvatar(el, id) {
+            chosenAvatar = id;
+            document.querySelectorAll('.avatar-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+        /* ===== TAMAT AVATAR ===== */
         
         function initClues() {
     const list = document.getElementById('clue-list');
