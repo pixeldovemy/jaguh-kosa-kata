@@ -371,7 +371,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
     <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
     <div id="menu-page" class="container">
-        <h1 class="brand">PUSAT JAGUH</h1>
+        <div style="width: 100%; display: flex; justify-content: flex-end;">
+            <button class="btn-gear" onclick="openSettings()">⚙️</button>
+        </div>
+        <h1 class="brand" style="margin-top: -10px;">PUSAT JAGUH</h1>
         
         <!-- 1. GREETING (ANTARA TAJUK & BUTTON) -->
         <div id="menu-greeting" style="margin-bottom: 20px; font-weight: 600; color: #6c5ce7; font-size: 18px;">
@@ -1575,8 +1578,9 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, pendingAdvance = false;
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, pendingAdvance = false;
         function openSettings() {
+            settingsFromMenu = document.getElementById('menu-page').style.display === 'flex';
             settingsFromGame = document.getElementById('game-page').style.display === 'flex';
             settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
             settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
@@ -1598,6 +1602,8 @@ function toggleMeaning(el) {
             if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
             // Balik ke soalan Ulangkaji yang sama (tak tukar soalan)
             if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
+            // Balik ke Pusat Jaguh kalau Tetapan dibuka dari situ
+            if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
             if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
         }
         // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
