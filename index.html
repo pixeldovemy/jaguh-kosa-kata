@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.8.4
+VERSION: 9.9.4
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -426,9 +426,28 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     40%           { transform: translateY(0) rotate(4deg); }
 }
 
+/* v9.8.4: BINGKAI BUTANG SERAGAM (A - bulat putih timbul) */
+.btn-gear, .btn-home {
+    width: 40px !important; height: 40px !important; padding: 0; flex-shrink: 0;
+    background: #fff; border: 2px solid #eeebff; border-radius: 50%;
+    box-shadow: 0 3px 0 #d1d1ff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-gear:active, .btn-home:active { transform: translateY(2px); box-shadow: 0 1px 0 #d1d1ff; }
+.btn-gear img, .btn-home img { width: 80% !important; height: 80% !important; object-fit: contain; display: block; margin: auto; }
+/* Pil koin & bintang: sama tinggi dengan butang (40px), gaya putih timbul */
+.coin-pill {
+    height: 40px; box-sizing: border-box; padding: 0 14px 0 6px; border-radius: 20px;
+    background: #fff; color: #5c4500; font-weight: bold; font-size: 15px;
+    display: flex; align-items: center; gap: 4px;
+    border: 2px solid #ffe08a; box-shadow: 0 3px 0 #f1c40f;
+}
+.coin-pill .ico { width: 28px !important; height: 28px !important; margin: 0; }
+.star-pill { color: #c49a00; }
+
 /* v9.8.3: BUTANG BUNYI */
-.btn-mute { font-size: 20px; box-shadow: 0 3px 0 #d1d1ff; }
-.btn-mute.muted { background: #ffe0e0; box-shadow: 0 3px 0 #ffb8b8; }
+.btn-mute { font-size: 18px; }
+.btn-mute.muted { background: #fff0f0; border-color: #ffd0d0; box-shadow: 0 3px 0 #ffb8b8; }
 
 /* v9.6.0: AVATAR GAMBAR */
 #avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 18px; width: 100%; }
@@ -617,9 +636,9 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <span id="game-name" style="font-weight:600; font-size:16px;">Pemain</span>
 </div>
 <div style="display: flex; align-items: center; gap: 6px;">
-<div style="background: #ffd32a; padding: 6px 12px; border-radius: 15px; font-weight: bold; font-size: 13px;" id="score-container"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="score">0</span></div>
+<div class="coin-pill" id="score-container"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="score">0</span></div>
 <!-- IKON SETTING DITAMBAH SEMULA -->
-<button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+<button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
 <button class="btn-home" onclick="showQuitPage()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
 </div>
 </div>
@@ -702,7 +721,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.4</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.4</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -730,7 +749,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+                <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
                 <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
             </div>
         </div>
@@ -760,8 +779,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <div class="star-container"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="rev-stars">0</span></div>
-                <button class="btn-gear" onclick="openSettings()" style="width: 35px; height: 35px; font-size: 18px;"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+                <div class="star-container coin-pill star-pill"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="rev-stars">0</span></div>
+                <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
                 <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
             </div>
         </div>
