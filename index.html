@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.8.2
+VERSION: 9.8.4
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
    <link rel="apple-touch-icon" href="https://via.placeholder.com/192">
     
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Bagel+Fat+One&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
@@ -380,6 +380,56 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 .stat-label .ico { width: 20px; height: 20px; margin: -4px 0 0; }
 #score-container .ico, .star-container .ico { width: 24px; height: 24px; }
 
+/* v9.8.2: ANIMASI MENARI - HALAMAN SELAMAT DATANG */
+.welcome-trophy { display: inline-block; transform-origin: 50% 100%; animation: trophyDance 2.2s ease-in-out infinite; }
+@keyframes trophyDance {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    15%      { transform: translateY(-14px) rotate(-8deg) scale(1.05); }
+    30%      { transform: translateY(0) rotate(0deg) scale(0.97, 1.03); }
+    45%      { transform: translateY(-14px) rotate(8deg) scale(1.05); }
+    60%      { transform: translateY(0) rotate(0deg) scale(1.03, 0.97); }
+}
+/* v9.8.2: TAJUK SELAMAT DATANG (REBEN + TEKS 3D) */
+.welcome-title-wrap { width: 100%; margin: 8px 0 14px; display: flex; flex-direction: column; align-items: center; }
+.welcome-ribbon {
+    position: relative; display: inline-block; background: #f1c40f; color: #5c4500;
+    font-size: 14px; font-weight: 600; letter-spacing: 3px; padding: 7px 22px;
+    border-radius: 8px; box-shadow: 0 4px 0 #c49a00; z-index: 1;
+    animation: ribbonPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.welcome-ribbon::before, .welcome-ribbon::after {
+    content: ""; position: absolute; top: 8px; width: 16px; height: 100%;
+    background: #d4a90c; z-index: -1;
+}
+.welcome-ribbon::before { left: -10px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+.welcome-ribbon::after  { right: -10px; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+.welcome-ribbon span { color: #fff; font-size: 11px; }
+@keyframes ribbonPop { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+.welcome-hero {
+    margin: 12px 0 0; font-family: 'Bagel Fat One', 'Fredoka', sans-serif; font-weight: 400;
+    font-size: 44px; line-height: 1; letter-spacing: 1px; color: #0d3b78;
+    text-shadow: 0 3px 0 #f06ba8, 0 8px 14px rgba(13, 59, 120, 0.25);
+}
+.welcome-hero, .welcome-hero * { font-family: 'Bagel Fat One', 'Fredoka', sans-serif; font-weight: 400; }  /* atasi peraturan * Fredoka */
+.welcome-hero .dl { --base: #0d3b78; animation-name: heroLetter; }
+.welcome-hero .dl:last-child { --base: #f06ba8; }   /* tanda seru merah jambu */
+@keyframes heroLetter {
+    0%, 60%, 100% { transform: translateY(0) rotate(0deg); color: var(--base); }
+    20%           { transform: translateY(-12px) rotate(-6deg) scale(1.12); color: #f06ba8; }
+    40%           { transform: translateY(0) rotate(4deg); color: var(--base); }
+}
+.dance-text .dw { display: inline-block; white-space: nowrap; }
+.dance-text .dl { display: inline-block; animation: letterWave 1.8s ease-in-out infinite; }
+@keyframes letterWave {
+    0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+    20%           { transform: translateY(-10px) rotate(-6deg); color: #e84393; }
+    40%           { transform: translateY(0) rotate(4deg); }
+}
+
+/* v9.8.3: BUTANG BUNYI */
+.btn-mute { font-size: 20px; box-shadow: 0 3px 0 #d1d1ff; }
+.btn-mute.muted { background: #ffe0e0; box-shadow: 0 3px 0 #ffb8b8; }
+
 /* v9.6.0: AVATAR GAMBAR */
 #avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 18px; width: 100%; }
 .avatar-item {
@@ -434,11 +484,17 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     
     <!-- 0.5 INTRO / WELCOME PAGE -->
     <div id="welcome-page" class="container" style="display: none;">
+        <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -30px; position: relative; z-index: 2;">
+            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi">🔊</button>
+        </div>
         <div id="welcome-hero-area" style="width: 100%; margin-bottom: 20px;">
             <!-- Nanti kita letak gambar Hero hasil Image Generator kat sini -->
-            <div><img src="Images/Icons/trofi.png" alt="Trofi" style="width:110px; height:110px; object-fit:contain;"></div> 
+            <div class="welcome-trophy"><img src="Images/Icons/trofi.png" alt="Trofi" style="width:110px; height:110px; object-fit:contain;"></div> 
         </div>
-        <h1 class="brand">SELAMAT DATANG, PAHLAWAN!</h1>
+        <div class="welcome-title-wrap" id="welcome-title">
+            <div class="welcome-ribbon"><span>✦</span> SELAMAT DATANG <span>✦</span></div>
+            <h1 class="welcome-hero dance-text">PAHLAWAN!</h1>
+        </div>
         <p style="color: #636e72; font-size: 15px; line-height: 1.6; padding: 0 10px;">
             Dunia kosa kata kini dalam bahaya. Hanya anda yang mampu memulihkan semula bahasa kita dengan kuasa kebijaksanaan.
         </p>
@@ -511,6 +567,9 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
     <!-- 1. STARTUP -->
     <div id="startup-page" class="container">
+        <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -30px; position: relative; z-index: 2;">
+            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi">🔊</button>
+        </div>
         <h1 class="brand">JAGUH KOSA KATA</h1>
         <p style="color: #636e72; font-size: 14px;">Daftar profil jaguh anda</p>
         <input type="text" id="player-name" placeholder="Nama Hero..." maxlength="12">
@@ -643,7 +702,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.2</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.4</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -1246,6 +1305,7 @@ for (let i = 0; i < nodes.length; i++) {
 
             isMuted = localStorage.getItem('jaguh_muted') === 'true';
             document.getElementById('sound-toggle').checked = !isMuted;
+            updateMuteButtons();
             if (video) video.muted = isMuted;
 
    // 3. SECURITY CHECK (LOGIC BARU)
@@ -1542,6 +1602,21 @@ function setupRevision() {
             localStorage.setItem('jaguh_muted', isMuted); 
             document.getElementById('game-video').muted = isMuted;
             if (isMuted) stopBGM(); else if (BGM_PAGES.includes(currentPageId)) startBGM();
+            updateMuteButtons();
+        }
+        // v9.8.3: Butang bunyi pantas (halaman Selamat Datang & Isi Nama)
+        function quickToggleMute() {
+            const cb = document.getElementById('sound-toggle');
+            cb.checked = !cb.checked;
+            toggleSound();
+            if (!isMuted) playSfx('pop');
+        }
+        function updateMuteButtons() {
+            document.querySelectorAll('.btn-mute').forEach(b => {
+                b.innerText = isMuted ? '🔇' : '🔊';
+                b.title = isMuted ? 'Hidupkan bunyi' : 'Matikan bunyi';
+                b.classList.toggle('muted', isMuted);
+            });
         }
 
         function shareGame() { 
@@ -2160,6 +2235,16 @@ function toggleMeaning(el) {
             if (BGM_PAGES.includes(currentPageId) && !isMuted && !bgmOn) startBGM();
         }));
         /* ===== TAMAT SISTEM BUNYI ===== */
+
+        // v9.8.2: Pecahkan tajuk kepada huruf supaya setiap huruf "menari" bergilir-gilir
+        (function makeDanceText() {
+            document.querySelectorAll('.dance-text').forEach(el => {
+                let i = 0;
+                el.innerHTML = el.textContent.trim().split(' ').map(word =>
+                    `<span class="dw">${[...word].map(ch => `<span class="dl" style="animation-delay:${(i++ * 0.08).toFixed(2)}s">${ch}</span>`).join('')}</span>`
+                ).join(' ');
+            });
+        })();
 
     function buyHint() {
         // 1. Ambil rekod klu yang pernah dibeli dari simpanan (localStorage)
