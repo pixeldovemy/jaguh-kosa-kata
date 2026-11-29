@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.8.0
+VERSION: 9.8.2
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -442,7 +442,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <p style="color: #636e72; font-size: 15px; line-height: 1.6; padding: 0 10px;">
             Dunia kosa kata kini dalam bahaya. Hanya anda yang mampu memulihkan semula bahasa kita dengan kuasa kebijaksanaan.
         </p>
-        <div style="background: #eeebff; padding: 15px; border-radius: 20px; margin-bottom: 25px; border-left: 5px solid #6c5ce7; text-align: left;">
+        <div style="background: #eeebff; padding: 15px; border-radius: 20px; margin-bottom: 25px; border: 2px solid #d1d1ff; text-align: center; width: 100%;">
             <small style="color: #6c5ce7; font-weight: bold; text-transform: uppercase;">Misi Anda:</small><br>
             <span style="font-size: 13px; color: #444;">Tonton video, teka aksi, dan kumpul koin emas untuk jadi Jaguh Ulung!</span>
         </div>
@@ -643,7 +643,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.0</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.8.2</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -1541,6 +1541,7 @@ function setupRevision() {
             isMuted = !document.getElementById('sound-toggle').checked; 
             localStorage.setItem('jaguh_muted', isMuted); 
             document.getElementById('game-video').muted = isMuted;
+            if (isMuted) stopBGM(); else if (BGM_PAGES.includes(currentPageId)) startBGM();
         }
 
         function shareGame() { 
@@ -1790,6 +1791,8 @@ function checkAnswer() {
         function showPage(id) { 
             // Tambah 'security-page' dalam list ni
             updatePlayTime(); // v9.3.0: Simpan masa setiap kali tukar skrin
+            currentPageId = id;
+            if (BGM_PAGES.includes(id) && !isMuted) startBGM(); else stopBGM(); // v9.8.0: muzik latar
             const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal', 'parent-forgot-modal'];
             pages.forEach(p => { const el = document.getElementById(p); if(el) el.style.display = 'none'; });
             
@@ -2038,11 +2041,125 @@ function toggleMeaning(el) {
             if (document.hidden) {
                 updatePlayTime(); // v9.3.0: Simpan masa bila app ditutup / ke background
                 if (v) { v.pause(); document.getElementById('btn-video-toggle').innerText = "▶️"; }
+                stopBGM();
             } else {
                 startTime = Date.now(); // Mula kira semula bila kembali
+                if (BGM_PAGES.includes(currentPageId) && !isMuted) startBGM();
             }
         });
         window.addEventListener('pagehide', updatePlayTime);
+
+        /* ===== v9.8.0: SISTEM BUNYI (Web Audio - tiada fail diperlukan) ===== */
+        let audioCtx = null;
+        function getCtx() {
+            if (!audioCtx) {
+                const C = window.AudioContext || window.webkitAudioContext;
+                if (!C) return null;
+                audioCtx = new C();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        // Satu nada ringkas (freq Hz, tempoh saat, jenis gelombang, kekuatan, lengah, gelongsor ke freq lain)
+        function tone(freq, dur, type = 'sine', vol = 0.15, delay = 0, slideTo = null, dest = null) {
+            const ctx = getCtx(); if (!ctx) return;
+            const t = ctx.currentTime + delay;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = type; o.frequency.setValueAtTime(freq, t);
+            if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(dest || ctx.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+        }
+        const SFX = {
+            pop:     () => tone(520, 0.09, 'sine', 0.18, 0, 880),                       // butang biasa
+            back:    () => tone(440, 0.11, 'triangle', 0.15, 0, 260),                   // kembali / batal
+            tick:    () => tone(1300, 0.035, 'square', 0.04),                            // ikon kecil, tab, anak panah
+            open:    () => { tone(660, 0.07, 'sine', 0.15); tone(990, 0.1, 'sine', 0.12, 0.06); },   // buka level
+            locked:  () => tone(160, 0.14, 'sawtooth', 0.07, 0, 110),                    // level berkunci
+            sparkle: () => [880, 1175, 1568].forEach((f, i) => tone(f, 0.14, 'sine', 0.1, i * 0.06)), // pilih avatar
+            coin:    () => { tone(988, 0.07, 'square', 0.07); tone(1319, 0.22, 'square', 0.07, 0.07); },   // beli klu
+            danger:  () => tone(300, 0.18, 'sawtooth', 0.09, 0, 170),                    // reset / padam
+            start:   () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.13, 'triangle', 0.13, i * 0.07)) // mula / masuk
+        };
+        function playSfx(name) { if (!isMuted && SFX[name]) { try { SFX[name](); } catch (e) {} } }
+
+        // Bunyi automatik ikut jenis butang yang diklik
+        document.addEventListener('click', e => {
+            if (isMuted) return;
+            const t = e.target.closest('button, .level-node, .avatar-item, .hint-item, .parent-link, #menu-mini-profile, .dot');
+            if (!t) return;
+            const oc = t.getAttribute('onclick') || '';
+            if (t.id === 'submit-btn') return;                                       // bunyi betul/salah sedia ada
+            if (t.id === 'btn-buy-hint') return playSfx('coin');
+            if (t.classList.contains('level-node')) return playSfx(t.classList.contains('unlocked') ? 'open' : 'locked');
+            if (t.classList.contains('avatar-item')) return playSfx('sparkle');
+            if (t.matches('.btn-gear, .btn-home, .nav-arrow, .tab-btn, .dot, .hint-item, .msg-type-btn, .kamus-vid-btn')) return playSfx('tick');
+            if (/saveAndStart|verifyAccess|checkParentPIN|continueGame/.test(oc) || t.closest('#welcome-page')) return playSfx('start');
+            if (/confirmReset|confirmParentReset|openResetModal|resetParentStats|clearRewardMsg/.test(oc)) return playSfx('danger');
+            if (t.classList.contains('btn-alt')) return playSfx('back');
+            playSfx('pop');
+        }, true);
+
+        // Muzik latar: halaman Selamat Datang & Isi Nama
+        // Jika ada fail audio/bgm.mp3, ia akan digunakan. Jika tiada, muzik dijana automatik.
+        const BGM_PAGES = ['welcome-page', 'startup-page'];
+        const BGM_FILE = 'audio/bgm.mp3';
+        let currentPageId = '', bgmOn = false, bgmTimer = null, bgmGain = null, bgmStep = 0, bgmFile = null, bgmFileFailed = false;
+        const BGM_MELODY = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
+        const BGM_BASS   = [131, 131, 175, 175, 147, 147, 196, 196];
+
+        function startSynthBGM() {
+            const ctx = getCtx(); if (!ctx || bgmTimer) return;
+            bgmGain = ctx.createGain();
+            bgmGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            bgmGain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 1.5); // fade in
+            bgmGain.connect(ctx.destination);
+            const beat = 0.27; // ~110 bpm (lapan not)
+            const playStep = () => {
+                if (!bgmGain) return;
+                tone(BGM_MELODY[bgmStep % 16], beat * 0.9, 'triangle', 0.07, 0, null, bgmGain);
+                if (bgmStep % 2 === 0) tone(BGM_BASS[(bgmStep / 2) % 8], beat * 1.8, 'sine', 0.09, 0, null, bgmGain);
+                bgmStep++;
+            };
+            playStep();
+            bgmTimer = setInterval(playStep, beat * 1000);
+        }
+        function stopSynthBGM() {
+            clearInterval(bgmTimer); bgmTimer = null;
+            if (bgmGain && audioCtx) {
+                const g = bgmGain; bgmGain = null;
+                g.gain.setValueAtTime(g.gain.value, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4); // fade out
+                setTimeout(() => g.disconnect(), 500);
+            }
+        }
+        function startBGM() {
+            if (bgmOn || isMuted) return;
+            bgmOn = true;
+            if (!bgmFileFailed) {
+                if (!bgmFile) { bgmFile = new Audio(BGM_FILE); bgmFile.loop = true; bgmFile.volume = 0.35; }
+                bgmFile.play().catch(err => {
+                    if (err && err.name === 'NotAllowedError') { bgmOn = false; return; } // tunggu sentuhan pertama
+                    bgmFileFailed = true; if (bgmOn) startSynthBGM();                      // tiada fail -> muzik jana
+                });
+            } else {
+                startSynthBGM();
+            }
+        }
+        function stopBGM() {
+            bgmOn = false;
+            if (bgmFile) bgmFile.pause();
+            stopSynthBGM();
+        }
+        // Browser hanya benarkan bunyi selepas sentuhan pertama
+        ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => {
+            getCtx();
+            if (BGM_PAGES.includes(currentPageId) && !isMuted && !bgmOn) startBGM();
+        }));
+        /* ===== TAMAT SISTEM BUNYI ===== */
 
     function buyHint() {
         // 1. Ambil rekod klu yang pernah dibeli dari simpanan (localStorage)
