@@ -487,15 +487,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     margin: 10px 0 0; font-size: 12px; color: #636e72; font-weight: 600;
     background: #eeebff; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.2px;
 }
-/* v9.9.5: IKON DALAM BUTANG - BULATAN PUTIH (elak tenggelam dengan warna butang) */
-.btn-main .ico, #btn-buy-hint .ico {
-    background: #fff; border-radius: 50%; padding: 4px; box-sizing: border-box;
-    width: 1.8em; height: 1.8em; object-fit: contain;
-    box-shadow: 0 2px 0 rgba(0,0,0,0.15);
-    margin: -0.35em 0 -0.35em 6px;
-}
-.btn-main .ico:first-child { margin: -0.35em 6px -0.35em 0; }
-#btn-buy-hint .ico { width: 1.6em; height: 1.6em; padding: 3px; }
+/* v9.9.5: IKON DALAM BUTANG - PUTIH (ikut warna teks butang), letak di belakang teks */
+.btn-main .ico { filter: brightness(0) invert(1); margin: -0.3em 0 -0.3em 6px; }
+.btn-main[style*="color:#2d3436"] .ico, #btn-buy-hint .ico { filter: brightness(0); }
+#btn-buy-hint .ico { margin: -0.3em 0 -0.3em 4px; }
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
     </style>
 </head>
@@ -566,9 +561,9 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
         <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
             <!-- 2. FLOW TERUS KE PETA LEVEL -->
-            <button class="btn-main" onclick="renderMap()"><img src="Images/Icons/flash.png" class="ico" alt=""> MOD PERMAINAN</button>
-            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()"><img src="Images/Icons/fav-folder.png" class="ico" alt=""> KOLEKSI KOSA KATA</button>
-            <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()"><img src="Images/Icons/bell.png" class="ico" alt=""> ARENA ULANGKAJI</button>
+            <button class="btn-main" onclick="renderMap()">MOD PERMAINAN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
+            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">KOLEKSI KOSA KATA <img src="Images/Icons/fav-folder.png" class="ico" alt=""></button>
+            <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()">ARENA ULANGKAJI <img src="Images/Icons/bell.png" class="ico" alt=""></button>
         </div>
 
         <!-- 3. MINI PROFILE (DI BAWAH SEKALI) -->
@@ -698,7 +693,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
 <!-- 2. BUTANG BELI KLU -->
 <button id="btn-buy-hint" onclick="buyHint()" style="background: #f1c40f; color: #000; border: none; border-radius: 15px; padding: 10px; font-weight: bold; font-size: 12px; cursor: pointer; margin-bottom: 10px; width: 80%; box-shadow: 0 4px 0 #d35400;">
-<img src="Images/Icons/bulb.png" class="ico" alt=""> BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin">4)
+BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin">4) <img src="Images/Icons/bulb.png" class="ico" alt="">
 </button>
 
 <!-- 3. BUTANG HANTAR -->
@@ -731,7 +726,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <b style="color:#6c5ce7; display:block; margin-bottom:5px; font-size:14px;">Tentang Kami</b>
     <p style="font-size:12px; color:#666; margin:0; line-height:1.4;">Jaguh Kosa Kata adalah aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
     </div>
-            <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()"><img src="Images/Icons/lock.png" class="ico" alt=""> KAWALAN IBU BAPA</button>
+            <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">KAWALAN IBU BAPA <img src="Images/Icons/lock.png" class="ico" alt=""></button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN <img src="Images/Icons/location.png" class="ico" alt=""></button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
             <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.5</span> &bull; PIXEL DOVE STUDIO</div>
