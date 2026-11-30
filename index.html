@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.9.8
+VERSION: 9.9.9
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -728,7 +728,7 @@ BELI KLU <img src="Images/Icons/bulb.png" class="ico" alt="">
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">KAWALAN IBU BAPA <img src="Images/Icons/lock.png" class="ico" alt=""></button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN <img src="Images/Icons/location.png" class="ico" alt=""></button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.8</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.9</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -2312,11 +2312,22 @@ function toggleMeaning(el) {
     document.getElementById('hint-streak-text').innerHTML = n > 0
         ? `Streak api anda (<b>${n}/5</b>) akan terpadam dan bermula semula dari 0.`
         : `Jawapan dengan klu tidak dikira untuk streak bonus +20 koin.`;
+    // v9.9.9: Henti video sementara kotak pengesahan dibuka
+    const v = document.getElementById('game-video');
+    hintVideoWasPlaying = v && !v.paused && !v.ended;
+    if (hintVideoWasPlaying) { v.pause(); setVideoBtn(false); }
     document.getElementById('hint-confirm-modal').style.display = 'flex';
 }
 
+let hintVideoWasPlaying = false;
 function closeHintConfirm() {
     document.getElementById('hint-confirm-modal').style.display = 'none';
+    // Sambung semula video kalau tadi sedang dimainkan
+    if (hintVideoWasPlaying) {
+        hintVideoWasPlaying = false;
+        const v = document.getElementById('game-video');
+        if (v) { v.play().catch(() => {}); setVideoBtn(true); }
+    }
 }
 
 function confirmBuyHint() {
