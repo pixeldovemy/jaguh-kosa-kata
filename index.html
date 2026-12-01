@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 10.0.0
+VERSION: 10.1.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -579,20 +579,297 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 .m10-nav button img { width: 26px; height: 26px; object-fit: contain; opacity: 0.55; filter: grayscale(0.6); }
 .m10-nav button.on { color: #5B3FD1; font-weight: 600; }
 .m10-nav button.on img { opacity: 1; filter: none; }
+
+/* ===== v10.1.0: TEMA LAMAN UTAMA UNTUK SEMUA SKRIN ===== */
+.container { background: #FFF8EC; border-color: #FFF8EC; }
+h1.brand { color: #5B3FD1; }
+.btn-main { background: #C6F432; color: #120D24; box-shadow: 0 5px 0 #8FB51C; border-radius: 18px; font-weight: 700; letter-spacing: 0.5px; }
+.btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #8FB51C; }
+.btn-alt { background: #fff; color: #5B3FD1; border: 2px solid #F2E6CC; box-shadow: 0 3px 0 #F2E6CC; }
+.btn-alt:active { box-shadow: 0 1px 0 #F2E6CC; }
+.btn-danger { background: #D9442A; color: #fff; box-shadow: 0 5px 0 #A83218; }
+.btn-danger:active { box-shadow: 0 2px 0 #A83218; }
+.btn-gold { background: #F1C40F; color: #2A1E5C; box-shadow: 0 5px 0 #C49A00; }
+.btn-gold:active { box-shadow: 0 2px 0 #C49A00; }
+
+/* Asas halaman v11 */
+.v11 { padding: 18px 16px 0; text-align: left; align-items: stretch; gap: 12px; color: #2A1E5C; }
+.v11 > * { flex-shrink: 0; }
+.v11 button { font-family: 'Fredoka', sans-serif; cursor: pointer; }
+.v11 input, .v11 textarea { border: 2px solid #E3D6F7; border-radius: 16px; background: #fff; color: #2A1E5C; margin: 0; font-size: 16px; font-family: 'Fredoka', sans-serif; }
+.v11 input:focus, .v11 textarea:focus { border-color: #5B3FD1; }
+.v11-head { display: flex; align-items: center; gap: 10px; }
+.v11-head h1 { margin: 0; font-size: 26px; font-weight: 600; flex: 1; min-width: 0; color: #2A1E5C; }
+.v11-head .t-small { font-size: 22px; }
+.v11-sub { font-size: 13px; color: #6B5FA0; font-weight: 500; }
+.v11-card { background: #fff; border: 2px solid #F2E6CC; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.v11-card-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.v11-card-title img { width: 22px; height: 22px; object-fit: contain; }
+.v11-dark {
+    background: #231A45; border-radius: 24px; padding: 16px; position: relative; overflow: hidden;
+    color: #fff; display: flex; flex-direction: column; gap: 10px;
+}
+.v11-dark::before { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: #2E2459; }
+.v11-dark > * { position: relative; }
+.v11-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; color: #C6F432; }
+.v11-label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; color: #6B5FA0; margin-top: 4px; }
+.v11-field { display: flex; flex-direction: column; gap: 6px; }
+.v11-field span { font-size: 13px; font-weight: 600; color: #4A3F7A; }
+.v11-field input { height: 48px; padding: 0 14px; text-align: left; font-size: 15px; }
+.v11-danger-line {
+    height: 48px; border-radius: 16px; background: transparent; border: 2px solid #FFB8A6;
+    color: #B4381C; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.v11-purple { height: 48px; border: none; border-radius: 14px; background: #5B3FD1; box-shadow: 0 4px 0 #3E2A99; color: #fff; font-size: 15px; font-weight: 600; padding: 0 18px; }
+.v11-purple:active { transform: translateY(2px); box-shadow: 0 2px 0 #3E2A99; }
+.v11-white { height: 48px; border-radius: 14px; background: #fff; border: 2px solid #F2E6CC; box-shadow: 0 3px 0 #F2E6CC; color: #6B5FA0; font-size: 15px; font-weight: 600; }
+.v11-bar { flex: 1; height: 8px; background: #3A2E6B; border-radius: 4px; overflow: hidden; }
+.v11-bar span { display: block; height: 100%; width: 0; background: #C6F432; border-radius: 4px; transition: width 0.5s ease-out; }
+
+/* Menu bawah: melekat di bawah skrin pada halaman panjang */
+.m10-nav { position: sticky; bottom: 0; z-index: 5; border-radius: 0 0 32px 32px; }
+.v11 .m10-nav { margin: auto -16px 0; }
+
+/* ---- SKRIN SOALAN ---- */
+.g-top { display: flex; align-items: center; gap: 8px; }
+.g-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+#game-level-title { font-size: 12px; font-weight: 500; color: #6B5FA0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.g-qrow { display: flex; align-items: center; gap: 0; margin-left: -6px; }
+#level-text { font-size: 18px; font-weight: 600; color: #2A1E5C; text-transform: none; }
+.v11 .nav-arrow { width: 30px; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.v11 .nav-arrow .ico { width: 22px; height: 22px; }
+.v11 .coin-pill { height: 44px; border-radius: 22px; }
+.v11 .streak-card { margin: 0; }
+#game-question { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; color: #2A1E5C; }
+.v11 .video-wrapper { border: 0; padding: 8px; background: #231A45; border-radius: 22px; margin: 0; }
+.v11 .video-wrapper video { border-radius: 16px; background: #120D24; }
+.v11 .tab-container { display: grid; grid-template-columns: 1fr 1fr 52px; gap: 6px; background: #F4EEFF; padding: 4px; border-radius: 16px; margin: 0; }
+.v11 .tab-btn { height: 40px; border: none; border-radius: 12px; background: transparent; color: #5B3FD1; font-size: 13px; font-weight: 600; padding: 0; }
+.v11 .tab-btn.active { background: #5B3FD1 !important; color: #fff !important; }
+.v11 #btn-video-toggle { background: #fff; display: flex; align-items: center; justify-content: center; }
+.v11 #btn-video-toggle .ico { width: 24px; height: 24px; margin: 0; }
+.v11 .tab-content-area { background: #fff; border: 2px solid #F2E6CC; border-radius: 16px; margin: 0; color: #2A1E5C; min-height: 0; padding: 12px 14px; }
+.v11 #scramble-container { margin: 0 !important; text-align: center; }
+.v11 #user-input { height: 54px; padding: 0 14px; text-align: center; font-size: 18px; }
+.g-actions { display: flex; gap: 10px; }
+#btn-buy-hint {
+    flex: 1; height: 54px; margin: 0; width: auto; border-radius: 16px; background: #fff; border: 2px solid #FFE08A;
+    box-shadow: 0 4px 0 #F1C40F; color: #7A4F00; font-size: 14px; font-weight: 600; padding: 0 6px;
+}
+#btn-buy-hint:active { transform: translateY(2px); box-shadow: 0 2px 0 #F1C40F; }
+.g-submit {
+    flex: 1.6; height: 54px; border: none; border-radius: 16px; background: #C6F432; box-shadow: 0 5px 0 #8FB51C;
+    color: #120D24; font-size: 18px; font-weight: 700; letter-spacing: 1px;
+}
+.g-submit:active { transform: translateY(3px); box-shadow: 0 2px 0 #8FB51C; }
+.g-submit .ico { margin: -0.3em 0 -0.3em 4px; }
+.v11 #result { margin: 0; min-height: 24px; font-size: 17px; text-align: center; }
+.v11 .hint-section { margin: 0; border: 2px solid #F2E6CC; border-radius: 18px; padding: 12px; box-shadow: none; }
+.hint-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+.hint-head b { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.hint-head b img { width: 22px; height: 22px; object-fit: contain; }
+.hint-head span { font-size: 11px; color: #6B5FA0; }
+.v11 .hint-list { max-height: 260px; padding: 4px 0; gap: 6px; }
+.v11 .hint-item { background: #F4EEFF; border: none; border-radius: 10px; color: #5B3FD1; font-size: 12px; padding: 9px 2px; }
+.v11 .hint-item:hover { background: #E8DFFF; color: #5B3FD1; }
+.v11 .hint-item.active { background: #5B3FD1; color: #fff; transform: none; }
+.v11 .meaning-panel { background: #F4EEFF; color: #2A1E5C; border-left: none; border-radius: 14px; box-shadow: none; padding: 12px 14px; margin: 2px 0 6px; }
+
+/* ---- PETA LEVEL ---- */
+.v11 #map-area { max-height: none; overflow: visible; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.map-card { background: #fff; border: 2px solid #F2E6CC; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.map-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.map-card-head b { font-size: 15px; font-weight: 600; }
+.map-card-head span { font-size: 12px; color: #6B5FA0; flex-shrink: 0; }
+.map-locked { opacity: 0.75; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+.map-lock-ico { width: 40px; height: 40px; border-radius: 12px; background: #F4EEFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.map-lock-ico img { width: 24px; height: 24px; object-fit: contain; }
+.map-locked-txt { display: flex; flex-direction: column; min-width: 0; }
+.map-locked-txt b { font-size: 15px; font-weight: 600; }
+.map-locked-txt span { font-size: 12px; color: #6B5FA0; }
+.v11 .level-grid { gap: 4px; }
+.v11 .level-node { background: #F4EEFF; color: #A79BD6; border: none; border-radius: 9px; font-size: 11px; font-weight: 600; }
+.v11 .level-node.unlocked { background: #5B3FD1; color: #fff; border: none; }
+.v11 .level-node.unlocked.current { background: #fff; color: #5B3FD1; box-shadow: inset 0 0 0 2.5px #5B3FD1, 0 0 0 3px #C6F432; }
+.map-hero-title { font-size: 24px; font-weight: 600; color: #B9A8FF; line-height: 1.1; }
+.v11-progress { display: flex; align-items: center; gap: 8px; }
+.v11-progress small { font-size: 12px; color: #CFC7F2; }
+
+/* ---- KOLEKSI ---- */
+.k-stat { background: #13B88A; box-shadow: 0 5px 0 #0C8A67; border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; color: #fff; }
+.k-stat #kamus-stats-num { font-size: 44px; font-weight: 600; line-height: 1; min-width: 44px; text-align: center; }
+.k-stat b { font-size: 16px; font-weight: 600; display: block; }
+.k-stat p { font-size: 13px; font-weight: 500; margin: 2px 0 0; }
+.k-search { position: relative; display: block; }
+.k-search img { position: absolute; left: 12px; top: 13px; width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
+.v11 #search-kamus { width: 100%; height: 50px; padding: 0 14px 0 44px; text-align: left; font-size: 15px; border-color: #F2E6CC; }
+.v11 #kamus-list { max-height: none; overflow: visible; margin: 0; }
+.v11 .kamus-item { border: 2px solid #F2E6CC; border-radius: 18px; padding: 10px 10px 10px 14px; box-shadow: none; margin: 0 0 8px; }
+.v11 .kamus-item.active-vid { border-color: #5B3FD1; }
+.v11 .kamus-word { font-size: 16px; font-weight: 600; color: #5B3FD1; letter-spacing: 0.5px; }
+.v11 .kamus-item p { color: #6B5FA0 !important; line-height: 1.35; margin: 2px 0 0 !important; }
+.v11 .kamus-vid-btn { width: 44px; height: 44px; border-radius: 14px; background: #F4EEFF; border: none; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.v11 .kamus-item.active-vid .kamus-vid-btn { background: #5B3FD1; }
+.v11 .kamus-video-panel { border: none; border-radius: 14px; margin: -2px 0 10px; background: #231A45; }
+
+/* ---- ARENA ULANGKAJI ---- */
+.star-pill-v11 { height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 22px; background: #fff; border: 2px solid #F8C6DD; box-shadow: 0 3px 0 #E889B5; display: flex; align-items: center; gap: 4px; font-weight: 600; color: #C2246E; font-size: 15px; flex-shrink: 0; }
+.star-pill-v11 .ico { width: 26px; height: 26px; margin: 0; }
+.rev-eyebrow { color: #FF8A6E; }
+#rev-question { font-size: 19px; font-weight: 600; line-height: 1.3; color: #fff; margin: 0; }
+#rev-extra-text { font-size: 13px; line-height: 1.45; color: #4A3F7A; white-space: pre-line; }
+.v11 .rev-slot { min-height: 70px; margin: 0; border: 3px dashed #C9BDF0; background: #fff; border-radius: 20px; color: #5B3FD1; font-size: 20px; font-weight: 700; letter-spacing: 1px; text-align: center; }
+.v11 .rev-slot.ok { border: 3px solid #13B88A; background: #E6FAF3; color: #0C7A5B; }
+.v11 .rev-slot.bad { border: 3px solid #FF6B4A; background: #FFF0EC; color: #B4381C; }
+#rev-options-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v11 .rev-option { min-height: 54px; display: flex !important; align-items: center; justify-content: center; text-align: center; background: #fff; color: #5B3FD1; border: 2px solid #E3D6F7; box-shadow: 0 4px 0 #E3D6F7; border-radius: 16px; font-size: 16px; font-weight: 600; padding: 8px; box-sizing: border-box; }
+.v11 .rev-option:active { box-shadow: 0 1px 0 #E3D6F7; }
+.v11 .rev-option.ok { background: #13B88A; color: #fff; border-color: #13B88A; box-shadow: 0 4px 0 #0C8A67; }
+.v11 .rev-option.bad { background: #FFF0EC; color: #B4381C; border-color: #FFB8A6; box-shadow: none; text-decoration: line-through; }
+#rev-result-text { margin: 0; min-height: 24px; text-align: center; font-size: 16px; font-weight: 600; }
+#btn-next-rev { margin: 0; }
+
+/* ---- PROFIL ---- */
+.p-hero { align-items: center; padding: 20px 16px; }
+.p-avatar { width: 96px; height: 96px; border-radius: 50%; background: #2B2150; border: 4px solid #C6F432; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.p-avatar .avatar-img { border-radius: 50%; }
+#dash-name { font-size: 24px; font-weight: 600; color: #fff; margin: 0; word-break: break-word; text-align: center; }
+#dash-gelaran { font-size: 13px; font-weight: 600; color: #120D24; background: #C6F432; padding: 5px 14px; border-radius: 20px; border: none; margin: 0; }
+.p-prog { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.p-prog .v11-bar { flex: none; height: 8px; }
+.p-prog-head { display: flex; justify-content: space-between; font-size: 12px; color: #CFC7F2; }
+.p-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p-stat { background: #F4EEFF; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.p-stat b { font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.p-stat b img { width: 22px; height: 22px; object-fit: contain; }
+.p-stat span { font-size: 12px; font-weight: 500; color: #6B5FA0; }
+
+/* ---- TETAPAN ---- */
+#settings-page { background: #FFF8EC; align-items: flex-start; overflow-y: auto; padding: 10px; backdrop-filter: none; }
+#settings-page > .container { display: flex; margin: 0 auto; box-shadow: none; padding-bottom: 16px; }
+.s-parent { border: none; text-align: left; flex-direction: row; align-items: center; gap: 14px; }
+.s-parent-ico { width: 52px; height: 52px; border-radius: 16px; background: #C6F432; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s-parent-ico img { width: 30px; height: 30px; object-fit: contain; }
+.s-parent-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.s-parent-txt b { font-size: 17px; font-weight: 600; }
+.s-parent-txt span { font-size: 13px; color: #CFC7F2; }
+.s-group { padding: 0; gap: 0; }
+.s-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: none; border: none; text-align: left; color: #2A1E5C; width: 100%; box-sizing: border-box; }
+.s-row-txt { flex: 1; font-size: 16px; font-weight: 500; }
+.s-sep { height: 2px; background: #F7EEDB; margin: 0 14px; }
+.s-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s-ico img { width: 26px; height: 26px; object-fit: contain; }
+.s-chev { width: 18px; height: 18px; object-fit: contain; opacity: 0.6; }
+.v11 .switch { width: 52px; height: 30px; flex-shrink: 0; }
+.v11 .slider:before { height: 24px; width: 24px; left: 3px; bottom: 3px; }
+.v11 input:checked + .slider { background-color: #13B88A; }
+.v11 input:checked + .slider:before { transform: translateX(22px); }
+.s-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.s-print-grid .v11-white { color: #5B3FD1; background: #F4EEFF; border-color: #E3D6F7; box-shadow: none; }
+.s-about { font-size: 13px; color: #6B5FA0; line-height: 1.45; margin: 0; }
+.s-version { text-align: center; font-size: 12px; color: #8A80B8; margin-top: 6px; }
+
+/* ---- POP-UP: helaian dari bawah ---- */
+.sheet-overlay { background: rgba(18, 13, 36, 0.62) !important; align-items: flex-end !important; padding: 0 !important; backdrop-filter: none !important; }
+.sheet-overlay > .container {
+    border-radius: 28px 28px 0 0; border: none; background: #FFF8EC; padding: 12px 20px 24px;
+    box-shadow: 0 -10px 30px rgba(18, 13, 36, 0.25); animation: sheetUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    max-height: 92vh; overflow-y: auto;
+}
+.sheet-overlay > .container::before { content: ""; width: 44px; height: 5px; border-radius: 3px; background: #E3D6F7; margin-bottom: 14px; flex-shrink: 0; }
+.sheet-overlay h1, .sheet-overlay h2, .sheet-overlay .brand { color: #2A1E5C !important; }
+.sheet-overlay .btn-main { margin-bottom: 12px; }
+.sheet-overlay .btn-main:last-of-type { margin-bottom: 0; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* ---- PIN IBU BAPA (papan nombor) ---- */
+#parent-pin-modal { background: #231A45 !important; padding: 0 !important; align-items: stretch !important; backdrop-filter: none !important; overflow-y: auto; }
+.pin-wrap { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; color: #fff; }
+.pin-wrap::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: #2E2459; }
+.pin-top { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; text-align: center; }
+.pin-close { align-self: flex-start; width: 44px; height: 44px; border-radius: 14px; background: #2E2459; border: 2px solid #3A2E6B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+.pin-close img { width: 24px; height: 24px; object-fit: contain; }
+.pin-badge { width: 72px; height: 72px; border-radius: 22px; background: #C6F432; box-shadow: 0 5px 0 #8FB51C; display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+.pin-badge img { width: 42px; height: 42px; object-fit: contain; }
+.pin-top h1 { margin: 0; font-size: 26px; font-weight: 600; color: #fff; }
+.pin-top p { margin: 0; font-size: 14px; color: #CFC7F2; }
+#pin-dots { display: flex; gap: 14px; margin: 12px 0 2px; }
+#pin-dots span { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px #6B5FA0; transition: 0.15s; }
+#pin-dots span.on { background: #C6F432; box-shadow: none; }
+#pin-dots.pin-wrong { animation: shake 0.4s; }
+#parent-pin-modal #pin-error { width: 100%; background: transparent; border: none; color: #FF9A80; margin: 0; padding: 4px 0; text-align: center; }
+#parent-pin-modal #pin-error .ico { filter: brightness(1.6); }
+.pin-pad-wrap { margin-top: auto; background: #FFF8EC; border-radius: 28px 28px 0 0; padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-key { height: 58px; border-radius: 16px; background: #fff; border: 2px solid #F2E6CC; box-shadow: 0 3px 0 #F2E6CC; font-size: 24px; font-weight: 600; color: #2A1E5C; font-family: 'Fredoka', sans-serif; cursor: pointer; }
+.pin-key:active { transform: translateY(2px); box-shadow: 0 1px 0 #F2E6CC; }
+.pin-key.ghost { background: transparent; border: none; box-shadow: none; font-size: 14px; color: #5B3FD1; }
+.pin-key.del { background: #F4EEFF; border: none; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.pin-key.del img { width: 28px; height: 28px; object-fit: contain; }
+.pin-key:disabled { opacity: 0.4; cursor: not-allowed; }
+.pin-note { text-align: center; font-size: 12px; color: #6B5FA0; margin: 0; }
+
+/* ---- LAPORAN IBU BAPA ---- */
+.lp-top { flex-direction: row; align-items: center; gap: 14px; }
+.lp-ring { --p: 0; width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: conic-gradient(#C6F432 calc(var(--p) * 1%), #3A2E6B 0); }
+.lp-ring div { width: 66px; height: 66px; border-radius: 50%; background: #231A45; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; }
+.lp-top-txt { display: flex; flex-direction: column; }
+.lp-top-txt span:last-child { font-size: 14px; color: #CFC7F2; line-height: 1.4; }
+.lp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lp-stat { background: #2E2459; border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lp-stat div { font-size: 20px; font-weight: 600; }
+.lp-stat small { font-size: 11px; color: #CFC7F2; }
+.v11 .word-tag { background: #FFF0EC; border: 2px solid #FFB8A6; color: #B4381C; border-radius: 10px; padding: 5px 10px; font-size: 13px; font-weight: 600; margin: 0 6px 6px 0; }
+.v11 .msg-type-grid { gap: 8px; margin: 0; }
+.v11 .msg-type-btn { height: 66px; border: 2px solid #F2E6CC; border-radius: 14px; background: #fff; color: #6B5FA0; font-size: 13px; }
+.v11 .msg-type-btn.active { border-color: #5B3FD1; background: #F4EEFF; color: #5B3FD1; }
+.v11 #parent-reward-msg { min-height: 96px; padding: 12px 14px; font-size: 15px; resize: vertical; line-height: 1.5; outline: none; }
+.lp-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.lp-row .m10-play { height: 50px; font-size: 15px; }
+.lp-pin-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lp-pin-row input { height: 48px; padding: 0 14px; text-align: left; font-size: 15px; }
+#sec-status { font-size: 12px; font-weight: 600; }
+.lp-note { font-size: 12px; color: #6B5FA0; margin: 0; line-height: 1.4; }
+
+/* ---- AKSES JAGUH (Pilihan A: gelap penuh) ---- */
+#security-page.access { background: #231A45; border-color: #231A45; padding: 0; gap: 0; overflow: hidden; color: #fff; align-items: stretch; min-height: 640px; }
+.access-top { padding: 40px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; overflow: hidden; }
+.access-top::before { content: ""; position: absolute; right: -90px; top: -70px; width: 280px; height: 280px; border-radius: 50%; background: #2E2459; }
+.access-top::after { content: ""; position: absolute; left: -60px; bottom: -30px; width: 140px; height: 140px; border-radius: 50%; background: #2B2150; }
+.access-top > * { position: relative; z-index: 1; }
+.access-mascot { width: 160px; height: 160px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(18, 13, 36, 0.4)); animation: heroBounce 2.8s ease-in-out infinite; }
+.access-logo { margin: 0; font-size: 42px; font-weight: 600; line-height: 0.95; text-align: center; }
+.access-logo span { display: block; }
+.access-logo .a { color: #B9A8FF; }
+.access-logo .b { color: #FF8A6E; }
+.access-sheet { margin-top: auto; background: #FFF8EC; border-radius: 30px 30px 0 0; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 12px; color: #2A1E5C; }
+.access-sheet p { margin: 0; text-align: center; font-size: 15px; color: #4A3F7A; }
+.access-sheet label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A3F7A; }
+.access-sheet #access-code { height: 56px; margin: 0; border: 2px solid #E3D6F7; border-radius: 18px; letter-spacing: 5px; font-size: 18px; color: #2A1E5C; }
+.access-sheet #access-code:focus { border-color: #5B3FD1; }
+.access-link { background: none; border: none; text-align: center; font-size: 14px; font-weight: 600; color: #5B3FD1; padding: 10px 0; cursor: pointer; text-decoration: underline; font-family: 'Fredoka', sans-serif; }
+
     </style>
 </head>
 <body>
 
     <div id="custom-alert">Mesej Notifikasi</div>
 
-    <!-- 0. SECURITY GATE (PINTU UTAMA) -->
-    <div id="security-page" class="container" style="display: none;">
-        <h1 class="brand">AKSES JAGUH</h1>
-        <p style="color: #636e72; font-size: 14px;">Sila masukkan kod akses anda</p>
-        <div style="margin: 20px 0;"><img src="Images/Icons/lock-black.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
-        <input type="password" id="access-code" placeholder="Kod Rahsia..." style="letter-spacing: 5px;">
-        <button class="btn-main" onclick="verifyAccess()">MASUK SEKARANG <img src="Images/Icons/rocket.png" class="ico" alt=""></button>
-        <p style="font-size: 11px; color: #a29bfe; cursor: pointer;" onclick="window.location.href='https://pixeldove.sellhiz.win/'">Belum ada kod? Dapatkan di sini.</p>
+    <!-- 0. SECURITY GATE (PINTU UTAMA) - v10.1.0: Pilihan A, gelap penuh -->
+    <div id="security-page" class="container access" style="display: none;">
+        <div class="access-top">
+            <img class="access-mascot" src="Images/maskot-pahlawan.png" alt="" onerror="this.src='Images/Icons/lock-black.png'; this.style.width='90px'; this.style.height='90px'; this.onerror=null;">
+            <span class="v11-eyebrow" style="letter-spacing: 2px;">AKSES JAGUH</span>
+            <h1 class="access-logo"><span class="a">Jaguh</span><span class="b">Kosa Kata</span></h1>
+        </div>
+        <div class="access-sheet">
+            <p>Masukkan kod akses untuk mula bermain</p>
+            <label>Kod akses
+                <input type="password" id="access-code" placeholder="Kod rahsia..." autocomplete="off">
+            </label>
+            <button class="m10-play" onclick="verifyAccess()">MASUK SEKARANG <img src="Images/Icons/rocket.png" alt=""></button>
+            <button class="access-link" onclick="window.location.href='https://pixeldove.sellhiz.win/'">Belum ada kod? Dapatkan di sini</button>
+        </div>
     </div>
 
     
@@ -710,61 +987,85 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <button class="btn-main" onclick="saveAndStart()">JOM MULA <img src="Images/Icons/flash.png" class="ico" alt=""></button>
     </div>
 
-    <!-- 2. DASHBOARD -->
-    <div id="dashboard-page" class="container">
-        <div style="width: 100%; display: flex; justify-content: flex-end;">
-            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+    <!-- 2. DASHBOARD (PROFIL) - v10.1.0 -->
+    <div id="dashboard-page" class="container v11">
+        <div class="v11-head">
+            <h1>Profil Jaguh</h1>
+            <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
-        <h1 class="brand" style="margin-top: -10px;">PROFIL JAGUH</h1>
-        <div class="avatar-circle" id="dash-avatar"></div>
-        <div class="player-name-big" id="dash-name">Pemain</div>
-        <div id="dash-gelaran" class="rank-badge">PELAJAR TEKUN 🎓</div>
-        <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
-        <div class="stat-card"><span class="stat-value" id="dash-level-num">1</span><span class="stat-label">Level <img src="Images/Icons/bookmark-fav.png" class="ico" alt=""></span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-soalan">1</span><span class="stat-label">Soalan <img src="Images/Icons/file-text.png" class="ico" alt=""></span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin <img src="Images/Icons/koin.png" class="ico" alt=""></span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang <img src="Images/Icons/bintang.png" class="ico" alt=""></span></div>
+
+        <div class="v11-dark p-hero">
+            <div class="p-avatar" id="dash-avatar"></div>
+            <div id="dash-name">Pemain</div>
+            <div id="dash-gelaran">PELAJAR TEKUN</div>
+            <div class="p-prog">
+                <div class="p-prog-head"><span id="dash-prog-label">Ke Level 2</span><span id="dash-prog-text">0/50</span></div>
+                <div class="v11-bar"><span id="dash-prog-fill"></span></div>
+            </div>
         </div>
-        <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
-        <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE LAMAN UTAMA</button>
-        <button class="btn-main btn-alt" onclick="openResetModal()">RESET DATA</button>
+
+        <div class="p-stats">
+            <div class="p-stat"><b style="color:#5B3FD1;" id="dash-level-num">1</b><span>Level</span></div>
+            <div class="p-stat"><b style="color:#0E7FA3;" id="dash-soalan">1</b><span>Soalan</span></div>
+            <div class="p-stat"><b style="color:#C57A00;"><img src="Images/Icons/koin.png" alt=""><span id="dash-score-display" style="font-size:inherit;color:inherit;font-weight:inherit;">0</span></b><span>Koin</span></div>
+            <div class="p-stat"><b style="color:#C2246E;"><img src="Images/Icons/bintang.png" alt=""><span id="dash-stars-display" style="font-size:inherit;color:inherit;font-weight:inherit;">0</span></b><span>Bintang</span></div>
+        </div>
+
+        <button class="m10-play" onclick="playFromHome()">SAMBUNG MAIN <img src="Images/Icons/flash.png" alt=""></button>
+        <button class="v11-danger-line" onclick="openResetModal()">Reset data <img src="Images/Icons/trash.png" class="ico" alt="" style="width:22px;height:22px;margin:0;"></button>
+
+        <nav class="m10-nav">
+            <button onclick="navGo('home')"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button onclick="navGo('map')"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button onclick="navGo('kamus')"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button class="on" onclick="navGo('profil')"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
     </div>
 
-    <!-- 3. LEVEL MAP -->
-    <div id="map-page" class="container">
-        <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <button onclick="showDashboard()" style="background:none; border:none; color:#6c5ce7; font-weight:bold; cursor:pointer; font-size:16px;">← PROFIL</button>
-            <h1 class="brand" style="margin:0; font-size:20px; width:auto;">PETA LEVEL</h1>
-            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+    <!-- 3. LEVEL MAP - v10.1.0 -->
+    <div id="map-page" class="container v11">
+        <div class="v11-head">
+            <h1>Peta Level</h1>
+            <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
+
+        <div class="v11-dark">
+            <span class="v11-eyebrow" id="map-hero-eyebrow">LEVEL 1 DARIPADA 10</span>
+            <span class="map-hero-title" id="map-hero-title">Pelajar Tekun</span>
+            <div class="v11-progress">
+                <div class="v11-bar"><span id="map-hero-fill"></span></div>
+                <small id="map-hero-text">0/50</small>
+            </div>
+            <button class="m10-play" id="map-hero-btn" onclick="playFromHome()" style="height:50px; font-size:16px;">SAMBUNG SOALAN 1</button>
+        </div>
+
         <div id="map-area"></div>
-        <button class="btn-main btn-alt" onclick="showDashboard()">KEMBALI</button>
+
+        <nav class="m10-nav">
+            <button onclick="navGo('home')"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button class="on" onclick="navGo('map')"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button onclick="navGo('kamus')"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button onclick="navGo('profil')"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
     </div>
 
-   <!-- 4. GAME PAGE (VERSI TERKINI) -->
-<div id="game-page" class="container">
-<div style="width:100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-<div style="display: flex; align-items: center; gap: 10px;">
-<span id="game-avatar" style="font-size: 24px;"></span>
-<span id="game-name" style="font-weight:600; font-size:16px;">Pemain</span>
-</div>
-<div style="display: flex; align-items: center; gap: 6px;">
-<div class="coin-pill" id="score-container"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="score">0</span></div>
-<!-- IKON SETTING DITAMBAH SEMULA -->
-<button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
-<button class="btn-home" onclick="showQuitPage()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
-</div>
-</div>
+    <!-- 4. GAME PAGE - v10.1.0: Pilihan A (krim terang) -->
+<div id="game-page" class="container v11">
+        <div class="g-top">
+            <button class="m10-iconbtn btn-home-v11" onclick="showQuitPage()" title="Laman Utama" aria-label="Laman Utama"><img src="Images/Icons/home.png" alt=""></button>
+            <div class="g-who">
+                <div id="game-level-title">Sila Tunggu...</div>
+                <div class="g-qrow">
+                    <button class="nav-arrow" id="prev-soalan" onclick="prevSoalan()" title="Soalan sebelum" aria-label="Soalan sebelum"><img src="Images/Icons/back.png" class="ico" alt=""></button>
+                    <span id="level-text">Soalan 1</span>
+                    <button class="nav-arrow" id="next-soalan" onclick="nextSoalan()" title="Soalan seterusnya" aria-label="Soalan seterusnya"><img src="Images/Icons/forward.png" class="ico" alt=""></button>
+                </div>
+            </div>
+            <div class="coin-pill" id="score-container"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="score">0</span></div>
+            <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
+        </div>
 
-<div id="game-level-title" style="font-size: 14px; color: #6c5ce7; font-weight: bold; margin-bottom: 2px;">Sila Tunggu...</div>
-
-<div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px;">
-<button class="nav-arrow" id="prev-soalan" onclick="prevSoalan()"><img src="Images/Icons/back.png" class="ico" alt="" title="Soalan sebelum"></button>
-<div style="font-size: 11px; color: #a29bfe; font-weight: bold; text-transform: uppercase;" id="level-text">SOALAN 1</div>
-<button class="nav-arrow" id="next-soalan" onclick="nextSoalan()"><img src="Images/Icons/forward.png" class="ico" alt="" title="Soalan seterusnya"></button>
-</div>
-
-<div class="streak-card" id="streak-bar">
+        <div class="streak-card" id="streak-bar">
     <div class="streak-path">
         <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
         <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
@@ -778,79 +1079,108 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     </div>
 </div>
 
-<p id="game-question" style="margin: 10px 0; font-size: 14px; line-height: 1.4;">Memuatkan soalan...</p>
+        <p id="game-question">Memuatkan soalan...</p>
 
-<div class="video-wrapper">
-<video id="game-video" autoplay playsinline><source id="video-source" src="" type="video/mp4"></video>
+        <div class="video-wrapper">
+            <video id="game-video" autoplay playsinline><source id="video-source" src="" type="video/mp4"></video>
+        </div>
+
+        <div class="tab-container">
+            <button id="btn-tab-q" class="tab-btn" onclick="toggleTab('q')">Contoh Ayat</button>
+            <button id="btn-tab-h" class="tab-btn" onclick="toggleTab('h')">Perlu Klu?</button>
+            <button id="btn-video-toggle" class="tab-btn" onclick="toggleVideo()" aria-label="Main / henti video"><img src="Images/Icons/pause.png" class="ico" alt=""></button>
+        </div>
+
+        <div id="tab-content" class="tab-content-area"></div>
+
+        <!-- HURUF BANTUAN (KELUAR LEPAS BELI) -->
+        <div id="scramble-container" style="display:none;">
+            <div style="font-size: 11px; color: #5B3FD1; font-weight: 600; margin-bottom: 6px; letter-spacing: 1px;">HURUF BANTUAN</div>
+            <div id="scramble-letters" style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;"></div>
+        </div>
+
+        <input type="text" id="user-input" placeholder="Taip jawapan..." autocomplete="off" aria-label="Jawapan">
+
+        <div class="g-actions">
+            <button id="btn-buy-hint" onclick="buyHint()">Beli klu · 4 <img src="Images/Icons/koin.png" class="ico" alt="koin" style="width:22px;height:22px;margin:-4px 0 0 2px;"></button>
+            <button class="g-submit" id="submit-btn" onclick="checkAnswer()">HANTAR <img src="Images/Icons/tick.png" class="ico" alt=""></button>
+        </div>
+
+        <p id="result"></p>
+
+        <!-- CARI JAWAPAN -->
+        <div class="hint-section">
+            <div class="hint-head">
+                <b>Buntu? Cari di sini <img src="Images/Icons/magic.png" alt=""></b>
+                <span>Ketik untuk maksud</span>
+            </div>
+            <div class="hint-list" id="clue-list"></div>
+        </div>
+
+        <nav class="m10-nav">
+            <button onclick="navGo('home')"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button class="on" onclick="navGo('map')"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button onclick="navGo('kamus')"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button onclick="navGo('profil')"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
 </div>
 
-<div class="tab-container">
-<button id="btn-tab-q" class="tab-btn" onclick="toggleTab('q')">Contoh Soalan</button>
-<button id="btn-tab-h" class="tab-btn" onclick="toggleTab('h')">Perlu Klu?</button>
-<button id="btn-video-toggle" class="tab-btn" style="flex:0.4;" onclick="toggleVideo()"><img src="Images/Icons/pause.png" class="ico" alt=""></button>
-</div>
-
-<div id="tab-content" class="tab-content-area"></div>
-
-<!-- CONTAINER HURUF BANTUAN (KELUAR LEPAS BELI) -->
-<div id="scramble-container" style="display:none; margin-bottom: 10px;">
-<div style="font-size: 10px; color: #6c5ce7; font-weight: bold; margin-bottom: 5px;">HURUF BANTUAN:</div>
-<div id="scramble-letters" style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;"></div>
-</div>
-
-<!-- 1. RUANG JAWAPAN -->
-<input type="text" id="user-input" placeholder="Taip jawapan..." autocomplete="off">
-
-<!-- 2. BUTANG BELI KLU -->
-<button id="btn-buy-hint" onclick="buyHint()" style="background: #f1c40f; color: #000; border: none; border-radius: 15px; padding: 10px; font-weight: bold; font-size: 12px; cursor: pointer; margin-bottom: 10px; width: 80%; box-shadow: 0 4px 0 #d35400;">
-BELI KLU <img src="Images/Icons/bulb.png" class="ico" alt="">
-</button>
-
-<!-- 3. BUTANG HANTAR -->
-<button class="btn-main btn-submit" id="submit-btn" onclick="checkAnswer()" style="margin-top: 5px; margin-bottom: 0;">HANTAR <img src="Images/Icons/tick.png" class="ico" alt=""></button>
-
-<!-- v9.9.7: NOTIFIKASI BETUL/SALAH (bawah butang Hantar) -->
-<p id="result" style="min-height:25px; font-weight:bold; margin:12px 0 18px; font-size:18px;"></p>
-
-<!-- SECTION CARI JAWAPAN (SCROLLABLE) -->
-<div class="hint-section">
-<div style="font-size: 11px; color: #6c5ce7; font-weight: bold; margin-bottom: 2px; text-align: center;">BUNTU? CARI JAWAPAN DI SINI <img src="Images/Icons/magic.png" class="ico" alt=""></div>
-<div style="font-size: 10px; color: #a29bfe; margin-bottom: 10px; text-align: center; font-style: italic;">Semakin anda skrol, semakin kuat ingatan kosa kata! 🧠</div>
-<div class="hint-list" id="clue-list"></div>
-</div>
-
-</div>
-
-    <!-- 5. SETTINGS PAGE -->
+    <!-- 5. SETTINGS PAGE - v10.1.0 -->
     <div id="settings-page">
-        <div class="container" style="display:flex; max-height: 90vh; overflow-y: auto; padding-top: 30px;">
-            <h1 class="brand">TETAPAN</h1>
-            <div class="setting-row">
-                <span style="font-size:14px; font-weight:600;">Bunyi Permainan</span>
-                <label class="switch"><input type="checkbox" id="sound-toggle" checked onchange="toggleSound()"><span class="slider"></span></label>
+        <div class="container v11">
+            <div class="v11-head">
+                <button class="m10-iconbtn" onclick="closeSettings()" title="Kembali" aria-label="Kembali"><img src="Images/Icons/back.png" alt=""></button>
+                <h1>Tetapan</h1>
             </div>
-            <div style="background:#f1f2f6; padding:20px; border-radius:25px; text-align:left; margin-bottom:15px; border: 2px solid #fff; width:100%;">
-                <b style="color:#6c5ce7; display:block; margin-bottom:10px; font-size:14px;">Cetak Soalan & Jawapan</b>
-                <button class="btn-main" style="padding:10px; font-size:12px; margin-bottom:8px; background:#6c5ce7;" onclick="printQuestions(false)">IKUT URUTAN 📄</button>
-                <button class="btn-main" style="padding:10px; font-size:12px; background:#a29bfe;" onclick="printQuestions(true)">SOALAN RAWAK 🎲</button>
+
+            <button class="v11-dark s-parent" onclick="openParentPIN()">
+                <span class="s-parent-ico"><img src="Images/Icons/lock.png" alt=""></span>
+                <span class="s-parent-txt"><b>Kawalan Ibu Bapa</b><span>Laporan prestasi, mesej &amp; PIN</span></span>
+                <img src="Images/Icons/forward.png" alt="" style="width:22px;height:22px;object-fit:contain;">
+            </button>
+
+            <span class="v11-label">PERMAINAN</span>
+            <div class="v11-card s-group">
+                <label class="s-row" style="cursor:pointer;">
+                    <span class="s-ico" style="background:#F4EEFF;"><img src="Images/Icons/music.png" alt=""></span>
+                    <span class="s-row-txt">Bunyi permainan</span>
+                    <span class="switch"><input type="checkbox" id="sound-toggle" checked onchange="toggleSound()"><span class="slider"></span></span>
+                </label>
+                <div class="s-sep"></div>
+                <button class="s-row" onclick="shareGame()">
+                    <span class="s-ico" style="background:#E6FAF3;"><img src="Images/Icons/location.png" alt=""></span>
+                    <span class="s-row-txt">Kongsi dengan rakan</span>
+                    <img class="s-chev" src="Images/Icons/forward.png" alt="">
+                </button>
             </div>
-            <div style="background:#f1f2f6; padding:20px; border-radius:25px; text-align:left; margin-bottom:20px; width:100%;">
-    <b style="color:#6c5ce7; display:block; margin-bottom:5px; font-size:14px;">Tentang Kami</b>
-    <p style="font-size:12px; color:#666; margin:0; line-height:1.4;">Jaguh Kosa Kata adalah aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
-    </div>
-            <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">KAWALAN IBU BAPA <img src="Images/Icons/lock.png" class="ico" alt=""></button>
-            <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN <img src="Images/Icons/location.png" class="ico" alt=""></button>
-            <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">10.0.0</span> &bull; PIXEL DOVE STUDIO</div>
+
+            <span class="v11-label">LATIHAN BERCETAK</span>
+            <div class="v11-card">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="s-ico" style="background:#FFF1E8;"><img src="Images/Icons/file-text.png" alt=""></span>
+                    <span style="display:flex; flex-direction:column;"><b style="font-size:16px; font-weight:600;">Cetak soalan &amp; jawapan</b><span class="v11-sub" style="font-size:12px;">Skema jawapan di muka surat akhir</span></span>
+                </div>
+                <div class="s-print-grid">
+                    <button class="v11-purple" onclick="printQuestions(false)">Ikut urutan</button>
+                    <button class="v11-white" onclick="printQuestions(true)">Soalan rawak</button>
+                </div>
+            </div>
+
+            <span class="v11-label">TENTANG</span>
+            <div class="v11-card" style="gap:4px;">
+                <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
+                <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
+            </div>
+            <div class="s-version">Versi <span id="v-auto">10.1.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
     <!-- OTHER MODALS -->
-<div id="quit-page">
+<div id="quit-page" class="sheet-overlay">
 <div class="container" style="display:flex;">
 <!-- Tajuk utama (saiz sederhana) -->
 <div style="margin-bottom: 5px;"><img src="Images/Icons/cup.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
-<h1 style="font-size: 24px; margin: 0 0 10px; color: #6c5ce7;">MAHU REHAT SEKEJAP?</h1>
+<h1 style="font-size: 24px; margin: 0 0 10px;">MAHU REHAT SEKEJAP?</h1>
 
 <!-- Penerangan (saiz kecil & warna lembut sikit) -->
 <p style="font-size: 14px; color: #636e72; margin-bottom: 25px; line-height: 1.5; padding: 0 10px;">
@@ -861,10 +1191,10 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 <button class="btn-main btn-alt" onclick="quitToHub()">KE LAMAN UTAMA <img src="Images/Icons/home.png" class="ico" alt=""></button>
 </div>
 </div>
-    <div id="reset-modal"><div class="container" style="display:flex;"><div style="margin:10px 0;"><img src="Images/Icons/trash.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
+    <div id="reset-modal" class="sheet-overlay"><div class="container" style="display:flex;"><div style="margin:10px 0;"><img src="Images/Icons/trash.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main btn-danger" onclick="confirmReset()">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
 
     <!-- v9.9.8: PENGESAHAN BELI KLU -->
-    <div id="hint-confirm-modal" onclick="if (event.target === this) closeHintConfirm()">
+    <div id="hint-confirm-modal" class="sheet-overlay" onclick="if (event.target === this) closeHintConfirm()">
         <div class="container" style="display:flex;">
             <div style="margin-bottom:5px;"><img src="Images/Icons/bulb.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 style="font-size:22px; margin:0 0 10px; color:#6c5ce7;">GUNA KLU HURUF?</h1>
@@ -873,97 +1203,106 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 <img src="Images/Icons/fire.png" alt="" style="width:36px; height:36px; object-fit:contain; flex-shrink:0;">
                 <div id="hint-streak-text" style="font-size:13px; color:#c2410c; font-weight:600; line-height:1.4;"></div>
             </div>
-            <button class="btn-main" id="btn-confirm-hint" style="background:#f1c40f; color:#2d3436; box-shadow:0 8px 0 #d35400;" onclick="confirmBuyHint()">BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin" style="margin:-0.3em 0;">4)</button>
+            <button class="btn-main" id="btn-confirm-hint" onclick="confirmBuyHint()">BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin" style="margin:-0.3em 0;">4)</button>
             <button class="btn-main btn-alt" onclick="closeHintConfirm()">KEMBALI</button>
         </div>
     </div>
 
-    <!-- SKRIN 6: KAMUS -->
-    <div id="kamus-page" class="container">
-        <!-- HEADER: TAJUK + TETAPAN -->
-        <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;"><img src="Images/Icons/medal.png" class="title-ico" alt=""> KOLEKSI KOSA KATA</h1>
-            <div style="display: flex; align-items: center; gap: 6px;">
-                <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
-                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
-            </div>
+    <!-- SKRIN 6: KOLEKSI - v10.1.0 -->
+    <div id="kamus-page" class="container v11">
+        <div class="v11-head">
+            <h1>Koleksi</h1>
+            <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
 
-        <!-- STATISTIK KAMUS: NOMBOR MENYERLAH -->
-        <div style="background: #eeebff; padding: 12px 15px; border-radius: 20px; margin-bottom: 15px; border-left: 6px solid #6c5ce7; width: 100%; display: flex; align-items: center; gap: 15px; text-align: left;">
-            <div id="kamus-stats-num" style="font-size: 40px; font-weight: 600; color: #6c5ce7; line-height: 1; min-width: 50px; text-align: center;">0</div>
-            <div>
-                <div style="font-size: 11px; font-weight: bold; color: #6c5ce7; text-transform: uppercase;">Kosa Kata Dikuasai</div>
-                <p id="kamus-stats-text" style="font-size: 12px; color: #636e72; margin: 3px 0 0;"></p>
-            </div>
+        <div class="k-stat">
+            <div id="kamus-stats-num">0</div>
+            <div><b>Kosa kata dikuasai</b><p id="kamus-stats-text"></p></div>
         </div>
 
-        <input type="text" id="search-kamus" placeholder="Cari perkataan..." oninput="renderKamus()">
+        <label class="k-search">
+            <img src="Images/Icons/zoom.png" alt="">
+            <input type="text" id="search-kamus" placeholder="Cari perkataan..." oninput="renderKamus()" aria-label="Cari perkataan">
+        </label>
 
-        <!-- TUKAR KE GRID -->
-        <div id="kamus-list" style="width: 100%; max-height: 55vh; overflow-y: auto; margin-bottom: 15px;"></div>
+        <div id="kamus-list"></div>
 
+        <nav class="m10-nav">
+            <button onclick="navGo('home')"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button onclick="navGo('map')"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button class="on" onclick="navGo('kamus')"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button onclick="navGo('profil')"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
     </div>
 
-    <!-- SKRIN 7: ULANGKAJI (ARENA TERBUKA) -->
-    <div id="ulangkaji-page" class="container">
-        <!-- TOP BAR ULANGKAJI -->
-        <div style="width:100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="rev-avatar" style="font-size: 20px;"></span>
-                <span class="rev-player-name" style="font-weight:600; font-size:14px; color: #6c5ce7;">Pemain</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 6px;">
-                <div class="star-container coin-pill star-pill"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="rev-stars">0</span></div>
-                <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
-                <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
-            </div>
+    <!-- SKRIN 7: ULANGKAJI - v10.1.0 -->
+    <div id="ulangkaji-page" class="container v11">
+        <div class="v11-head">
+            <button class="m10-iconbtn" onclick="navGo('home')" title="Laman Utama" aria-label="Laman Utama"><img src="Images/Icons/back.png" alt=""></button>
+            <h1 class="t-small">Arena Ulangkaji</h1>
+            <div class="star-pill-v11"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="rev-stars">0</span></div>
         </div>
 
-        <h1 class="brand" style="font-size: 24px;"><img src="Images/Icons/bell.png" class="title-ico" alt=""> ARENA ULANGKAJI</h1>
-
-        <!-- 1. KOTAK SOALAN UTAMA -->
-        <div style="background: #ffffff; padding: 15px; border-radius: 20px; border: 3px solid #6c5ce7; margin-bottom: 10px; width: 100%; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.1);">
-            <small style="color: #6c5ce7; font-weight: bold; text-transform: uppercase; font-size: 10px;">SITUASI UTAMA:</small>
-            <p id="rev-question" style="line-height:1.5; font-size: 16px; margin: 10px 0; font-weight: 600; color: #2d3436;"></p>
+        <div class="v11-dark">
+            <span class="v11-eyebrow rev-eyebrow">SITUASI UTAMA</span>
+            <p id="rev-question"></p>
         </div>
 
-        <!-- 2. KOTAK KLU & SITUASI LAIN (SENTIASA ADA) -->
-        <div id="rev-clue-container" style="background: #eeebff; padding: 12px; border-radius: 20px; margin-bottom: 15px; width: 100%; border-left: 8px solid #a29bfe; text-align: left;">
-            <small style="color: #6c5ce7; font-weight: bold; font-size: 10px;"><img src="Images/Icons/bulb.png" class="ico" alt="" style="width:18px; height:18px; margin:0;"> SITUASI & KLU LAIN:</small>
-            <div id="rev-extra-text" style="font-size: 13px; color: #444; margin-top: 5px; line-height: 1.4; white-space: pre-line;">
-                <!-- Klu akan masuk sini secara automatik -->
-            </div>
+        <div class="v11-card" id="rev-clue-container" style="gap:6px;">
+            <b style="font-size:13px; font-weight:600; color:#5B3FD1; display:flex; align-items:center; gap:4px;"><img src="Images/Icons/bulb.png" alt="" style="width:20px;height:20px;object-fit:contain;"> Klu lain</b>
+            <div id="rev-extra-text"></div>
         </div>
 
-        <!-- 3. SLOT JAWAPAN & PILIHAN -->
         <div class="rev-slot" id="rev-slot-box">KETIK JAWAPAN</div>
-        <div id="rev-options-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;"></div>
+        <div id="rev-options-container"></div>
 
-        <div id="rev-result-text" style="margin:10px; font-weight:bold; min-height: 24px;"></div>
+        <div id="rev-result-text"></div>
+        <button id="btn-next-rev" class="m10-play" style="display:none;" onclick="setupRevision()">SOALAN LAIN <img src="Images/Icons/forward.png" alt=""></button>
 
-        <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN <img src="Images/Icons/forward.png" class="ico" alt=""></button>
-
+        <nav class="m10-nav">
+            <button onclick="navGo('home')"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button onclick="navGo('map')"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button onclick="navGo('kamus')"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button onclick="navGo('profil')"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
     </div>
 
-    <!-- v9.3.0: MODAL PIN IBU BAPA -->
+    <!-- v10.1.0: PIN IBU BAPA (papan nombor) -->
     <div id="parent-pin-modal">
-        <div class="container" style="display:flex; border-color:#6c5ce7;">
-            <div style="margin-bottom: 5px;"><img src="Images/Icons/lock.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
-            <h1 class="brand" style="font-size:24px;">KAWALAN IBU BAPA</h1>
-            <p style="font-size:13px; color:#666;">Masukkan 4 digit PIN untuk akses laporan.</p>
-            <input type="password" id="parent-pin-input" maxlength="4" inputmode="numeric" placeholder="****" style="font-size:32px; letter-spacing:15px; width:60%;">
-            <div id="pin-error"></div>
-            <p style="font-size:10px; color:#aaa; margin-top:-5px;">PIN asal: 1234 (sila tukar selepas masuk)</p>
-            <button class="btn-main" onclick="checkParentPIN()">MASUK <img src="Images/Icons/lock.png" class="ico" alt=""></button>
-            <button class="btn-main btn-alt" onclick="closeParentPIN()">KEMBALI</button>
-            <div class="parent-link" style="margin-top:0;" onclick="openForgotPIN()">Lupa PIN?</div>
+        <div class="pin-wrap">
+            <div class="pin-top">
+                <button class="pin-close" onclick="closeParentPIN()" title="Tutup" aria-label="Tutup"><img src="Images/Icons/back.png" alt=""></button>
+                <div class="pin-badge"><img src="Images/Icons/lock.png" alt=""></div>
+                <span class="v11-eyebrow" style="margin-top:6px;">UNTUK IBU BAPA SAHAJA</span>
+                <h1>Masukkan PIN</h1>
+                <p>4 digit untuk buka laporan prestasi</p>
+                <input type="hidden" id="parent-pin-input">
+                <div id="pin-dots" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+                <div id="pin-error"></div>
+            </div>
+            <div class="pin-pad-wrap">
+                <div class="pin-pad">
+                    <button class="pin-key" onclick="pinKey('1')">1</button>
+                    <button class="pin-key" onclick="pinKey('2')">2</button>
+                    <button class="pin-key" onclick="pinKey('3')">3</button>
+                    <button class="pin-key" onclick="pinKey('4')">4</button>
+                    <button class="pin-key" onclick="pinKey('5')">5</button>
+                    <button class="pin-key" onclick="pinKey('6')">6</button>
+                    <button class="pin-key" onclick="pinKey('7')">7</button>
+                    <button class="pin-key" onclick="pinKey('8')">8</button>
+                    <button class="pin-key" onclick="pinKey('9')">9</button>
+                    <button class="pin-key ghost" onclick="openForgotPIN()">Lupa PIN?</button>
+                    <button class="pin-key" onclick="pinKey('0')">0</button>
+                    <button class="pin-key del" onclick="pinDel()" title="Padam digit" aria-label="Padam digit"><img src="Images/Icons/back.png" alt=""></button>
+                </div>
+                <p class="pin-note">PIN asal: 1234 (sila tukar selepas masuk)</p>
+            </div>
         </div>
     </div>
 
     <!-- v9.4.0: MODAL LUPA PIN (SOALAN KESELAMATAN) -->
-    <div id="parent-forgot-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30001; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
-        <div class="container" style="display:flex; border-color:#6c5ce7;">
+    <div id="parent-forgot-modal" class="sheet-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30001; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
+        <div class="container" style="display:flex;">
             <div style="margin-bottom: 5px;"><img src="Images/Icons/key.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 class="brand" style="font-size:24px;">LUPA PIN</h1>
 
@@ -992,7 +1331,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
     </div>
 
     <!-- v9.4.0: MODAL KOSONGKAN LAPORAN -->
-    <div id="parent-reset-modal" onclick="if (event.target === this) closeParentReset()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
+    <div id="parent-reset-modal" class="sheet-overlay" onclick="if (event.target === this) closeParentReset()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
         <div class="container" style="display:flex;">
             <div style="margin-bottom:5px;"><img src="Images/Icons/trash.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 style="font-size:22px; margin:0 0 10px; color:#ff4757;">KOSONGKAN LAPORAN?</h1>
@@ -1003,68 +1342,80 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 ❌ Senarai kosa kata mencabar
             </div>
             <p style="font-size:12px; color:#2ed573; font-weight:600; margin:0 0 20px;"><img src="Images/Icons/tick.png" class="ico" alt=""> Progress permainan, koin, bintang &amp; mesej tidak terjejas.</p>
-            <button class="btn-main" style="background:#ff4757; box-shadow:0 8px 0 #c0392b;" onclick="confirmParentReset()">YA, KOSONGKAN</button>
+            <button class="btn-main btn-danger" onclick="confirmParentReset()">YA, KOSONGKAN</button>
             <button class="btn-main btn-alt" onclick="closeParentReset()">BATAL</button>
         </div>
     </div>
 
-    <!-- v9.3.0: HALAMAN LAPORAN IBU BAPA -->
-    <div id="parent-page" class="container">
-        <h1 class="brand" style="color:#2d3436; font-size:26px;"><img src="Images/Icons/chart.png" class="title-ico" alt=""> LAPORAN PRESTASI</h1>
-        <p style="font-size:12px; color:#666; margin-top:-5px;">Pemain: <b id="p-name">-</b></p>
-
-        <div class="parent-stat-grid">
-            <div class="parent-stat-box"><small>Ketepatan</small><div id="p-accuracy">0%</div></div>
-            <div class="parent-stat-box"><small>Masa Belajar</small><div id="p-time">0m</div></div>
-            <div class="parent-stat-box"><small>Soalan Selesai</small><div id="p-solved">0</div></div>
-            <div class="parent-stat-box"><small>Jumlah Cubaan</small><div id="p-attempts">0</div></div>
+    <!-- v10.1.0: HALAMAN LAPORAN IBU BAPA -->
+    <div id="parent-page" class="container v11" style="padding-bottom: 18px;">
+        <div class="v11-head">
+            <button class="m10-iconbtn" onclick="mulaMisi()" title="Kembali ke menu" aria-label="Kembali ke menu"><img src="Images/Icons/back.png" alt=""></button>
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2;">
+                <h1 class="t-small">Laporan Prestasi</h1>
+                <span class="v11-sub">Pemain: <b id="p-name">-</b></span>
+            </div>
         </div>
 
-        <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">⚠️ KOSA KATA MENCABAR:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 10px;">Anak kerap salah pada perkataan ini:</p>
-            <div id="struggle-list">Tiada data lagi.</div>
+        <div class="v11-dark">
+            <div class="lp-top" style="display:flex;">
+                <div class="lp-ring" id="p-ring"><div id="p-accuracy">0%</div></div>
+                <div class="lp-top-txt"><span class="v11-eyebrow">KETEPATAN</span><span>Jawapan betul berbanding jumlah cubaan</span></div>
+            </div>
+            <div class="lp-stats">
+                <div class="lp-stat"><div id="p-time">0m</div><small>Masa belajar</small></div>
+                <div class="lp-stat"><div id="p-solved">0</div><small>Soalan selesai</small></div>
+                <div class="lp-stat"><div id="p-attempts">0</div><small>Jumlah cubaan</small></div>
+            </div>
         </div>
 
-        <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/mail.png" class="ico" alt=""> MESEJ UNTUK ANAK:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Laman Utama. Pilih jenis mesej:</p>
+        <div class="v11-card">
+            <div><div class="v11-card-title">Kosa kata mencabar</div><p class="lp-note">Perkataan yang anak kerap salah</p></div>
+            <div id="struggle-list" style="font-size:13px; color:#4A3F7A;">Tiada data lagi.</div>
+        </div>
+
+        <div class="v11-card">
+            <div><div class="v11-card-title"><img src="Images/Icons/mail.png" alt=""> Mesej untuk anak</div><p class="lp-note">Dipaparkan di Laman Utama. Pilih jenis mesej:</p></div>
             <div class="msg-type-grid">
                 <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span><img src="Images/Icons/hadiah.png" alt=""></span>Ganjaran</button>
                 <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span><img src="Images/Icons/mail.png" alt=""></span>Pesanan</button>
                 <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span><img src="Images/Icons/heart.png" alt=""></span>Motivasi</button>
             </div>
-            <textarea id="parent-reward-msg" maxlength="150" rows="4" placeholder="Contoh: Jom makan KFC!" style="width:100%; min-height:110px; padding:12px; margin:10px 0 0; font-size:14px; border:3px solid #eee; border-radius:18px; outline:none; resize:vertical; line-height:1.5; font-family:'Fredoka', sans-serif;"></textarea>
-            <input type="text" id="parent-msg-from" maxlength="25" placeholder="Daripada: cth. Ibu & Ayah" style="padding:10px; margin:8px 0 0; font-size:14px;">
-            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
-                <button class="btn-main btn-small" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
-                <button class="btn-main btn-alt btn-small" style="box-shadow:0 4px 0 #95a5a6 !important;" onclick="clearRewardMsg()">PADAM</button>
+            <label class="v11-field"><span>Mesej</span>
+                <textarea id="parent-reward-msg" maxlength="150" rows="4" placeholder="Contoh: Jom makan KFC!"></textarea></label>
+            <label class="v11-field"><span>Daripada</span>
+                <input type="text" id="parent-msg-from" maxlength="25" placeholder="cth. Ibu & Ayah"></label>
+            <div class="lp-row">
+                <button class="m10-play" onclick="saveRewardMsg()">SIMPAN MESEJ</button>
+                <button class="v11-white" style="height:50px;" onclick="clearRewardMsg()">Padam</button>
             </div>
         </div>
 
-        <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/key.png" class="ico" alt=""> TUKAR PIN:</b>
-            <input type="password" id="parent-new-pin" maxlength="4" inputmode="numeric" placeholder="PIN baru (4 digit)" style="padding:10px; margin:8px 0 0; font-size:14px;">
-            <button class="btn-main btn-small" onclick="changeParentPIN()">TUKAR PIN</button>
+        <div class="v11-card">
+            <div class="v11-card-title"><img src="Images/Icons/key.png" alt=""> Tukar PIN</div>
+            <div class="lp-pin-row">
+                <input type="password" id="parent-new-pin" maxlength="4" inputmode="numeric" placeholder="PIN baru (4 digit)" aria-label="PIN baru">
+                <button class="v11-purple" onclick="changeParentPIN()">Tukar</button>
+            </div>
         </div>
 
-        <!-- v9.4.0: SOALAN KESELAMATAN (UNTUK LUPA PIN) -->
-        <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/sheild.png" class="ico" alt=""> SOALAN KESELAMATAN:</b>
-            <p style="font-size:11px; color:#666; margin:5px 0 0;">Digunakan jika anda lupa PIN. Pilih soalan yang anak tidak tahu jawapannya.</p>
-            <div id="sec-status" style="font-size:11px; font-weight:600; margin-top:8px;"></div>
-            <input type="text" id="sec-question" maxlength="80" placeholder="Soalan: cth. Nama sekolah rendah ayah?" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
-            <input type="text" id="sec-answer" maxlength="40" placeholder="Jawapan" autocomplete="off" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
-            <p style="font-size:10px; color:#aaa; margin:0;">Jawapan tidak sensitif huruf besar/kecil.</p>
-            <button class="btn-main btn-small" onclick="saveSecurityQA()">SIMPAN SOALAN</button>
+        <div class="v11-card">
+            <div class="v11-card-title"><img src="Images/Icons/sheild.png" alt=""> Soalan keselamatan</div>
+            <p class="lp-note">Untuk pulihkan PIN jika terlupa. Pilih soalan yang anak tidak tahu jawapannya.</p>
+            <div id="sec-status"></div>
+            <label class="v11-field"><span>Soalan</span>
+                <input type="text" id="sec-question" maxlength="80" placeholder="cth. Nama sekolah rendah ayah?"></label>
+            <label class="v11-field"><span>Jawapan</span>
+                <input type="text" id="sec-answer" maxlength="40" placeholder="Tidak sensitif huruf besar/kecil" autocomplete="off"></label>
+            <button class="v11-purple" style="height:50px;" onclick="saveSecurityQA()">Simpan soalan</button>
         </div>
 
-        <button class="btn-main" style="background:#ff7675; box-shadow:0 8px 0 #d63031; font-size:14px; padding:12px;" onclick="resetParentStats()">KOSONGKAN LAPORAN <img src="Images/Icons/trash.png" class="ico" alt=""></button>
-        <button class="btn-main btn-alt" onclick="mulaMisi()">KEMBALI KE MENU</button>
+        <button class="v11-danger-line" onclick="resetParentStats()">Kosongkan laporan <img src="Images/Icons/trash.png" class="ico" alt="" style="width:22px;height:22px;margin:0;"></button>
+        <p class="lp-note" style="text-align:center; margin-top:-4px;">Koin, bintang &amp; kemajuan permainan tidak terjejas</p>
     </div>
 
     <!-- MODAL VIDEO KAMUS (ketik kawasan gelap di luar kotak untuk tutup) -->
-    <div id="kamus-video-modal" onclick="if (event.target === this) closeKamusVideo()">
+    <div id="kamus-video-modal" class="sheet-overlay" onclick="if (event.target === this) closeKamusVideo()">
         <div class="container" style="display:flex;">
             <h2 id="modal-title" class="brand"></h2>
             <div class="video-wrapper"><video id="modal-video-player" controls playsinline></video></div>
@@ -1127,16 +1478,49 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
         function clearPinError() {
             document.getElementById('pin-error').style.display = 'none';
-            document.getElementById('parent-pin-input').classList.remove('pin-wrong');
+            document.getElementById('pin-dots').classList.remove('pin-wrong');
         }
+
+        /* v10.1.0: PAPAN NOMBOR PIN */
+        function renderPinDots() {
+            const n = document.getElementById('parent-pin-input').value.length;
+            document.querySelectorAll('#pin-dots span').forEach((d, i) => d.classList.toggle('on', i < n));
+        }
+        function setPinPadDisabled(off) {
+            document.querySelectorAll('#parent-pin-modal .pin-key:not(.ghost)').forEach(b => b.disabled = off);
+        }
+        function pinKey(d) {
+            if (Date.now() < pinLockUntil) return;
+            const input = document.getElementById('parent-pin-input');
+            if (input.value.length >= 4) return;
+            if (input.value.length === 0) clearPinError();
+            input.value += d;
+            renderPinDots();
+            if (input.value.length === 4) setTimeout(checkParentPIN, 150); // semak automatik
+        }
+        function pinDel() {
+            if (Date.now() < pinLockUntil) return;
+            const input = document.getElementById('parent-pin-input');
+            input.value = input.value.slice(0, -1);
+            renderPinDots();
+        }
+        // Papan kekunci fizikal (komputer) juga boleh digunakan
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('parent-pin-modal').style.display !== 'flex') return;
+            if (document.getElementById('parent-forgot-modal').style.display === 'flex') return;
+            if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinKey(e.key); }
+            else if (e.key === 'Backspace') { e.preventDefault(); pinDel(); }
+            else if (e.key === 'Enter') { e.preventDefault(); checkParentPIN(); }
+            else if (e.key === 'Escape') closeParentPIN();
+        });
 
         function openParentPIN() {
             const input = document.getElementById('parent-pin-input');
             input.value = "";
             clearPinError();
+            renderPinDots();
             document.getElementById('parent-pin-modal').style.display = 'flex';
             if (Date.now() < pinLockUntil) startPinLockCountdown();
-            else setTimeout(() => input.focus(), 100);
         }
         function closeParentPIN() {
             clearPinError();
@@ -1146,15 +1530,16 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         function startPinLockCountdown() {
             const input = document.getElementById('parent-pin-input');
             input.disabled = true;
+            setPinPadDisabled(true);
             clearInterval(pinLockTimer);
             const tick = () => {
                 const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
                 if (left <= 0) {
                     clearInterval(pinLockTimer);
                     input.disabled = false;
+                    setPinPadDisabled(false);
                     pinWrongCount = 0;
                     clearPinError();
-                    input.focus();
                     return;
                 }
                 showPinError(`<img src="Images/Icons/lock.png" class="ico" alt=""> Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`);
@@ -1169,9 +1554,10 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             if (pinLockUntil && pinWrongCount >= PIN_MAX_TRIES) { pinWrongCount = 0; pinLockUntil = 0; } // kunci dah tamat
 
             if (!input.value) { showPinError("⚠️ Sila masukkan PIN dahulu."); return; }
+            const dots = document.getElementById('pin-dots');
             if (input.value.length < 4) {
                 showPinError("⚠️ PIN mesti 4 digit.");
-                input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong');
+                dots.classList.remove('pin-wrong'); void dots.offsetWidth; dots.classList.add('pin-wrong');
                 return;
             }
 
@@ -1179,6 +1565,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 pinWrongCount = 0;
                 input.value = "";
                 clearPinError();
+                renderPinDots();
                 renderParentStats();
                 showPage('parent-page');
                 return;
@@ -1187,7 +1574,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             // PIN salah
             pinWrongCount++;
             input.value = "";
-            input.classList.remove('pin-wrong'); void input.offsetWidth; input.classList.add('pin-wrong'); // ulang animasi goncang
+            renderPinDots();
+            dots.classList.remove('pin-wrong'); void dots.offsetWidth; dots.classList.add('pin-wrong'); // ulang animasi goncang
             if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
 
             if (pinWrongCount >= PIN_MAX_TRIES) {
@@ -1195,8 +1583,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 startPinLockCountdown();
             } else {
                 const left = PIN_MAX_TRIES - pinWrongCount;
-                showPinError(`❌ PIN salah! Cuba lagi.<br><small style="font-weight:400;">Baki cubaan: ${left}</small>`);
-                input.focus();
+                showPinError(`PIN salah. Baki cubaan: ${left}`);
             }
         }
 
@@ -1210,6 +1597,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
             document.getElementById('p-name').innerText = localStorage.getItem('jaguh_name') || "-";
             document.getElementById('p-accuracy').innerText = accuracy + "%";
+            document.getElementById('p-ring').style.setProperty('--p', accuracy);
             document.getElementById('p-time').innerText = formatPlayTime(timeSec);
             document.getElementById('p-solved').innerText = maxLevelReached;
             document.getElementById('p-attempts').innerText = attempts;
@@ -1226,7 +1614,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                     area.appendChild(tag);
                 });
             } else {
-                area.innerHTML = 'Anak anda belum menunjukkan sebarang kelemahan. Bagus! <img src="Images/Icons/thumb-up.png" class="ico" alt="">';
+                area.innerHTML = 'Belum ada perkataan mencabar. Bagus! <img src="Images/Icons/thumb-up.png" class="ico" alt="">';
             }
 
             document.getElementById('parent-reward-msg').value = localStorage.getItem('jaguh_reward_msg') || "";
@@ -1300,6 +1688,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 pinWrongCount = 0; pinLockUntil = 0;
                 clearInterval(pinLockTimer);
                 document.getElementById('parent-pin-input').disabled = false;
+                setPinPadDisabled(false);
                 closeForgotPIN();
                 closeParentPIN();
                 renderParentStats();
@@ -1401,6 +1790,14 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             }
         }
         /* ===== TAMAT TRACKING IBU BAPA ===== */
+
+        /* v10.1.0: MENU BAWAH (semua skrin) */
+        function navGo(target) {
+            cancelNextLevel();
+            pendingAdvance = false;
+            const go = { home: mulaMisi, map: renderMap, kamus: openKamus, profil: showDashboard }[target];
+            if (go) go();
+        }
 
         let alertTimer;
         function jaguhAlert(msg, color = "#ff4757") {
@@ -1629,8 +2026,8 @@ function renderKamus() {
     // Update Statistik dengan ayat yang lebih puitis
     document.getElementById('kamus-stats-num').innerText = unlocked.length;
     statsEl.innerText = unlocked.length
-        ? `Luar biasa, Pahlawan! Teruskan mengumpul kosa kata hebat. ✨`
-        : `Koleksi masih kosong. Jom mula misi! ⚔️`;
+        ? `Teruskan mengumpul, Pahlawan!`
+        : `Koleksi masih kosong. Jom mula misi!`;
 
     if (!unlocked.length) { list.innerHTML = "<p style='grid-column:1/-1'>Koleksi kosong. Jawab soalan dulu!</p>"; return; }
     if (!results.length) { list.innerHTML = "<p style='grid-column:1/-1'>Tiada kosa kata dijumpai <img src='Images/Icons/zoom.png' class='ico' alt=''></p>"; return; }
@@ -1675,7 +2072,7 @@ function toggleKamusVid(btn, vidSrc) {
 
     // Set Active
     item.classList.add('active-vid');
-    btn.innerText = "✖️";
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
     // Buat Panel Video (accordion terus bawah perkataan)
     const panel = document.createElement('div');
@@ -1721,8 +2118,6 @@ let currentRevData = null; // Simpan data soalan semasa
 
 function setupRevision() {
     syncStats(); // Pastikan stats paling latest
-    setAvatarEl(document.querySelector('.rev-avatar'), true);
-    document.querySelector('.rev-player-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
     document.getElementById('rev-stars').innerText = stars;
 
     const slot = document.getElementById('rev-slot-box');
@@ -1734,8 +2129,7 @@ function setupRevision() {
     revSolved = false;
     wrongGuesses = []; // Reset setiap kali soalan baru bermula
     slot.innerText = "KETIK JAWAPAN";
-    slot.style.background = "#f1f2f6";
-    slot.style.color = "#6c5ce7";
+    slot.classList.remove('ok', 'bad');
     nextBtn.style.display = "none";
     resText.innerText = "";
 
@@ -1787,8 +2181,8 @@ function setupRevision() {
         // --- JAWAPAN BETUL ---
         revSolved = true;
         if (wrongGuesses.length === 0) trackAttempt(true, currentRevAns); // Betul cubaan pertama sahaja dikira
-        slot.style.background = "#2ed573";
-        slot.style.color = "#fff";
+        slot.classList.remove('bad'); slot.classList.add('ok');
+        b.classList.add('ok');
         confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
 
         stars += 2;
@@ -1796,13 +2190,13 @@ function setupRevision() {
         document.getElementById('rev-stars').innerText = stars;
 
         resText.innerHTML = 'TEPAT! +2 <img src="Images/Icons/bintang.png" class="ico" alt="">';
-        resText.style.color = "#2ed573";
+        resText.style.color = "#0C7A5B";
         nextBtn.style.display = "block";
         if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
         } else {
         // --- JAWAPAN SALAH ---
-        slot.style.background = "#ff4757";
-        slot.style.color = "#fff";
+        slot.classList.remove('ok'); slot.classList.add('bad');
+        b.classList.add('bad');
 
         // LOGIK BARU: Hanya tolak bintang kalau belum pernah teka jawapan salah ni
         if (!wrongGuesses.includes(o)) {
@@ -1816,7 +2210,7 @@ function setupRevision() {
         resText.innerHTML = 'Masih Salah! Cuba pilihan lain <img src="Images/Icons/ghost.png" class="ico" alt="">';
         }
 
-        resText.style.color = "#ff4757";
+        resText.style.color = "#B4381C";
         if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
         }
         };
@@ -1907,10 +2301,9 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
     const inputField = document.getElementById('user-input');
     const submitBtn = document.getElementById('submit-btn');
     
-            document.getElementById('game-name').innerText = localStorage.getItem('jaguh_name'); 
             setAvatarEl(document.getElementById('game-avatar'), true);
-            document.getElementById('game-level-title').innerText = `LEVEL ${levelNum}: ${ranks[levelNum-1].title}`;
-            document.getElementById('level-text').innerText = `SOALAN ${idx + 1}`;
+            document.getElementById('game-level-title').innerText = `Level ${levelNum} · ${ranks[levelNum-1].title}`;
+            document.getElementById('level-text').innerText = `Soalan ${idx + 1}`;
             document.getElementById('game-question').innerText = data.q || "Tonton video dan teka aksi ini!";
             document.getElementById('video-source').src = data.vid;
             video.load();
@@ -2067,7 +2460,7 @@ function checkAnswer() {
             btnQ.classList.remove('active'); btnH.classList.remove('active');
             if (t === 'q') {
                 btnQ.classList.add('active');
-                area.innerHTML = `"${(data.example || '').replace(/_+/g, `<b style='color:#6c5ce7;'>${isAnswered ? data.word.toLowerCase() : '______'}</b>`)}"`;
+                area.innerHTML = `"${(data.example || '').replace(/_+/g, `<b style='color:#5B3FD1;'>${isAnswered ? data.word.toLowerCase() : '______'}</b>`)}"`;
             } else {
                 btnH.classList.add('active');
                 area.innerHTML = `
@@ -2125,37 +2518,80 @@ function checkAnswer() {
             document.getElementById('dash-stars-display').innerText = stars; // Papar bintang kat profile
             const levelIdx = Math.min(Math.floor(maxLevelReached / 50), ranks.length - 1);
             document.getElementById('dash-gelaran').innerText = ranks[levelIdx].title;
+            // v10.1.0: kemajuan ke level seterusnya
+            const pr = levelProgress();
+            document.getElementById('dash-prog-label').innerText = pr.isTop ? 'Level tertinggi' : `Ke Level ${pr.levelNum + 1}`;
+            document.getElementById('dash-prog-text').innerText = pr.inLevel + '/50';
+            document.getElementById('dash-prog-fill').style.width = (pr.inLevel / 50 * 100) + '%';
             showPage('dashboard-page'); 
+        }
+
+        // v10.1.0: kiraan kemajuan dikongsi (Laman Utama, Peta, Profil)
+        function levelProgress() {
+            const levelNum = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            const total = gameData.length || 0;
+            const allDone = total > 0 && maxLevelReached >= total;
+            const isTop = levelNum >= ranks.length;
+            const inLevel = allDone || isTop ? Math.min(maxLevelReached - (levelNum - 1) * 50, 50) : maxLevelReached % 50;
+            return { levelNum, inLevel, allDone, isTop, total };
         }
 
         function renderMap() {
             cancelNextLevel();
             // Pemain baru (belum daftar nama) → hantar ke halaman daftar dulu
             if (!localStorage.getItem('jaguh_name')) { showPage('startup-page'); return; }
+            syncStats();
             const area = document.getElementById('map-area'); area.innerHTML = "";
+            const isAdmin = localStorage.getItem('jaguh_name') === SECRET_KEY;
 
-   // Check kalau nama yang didaftar ialah mmr0518
-    const isAdmin = localStorage.getItem('jaguh_name') === SECRET_KEY;
-            
+            // Kad level semasa
+            const pr = levelProgress();
+            document.getElementById('map-hero-eyebrow').innerText = `LEVEL ${pr.levelNum} DARIPADA ${ranks.length}`;
+            document.getElementById('map-hero-title').innerText = ranks[pr.levelNum - 1].title;
+            document.getElementById('map-hero-fill').style.width = (pr.inLevel / 50 * 100) + '%';
+            document.getElementById('map-hero-text').innerText = pr.inLevel + '/50';
+            const nextQ = Math.min(maxLevelReached + 1, pr.total || maxLevelReached + 1);
+            document.getElementById('map-hero-btn').innerText = pr.allDone ? 'ULANG SOALAN TERAKHIR' : `SAMBUNG SOALAN ${nextQ}`;
+
             ranks.forEach((r, i) => {
-                let div = document.createElement('div'); div.className = "map-section";
-                div.innerHTML = `<div class="map-section-title">Level ${i+1}: ${r.title}</div>`;
-                let grid = document.createElement('div'); grid.className = "level-grid";
-                for (let l = r.range[0]; l <= Math.min(r.range[1], gameData.length); l++) {
-                    let node = document.createElement('div'); node.className = "level-node"; node.innerText = l;
+                const first = r.range[0];
+                const last = Math.min(r.range[1], gameData.length || r.range[1]);
+                if (gameData.length && first > gameData.length) return; // tiada soalan untuk level ini
+                const open = isAdmin || first <= maxLevelReached + 1;
 
- // MOD ADMIN: Kalau isAdmin TRUE, semua node jadi 'unlocked'
-            if (l <= maxLevelReached + 1 || isAdmin) { 
-            node.classList.add('unlocked');
-            if (l === maxLevelReached + 1)                                     node.classList.add('current');
-            node.onclick = () => startLevel(l - 1);
-            }
-            grid.appendChild(node);
-            }
-            div.appendChild(grid); 
-            area.appendChild(div);
+                if (!open) {
+                    // Level berkunci: kad ringkas
+                    const card = document.createElement('div');
+                    card.className = 'map-card map-locked';
+                    const hint = (i > 0 && ranks[i - 1].range[0] <= maxLevelReached + 1)
+                        ? `Selesaikan Level ${i} untuk buka`
+                        : `Soalan ${first}–${r.range[1]}`;
+                    card.innerHTML = `<span class="map-lock-ico"><img src="Images/Icons/lock.png" alt=""></span>
+                        <span class="map-locked-txt"><b>Level ${i + 1} · ${r.title}</b><span>${hint}</span></span>`;
+                    area.appendChild(card);
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'map-card';
+                card.innerHTML = `<div class="map-card-head"><b>Level ${i + 1} · ${r.title}</b><span>Soalan ${first}–${last}</span></div>`;
+                const grid = document.createElement('div'); grid.className = "level-grid";
+                for (let l = first; l <= last; l++) {
+                    const node = document.createElement('div'); node.className = "level-node"; node.innerText = l;
+                    if (l <= maxLevelReached + 1 || isAdmin) {
+                        node.classList.add('unlocked');
+                        if (l === maxLevelReached + 1) node.classList.add('current');
+                        node.onclick = () => startLevel(l - 1);
+                    }
+                    grid.appendChild(node);
+                }
+                card.appendChild(grid);
+                area.appendChild(card);
             });
             showPage('map-page');
+            // Skrol ke soalan semasa
+            const cur = area.querySelector('.level-node.current');
+            if (cur) setTimeout(() => cur.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
         }
 function setVideoBtn(isPlaying) {
             document.getElementById('btn-video-toggle').innerHTML = `<img src="Images/Icons/${isPlaying ? 'pause' : 'play'}.png" class="ico" alt="${isPlaying ? 'Henti' : 'Main'}">`;
@@ -2287,12 +2723,13 @@ function toggleMeaning(el) {
 }
         
         // Ingat dari mana Tetapan dibuka, supaya KEMBALI hantar ke skrin yang betul
-        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, pendingAdvance = false;
+        let settingsFromGame = false, settingsFromKamus = false, settingsFromRev = false, settingsFromMenu = false, settingsFromMap = false, pendingAdvance = false;
         function openSettings() {
             settingsFromMenu = document.getElementById('menu-page').style.display === 'flex';
             settingsFromGame = document.getElementById('game-page').style.display === 'flex';
             settingsFromKamus = document.getElementById('kamus-page').style.display === 'flex';
             settingsFromRev = document.getElementById('ulangkaji-page').style.display === 'flex';
+            settingsFromMap = document.getElementById('map-page').style.display === 'flex';
             // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
             if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
             showPage('settings-page');
@@ -2313,6 +2750,7 @@ function toggleMeaning(el) {
             if (settingsFromRev) { settingsFromRev = false; showPage('ulangkaji-page'); return; }
             // Balik ke Laman Utama kalau Tetapan dibuka dari situ
             if (settingsFromMenu) { settingsFromMenu = false; mulaMisi(); return; }
+            if (settingsFromMap) { settingsFromMap = false; renderMap(); return; }
             if(localStorage.getItem('jaguh_name')) showDashboard(); else showPage('startup-page');
         }
         // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh peralihan soalan
@@ -2341,8 +2779,6 @@ function toggleMeaning(el) {
             window.location.reload();
         }
         document.getElementById('user-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAnswer(); });
-        document.getElementById('parent-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkParentPIN(); });
-        document.getElementById('parent-pin-input').addEventListener('input', () => { if (Date.now() >= pinLockUntil) clearPinError(); });
         document.getElementById('forgot-answer').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkForgotAnswer(); });
         document.getElementById('forgot-answer').addEventListener('input', () => { if (Date.now() >= pinLockUntil) document.getElementById('forgot-error').style.display = 'none'; });
 
@@ -2561,7 +2997,7 @@ function confirmBuyHint() {
         const box = document.createElement('span');
         box.innerText = char;
         // Styling huruf bantuan
-        box.style.cssText = "background: #fff; border: 2px solid #6c5ce7; color: #6c5ce7; padding: 5px 12px; border-radius: 10px; font-weight: bold; font-size: 18px; box-shadow: 0 3px 0 #eeebff;";
+        box.style.cssText = "background: #fff; border: 2px solid #5B3FD1; color: #5B3FD1; padding: 5px 12px; border-radius: 10px; font-weight: 600; font-size: 18px; box-shadow: 0 3px 0 #E3D6F7;";
         displayArea.appendChild(box);
     });
     
