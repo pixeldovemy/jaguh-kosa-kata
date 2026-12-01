@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.9.9
+VERSION: 10.0.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
    <link rel="apple-touch-icon" href="https://via.placeholder.com/192">
     
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Bagel+Fat+One&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
@@ -484,6 +484,101 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 }
 #btn-buy-hint .ico { margin: -0.3em 0 -0.3em 4px; }
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
+
+/* ===== v10.0.0: LAMAN UTAMA BAHARU (gabungan A + B, maskot tenggiling) ===== */
+#menu-page.m10 {
+    background: #FFF8EC; border-color: #FFF8EC; padding: 18px 16px 0;
+    text-align: left; align-items: stretch; gap: 12px; overflow: hidden; color: #2A1E5C;
+}
+.m10 button { font-family: 'Fredoka', sans-serif; cursor: pointer; }
+.m10-top { display: flex; align-items: center; gap: 10px; }
+.m10-avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+    background: #2B2150; border: 3px solid #C6F432; display: flex; align-items: center; justify-content: center;
+}
+.m10-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: transparent; }
+.m10-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.m10-name { font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m10-rank { font-size: 12px; font-weight: 500; color: #6B5FA0; }
+.m10-iconbtn {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0; padding: 0;
+    background: #fff; border: 2px solid #F2E6CC; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 #F2E6CC;
+}
+.m10-iconbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #F2E6CC; }
+.m10-iconbtn img { width: 26px; height: 26px; object-fit: contain; }
+.m10-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; cursor: pointer; }
+.m10-stat { background: #F4EEFF; border-radius: 14px; padding: 8px 2px 6px; text-align: center; }
+.m10-stat-num { font-size: 20px; font-weight: 600; line-height: 1.1; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.m10-stat-num img { width: 18px; height: 18px; object-fit: contain; }
+.m10-stat-lbl { font-size: 11px; font-weight: 500; color: #6B5FA0; }
+#menu-page.m10 #reward-banner { margin-bottom: 0; }
+.m10-hero-wrap { position: relative; margin-top: 18px; }
+.m10-hero {
+    background: #231A45; border-radius: 26px; padding: 18px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.m10-hero::before {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
+    border-radius: 50%; background: #2E2459;
+}
+.m10-hero > * { position: relative; }
+.m10-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; color: #C6F432; }
+.m10-logo { margin: 0; font-size: 36px; font-weight: 600; line-height: 0.95; width: 58%; }
+.m10-logo .a { color: #B9A8FF; display: block; }
+.m10-logo .b { color: #FF8A6E; display: block; }
+.m10-desc { font-size: 13px; font-weight: 500; color: #CFC7F2; line-height: 1.4; width: 58%; margin: 0; }
+.m10-progress { display: flex; align-items: center; gap: 8px; }
+.m10-bar { flex: 1; height: 8px; background: #3A2E6B; border-radius: 4px; overflow: hidden; }
+.m10-bar span { display: block; height: 100%; width: 0; background: #C6F432; border-radius: 4px; transition: width 0.5s ease-out; }
+.m10-progress small { font-size: 12px; font-weight: 500; color: #CFC7F2; }
+.m10-play {
+    height: 56px; border: none; border-radius: 18px; background: #C6F432; color: #120D24;
+    font-size: 18px; font-weight: 600; letter-spacing: 1px; box-shadow: 0 5px 0 #8FB51C;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.m10-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #8FB51C; }
+.m10-play img { width: 26px; height: 26px; object-fit: contain; }
+.m10-mascot {
+    position: absolute; right: 0; top: -26px; width: 42%; max-width: 170px; z-index: 2;
+    pointer-events: none; filter: drop-shadow(0 6px 8px rgba(18, 13, 36, 0.35));
+    animation: heroBounce 2.8s ease-in-out infinite;
+}
+.m10-card { background: #fff; border: 2px solid #F2E6CC; border-radius: 20px; padding: 12px 14px; }
+.m10-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+.m10-card-head b { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.m10-card-head b img { width: 22px; height: 22px; object-fit: contain; }
+.m10-card-head span { font-size: 12px; font-weight: 500; color: #6B5FA0; text-align: right; }
+.m10-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.m10-day {
+    height: 38px; border-radius: 12px; background: #F4EEFF; color: #6B5FA0;
+    font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.m10-day.done { background: #FF6B4A; color: #fff; }
+.m10-day.today { box-shadow: inset 0 0 0 2px #5B3FD1; }
+.m10-day.done.today { box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #FF6B4A; }
+.m10-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.m10-tile {
+    border: none; border-radius: 22px; padding: 14px; color: #fff; text-align: left;
+    display: flex; flex-direction: column; gap: 4px; min-height: 120px;
+}
+.m10-tile:active { transform: translateY(3px); }
+.m10-tile img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 1.5px #fff); }
+.m10-tile b { font-size: 17px; font-weight: 600; line-height: 1.15; }
+.m10-tile small { font-size: 12px; font-weight: 500; opacity: 0.95; }
+.m10-tile.green { background: #13B88A; box-shadow: 0 5px 0 #0C8A67; }
+.m10-tile.coral { background: #FF6B4A; box-shadow: 0 5px 0 #D44A2C; }
+.m10-nav {
+    margin: 4px -16px 0; background: #fff; border-top: 2px solid #F2E6CC;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 10px;
+}
+.m10-nav button {
+    background: none; border: none; padding: 4px 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 12px; font-weight: 500; color: #6B5FA0;
+}
+.m10-nav button img { width: 26px; height: 26px; object-fit: contain; opacity: 0.55; filter: grayscale(0.6); }
+.m10-nav button.on { color: #5B3FD1; font-weight: 600; }
+.m10-nav button.on img { opacity: 1; filter: none; }
     </style>
 </head>
 <body>
@@ -524,21 +619,25 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! <img src="Images/Icons/sheild.png" class="ico" alt=""></button>
     </div>
 
-    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
-    <div id="menu-page" class="container">
-        <div style="width: 100%; display: flex; justify-content: flex-end;">
-            <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
+    <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 10.0.0 (reka bentuk baharu A + B) -->
+    <div id="menu-page" class="container m10">
+        <!-- BAR ATAS: avatar, nama, gelaran, kunci ibu bapa, tetapan -->
+        <div class="m10-top">
+            <div class="m10-avatar" id="user-hi-avatar"></div>
+            <div class="m10-who">
+                <span class="m10-name" id="user-hi-name">Pahlawan</span>
+                <span class="m10-rank" id="menu-rank">Pelajar Tekun</span>
+            </div>
+            <button class="m10-iconbtn" onclick="openParentPIN()" title="Kawalan Ibu Bapa" aria-label="Kawalan Ibu Bapa"><img src="Images/Icons/lock.png" alt=""></button>
+            <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
-        <!-- v9.4.0: TAJUK UTAMA LAMAN UTAMA -->
-        <div class="hero-title-wrap">
-            <div class="hero-badge"><img src="Images/Icons/trofi.png" alt=""></div>
-            <h1 class="hero-title">JAGUH<br><span>KOSA KATA</span></h1>
-            <p class="hero-sub">Permainan Interaktif Memperkasa Bahasa Melayu</p>
-        </div>
-        
-        <!-- 1. GREETING (ANTARA TAJUK & BUTTON) -->
-        <div id="menu-greeting" style="margin-bottom: 20px; font-weight: 600; color: #6c5ce7; font-size: 18px;">
-            Hai, <span id="user-hi-name">Pahlawan</span> <span id="user-hi-avatar"></span>
+
+        <!-- STATISTIK (ketik untuk Profil Penuh) -->
+        <div class="m10-stats" id="menu-mini-profile" onclick="showDashboard()" title="Lihat Profil Penuh">
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#C57A00;"><img src="Images/Icons/koin.png" alt=""><span id="mini-score">0</span></div><div class="m10-stat-lbl">Koin</div></div>
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#C2246E;"><img src="Images/Icons/bintang.png" alt=""><span id="mini-stars">0</span></div><div class="m10-stat-lbl">Bintang</div></div>
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#5B3FD1;"><span id="mini-level-num">1</span></div><div class="m10-stat-lbl">Level</div></div>
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#0E7FA3;"><span id="mini-soalan">1</span></div><div class="m10-stat-lbl">Soalan</div></div>
         </div>
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
@@ -551,37 +650,51 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             </div>
         </div>
 
-        <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
-            <!-- 2. FLOW TERUS KE PETA LEVEL -->
-            <button class="btn-main" onclick="renderMap()">MOD PERMAINAN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
-            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">KOLEKSI KOSA KATA <img src="Images/Icons/fav-folder.png" class="ico" alt=""></button>
-            <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()">ARENA ULANGKAJI <img src="Images/Icons/bell.png" class="ico" alt=""></button>
+        <!-- KAD CABARAN (gelap) + MASKOT TENGGILING -->
+        <div class="m10-hero-wrap">
+            <div class="m10-hero">
+                <span class="m10-eyebrow">CABARAN HARIAN</span>
+                <h1 class="m10-logo"><span class="a">Jaguh</span><span class="b">Kosa Kata</span></h1>
+                <p class="m10-desc" id="hero-desc">Jawab soalan, kumpul koin dan naik level.</p>
+                <div class="m10-progress">
+                    <div class="m10-bar"><span id="hero-progress-fill"></span></div>
+                    <small id="hero-progress-text">0/50</small>
+                </div>
+                <button class="m10-play" onclick="playFromHome()">MULA BERTARUNG <img src="Images/Icons/flash.png" alt=""></button>
+            </div>
+            <img class="m10-mascot" src="Images/maskot-pahlawan.png" alt="" onerror="this.style.display='none'">
         </div>
 
-        <!-- 3. MINI PROFILE (DI BAWAH SEKALI) -->
-        <div id="menu-mini-profile" style="width: 100%; background: #eeebff; padding: 15px; border-radius: 25px; border: 2px solid #ffffff; cursor: pointer;" onclick="showDashboard()">
-        <div style="font-size: 10px; color: #6c5ce7; font-weight: bold; text-transform: uppercase; margin-bottom: 10px;">Status Pahlawan:</div>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
-        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/koin.png" class="ico" alt="Koin"> <span id="mini-score">0</span></div>
-        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">KOIN</small>
+        <!-- RENTAK HARIAN (7 hari = bonus koin) -->
+        <div class="m10-card">
+            <div class="m10-card-head">
+                <b><img src="Images/Icons/fire.png" alt=""> Rentak harian</b>
+                <span id="daily-msg">7 hari = 50 koin</span>
+            </div>
+            <div class="m10-week" id="daily-week"></div>
         </div>
-        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/bintang.png" class="ico" alt="Bintang"> <span id="mini-stars">0</span></div>
-        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">BINTANG</small>
+
+        <!-- JUBIN KOLEKSI & ULANGKAJI -->
+        <div class="m10-tiles">
+            <button class="m10-tile green" onclick="openKamus()">
+                <img src="Images/Icons/fav-folder.png" alt="">
+                <b>Koleksi Kosa Kata</b>
+                <small id="tile-kamus">0 perkataan dikumpul</small>
+            </button>
+            <button class="m10-tile coral" onclick="openUlangkaji()">
+                <img src="Images/Icons/bell.png" alt="">
+                <b>Arena Ulangkaji</b>
+                <small>Uji semula kata sukar</small>
+            </button>
         </div>
-        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/bookmark-fav.png" class="ico" alt=""> <span id="mini-level-num">1</span></div>
-        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">LEVEL</small>
-        </div>
-        <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/file-text.png" class="ico" alt=""> <span id="mini-soalan">1</span></div>
-        <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">SOALAN</small>
-        </div>
-        </div>
-        <div style="font-size: 9px; color: #a29bfe; margin-top: 10px;">Ketik untuk lihat Profil Penuh <img src="Images/Icons/zoom.png" class="ico" alt=""></div>
-        </div>
-        <div class="parent-link" onclick="openParentPIN()"><img src="Images/Icons/lock.png" class="ico" alt="" style="width:18px; height:18px; margin:0;"> Kawalan Ibu Bapa</div>
+
+        <!-- MENU BAWAH -->
+        <nav class="m10-nav">
+            <button class="on" onclick="mulaMisi()"><img src="Images/Icons/home.png" alt="">Utama</button>
+            <button onclick="renderMap()"><img src="Images/Icons/flash.png" alt="">Peta</button>
+            <button onclick="openKamus()"><img src="Images/Icons/medal.png" alt="">Koleksi</button>
+            <button onclick="showDashboard()"><img src="Images/Icons/bookmark-fav.png" alt="">Profil</button>
+        </nav>
     </div>
 
     <!-- 1. STARTUP -->
@@ -728,7 +841,7 @@ BELI KLU <img src="Images/Icons/bulb.png" class="ico" alt="">
             <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">KAWALAN IBU BAPA <img src="Images/Icons/lock.png" class="ico" alt=""></button>
             <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN <img src="Images/Icons/location.png" class="ico" alt=""></button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.9</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">10.0.0</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -1406,19 +1519,96 @@ function initGame(isReturning = false) {
                 return;
             }
 
-            // Update Greeting di Laman Utama
-            document.getElementById('user-hi-name').innerText = name;
-            setAvatarEl(document.getElementById('user-hi-avatar'), true);
+            // v10.0.0: Rentak harian dikemas kini dulu (boleh tambah koin bonus)
+            updateDailyStreak();
 
-            // Update Mini Profile di Laman Utama
+            // Bar atas: nama, avatar & gelaran
+            const levelNum = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            document.getElementById('user-hi-name').innerText = name;
+            setAvatarEl(document.getElementById('user-hi-avatar'));
+            document.getElementById('menu-rank').innerText = ranks[levelNum - 1].title;
+
+            // Statistik
             document.getElementById('mini-score').innerText = score;
             document.getElementById('mini-stars').innerText = stars;
-            document.getElementById('mini-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            document.getElementById('mini-level-num').innerText = levelNum;
             document.getElementById('mini-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
-            updateRewardBanner();
 
+            // Kad cabaran: kemajuan dalam level semasa (50 soalan setiap level)
+            const total = gameData.length || 0;
+            const allDone = total > 0 && maxLevelReached >= total;
+            const isTopLevel = levelNum >= ranks.length;
+            const inLevel = allDone || isTopLevel ? Math.min(maxLevelReached - (levelNum - 1) * 50, 50) : maxLevelReached % 50;
+            document.getElementById('hero-progress-fill').style.width = (inLevel / 50 * 100) + '%';
+            document.getElementById('hero-progress-text').innerText = inLevel + '/50';
+            document.getElementById('hero-desc').innerText = allDone
+                ? 'Semua soalan selesai! Ulang kaji untuk kekal jaguh.'
+                : isTopLevel
+                    ? 'Anda di level tertinggi. Teruskan, Jaguh Ulung!'
+                    : `Lagi ${50 - inLevel} soalan untuk naik ke Level ${levelNum + 1}.`;
+            document.getElementById('tile-kamus').innerText = `${Math.min(maxLevelReached, total || maxLevelReached)} perkataan dikumpul`;
+
+            updateRewardBanner();
             showPage('menu-page');
         }
+
+        // v10.0.0: Butang MULA BERTARUNG — terus ke soalan semasa
+        function playFromHome() {
+            if (!gameData.length) { renderMap(); return; }
+            startLevel(Math.min(maxLevelReached, gameData.length - 1));
+        }
+
+        /* ===== v10.0.0: RENTAK HARIAN (buka app setiap hari, 7 hari berturut = +50 koin) ===== */
+        const DAILY_BONUS = 50, DAILY_TARGET = 7;
+        const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+        function updateDailyStreak() {
+            const now = new Date();
+            const today = dayKey(now);
+            const last = localStorage.getItem('jaguh_daily_last');
+            let streak = parseInt(localStorage.getItem('jaguh_daily_streak')) || 0;
+            let days = JSON.parse(localStorage.getItem('jaguh_daily_days') || '[]');
+
+            if (last !== today) {
+                const y = new Date(now); y.setDate(y.getDate() - 1);
+                streak = (last === dayKey(y)) ? streak + 1 : 1;
+                days.push(today);
+                days = days.slice(-14);
+                localStorage.setItem('jaguh_daily_streak', streak);
+                localStorage.setItem('jaguh_daily_last', today);
+                localStorage.setItem('jaguh_daily_days', JSON.stringify(days));
+
+                if (streak % DAILY_TARGET === 0) {
+                    score += DAILY_BONUS;
+                    localStorage.setItem('jaguh_score', score);
+                    setTimeout(() => {
+                        jaguhAlert(`RENTAK ${DAILY_TARGET} HARI! +${DAILY_BONUS} <img src="Images/Icons/koin.png" class="ico" alt="">`, "#f1c40f");
+                        confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+                    }, 400);
+                }
+            }
+
+            // Papar minggu ini (Isnin - Ahad)
+            const labels = ['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'];
+            const monday = new Date(now);
+            monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+            const week = document.getElementById('daily-week');
+            week.innerHTML = '';
+            labels.forEach((lbl, i) => {
+                const d = new Date(monday); d.setDate(monday.getDate() + i);
+                const key = dayKey(d);
+                const el = document.createElement('div');
+                el.className = 'm10-day' + (days.includes(key) ? ' done' : '') + (key === today ? ' today' : '');
+                el.innerText = lbl;
+                week.appendChild(el);
+            });
+
+            const left = DAILY_TARGET - (streak % DAILY_TARGET);
+            document.getElementById('daily-msg').innerText = (streak % DAILY_TARGET === 0)
+                ? `${streak} hari berturut! Bonus diterima`
+                : `${streak} hari · lagi ${left} untuk +${DAILY_BONUS} koin`;
+        }
+        /* ===== TAMAT RENTAK HARIAN ===== */
 
 /* LOGIK KOLEKSI KOSA KATA */
 function openKamus() {
