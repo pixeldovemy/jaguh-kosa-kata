@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 9.9.4
+VERSION: 9.9.9
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -160,7 +160,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         .hint-item:hover { background: #eeebff; color: #6c5ce7; border-color: #6c5ce7; }
 
         /* SETTINGS SPECIFIC CSS */
-        #quit-page, #reset-modal, #settings-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 52, 54, 0.98); z-index: 9999; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(10px); }
+        #quit-page, #reset-modal, #settings-page, #hint-confirm-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 52, 54, 0.98); z-index: 9999; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(10px); }
         .setting-row { display: flex; justify-content: space-between; align-items: center; background: #f1f2f6; padding: 15px 20px; border-radius: 20px; margin-bottom: 15px; border: 2px solid #fff; width: 100%; }
         .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
         .switch input { opacity: 0; width: 0; height: 0; }
@@ -198,46 +198,38 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     to { top: 20px; opacity: 1; }
 }
     
-/* STREAK BAR CANDY STYLE */
-.streak-container {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-    margin: 10px 0 20px 0;
-    background: rgba(238, 235, 255, 0.5);
-    padding: 10px;
-    border-radius: 50px;
+/* v9.9.6: STREAK - LALUAN API (ikon sendiri) */
+.streak-card {
+    width: 100%; background: #fff; border: 2px solid #eeebff; border-radius: 22px;
+    padding: 12px 14px 10px; margin: 6px 0 14px; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.08);
 }
-
-.streak-dot {
-    width: 15px;
-    height: 15px;
-    background: #d1d1ff;
-    border-radius: 50%;
-    transition: 0.4s all cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+.streak-card.reset { animation: shake 0.45s; border-color: #ffb8b8; }
+.streak-path { display: flex; align-items: center; gap: 3px; }
+.streak-node {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: #f5f4ff; border: 2px solid #e4e1ff;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
-.streak-dot.active {
-    background: #6c5ce7;
-    transform: scale(1.3);
-    box-shadow: 0 0 15px rgba(108, 92, 231, 0.6);
+.streak-node img { width: 78%; height: 78%; object-fit: contain; filter: grayscale(1); opacity: 0.3; transition: all 0.35s; }
+.streak-node.active { background: #fff1e8; border-color: #ff7a2f; transform: scale(1.08); }
+.streak-node.active img { filter: none; opacity: 1; }
+.streak-node.pop { animation: streakPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.streak-node.bonus { width: 44px; height: 44px; }
+.streak-node.bonus.active { background: #fffae5; border-color: #f1c40f; transform: scale(1.18); animation: crownGlow 1.4s ease-in-out infinite; }
+.streak-node.next { border-style: dashed; border-color: #ff7a2f; }
+.streak-line { flex: 1; height: 6px; background: #eeebff; border-radius: 3px; overflow: hidden; min-width: 6px; }
+.streak-line span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff7a2f, #f1c40f); border-radius: 3px; transition: width 0.4s ease-out; }
+.streak-line.active span { width: 100%; }
+.streak-info { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 600; }
+#streak-msg { color: #e8590c; }
+.streak-reward { color: #c49a00; display: flex; align-items: center; gap: 2px; }
+.streak-reward img { width: 18px; height: 18px; object-fit: contain; }
+@keyframes streakPop {
+    0% { transform: scale(0.6); } 50% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1.08); }
 }
-
-.streak-dot.bonus {
-    width: 25px;
-    height: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffd32a;
-    font-size: 14px;
-}
-
-.streak-dot.bonus.active {
-    background: #f1c40f;
-    box-shadow: 0 0 20px rgba(241, 196, 15, 0.8);
+@keyframes crownGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(241, 196, 15, 0); } 50% { box-shadow: 0 0 16px rgba(241, 196, 15, 0.8); }
 }
     
 /* MOD BARU: KAMUS & ULANGKAJI */
@@ -373,8 +365,6 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 .btn-home { display: flex; align-items: center; justify-content: center; }
 .hero-badge { display: flex; align-items: center; justify-content: center; }
 .hero-badge img { width: 92%; height: 92%; object-fit: contain; }
-.streak-dot.bonus { width: 32px; height: 32px; }
-.streak-dot.bonus img { width: 100%; height: 100%; object-fit: contain; }
 .msg-icon img { width: 90%; height: 90%; object-fit: contain; }
 .msg-type-btn span img { width: 32px; height: 32px; object-fit: contain; }
 .stat-label .ico { width: 20px; height: 20px; margin: -4px 0 0; }
@@ -448,6 +438,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 /* v9.8.3: BUTANG BUNYI */
 .btn-mute { font-size: 18px; }
 .btn-mute.muted { background: #fff0f0; border-color: #ffd0d0; box-shadow: 0 3px 0 #ffb8b8; }
+.btn-mute.muted img { opacity: 0.35; filter: grayscale(1); }
+.nav-arrow .ico, #btn-video-toggle .ico { width: 28px; height: 28px; margin: 0; }
+.kamus-vid-btn .ico { width: 26px; height: 26px; margin: 0; }
+.title-ico { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: middle; margin-top: -0.2em; }
 
 /* v9.6.0: AVATAR GAMBAR */
 #avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 18px; width: 100%; }
@@ -483,6 +477,12 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     margin: 10px 0 0; font-size: 12px; color: #636e72; font-weight: 600;
     background: #eeebff; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.2px;
 }
+/* v9.9.5: IKON DALAM BUTANG - PILIHAN 2: GARIS LUAR PUTIH, ikon di belakang teks */
+.btn-main .ico, #btn-buy-hint .ico {
+    filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+    margin: -0.3em 0 -0.3em 6px;
+}
+#btn-buy-hint .ico { margin: -0.3em 0 -0.3em 4px; }
 .parent-link { font-size: 11px; color: #a29bfe; cursor: pointer; margin-top: 15px; text-decoration: underline; }
     </style>
 </head>
@@ -494,9 +494,9 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <div id="security-page" class="container" style="display: none;">
         <h1 class="brand">AKSES JAGUH</h1>
         <p style="color: #636e72; font-size: 14px;">Sila masukkan kod akses anda</p>
-        <div style="font-size: 50px; margin: 20px 0;">🔐</div>
+        <div style="margin: 20px 0;"><img src="Images/Icons/lock-black.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
         <input type="password" id="access-code" placeholder="Kod Rahsia..." style="letter-spacing: 5px;">
-        <button class="btn-main" onclick="verifyAccess()">MASUK SEKARANG 🚀</button>
+        <button class="btn-main" onclick="verifyAccess()">MASUK SEKARANG <img src="Images/Icons/rocket.png" class="ico" alt=""></button>
         <p style="font-size: 11px; color: #a29bfe; cursor: pointer;" onclick="window.location.href='https://pixeldove.sellhiz.win/'">Belum ada kod? Dapatkan di sini.</p>
     </div>
 
@@ -504,7 +504,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <!-- 0.5 INTRO / WELCOME PAGE -->
     <div id="welcome-page" class="container" style="display: none;">
         <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -30px; position: relative; z-index: 2;">
-            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi">🔊</button>
+            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi"><img src="Images/Icons/music.png" alt="Bunyi"></button>
         </div>
         <div id="welcome-hero-area" style="width: 100%; margin-bottom: 20px;">
             <!-- Nanti kita letak gambar Hero hasil Image Generator kat sini -->
@@ -521,7 +521,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
             <small style="color: #6c5ce7; font-weight: bold; text-transform: uppercase;">Misi Anda:</small><br>
             <span style="font-size: 13px; color: #444;">Tonton video, teka aksi, dan kumpul koin emas untuk jadi Jaguh Ulung!</span>
         </div>
-        <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! ⚔️</button>
+        <button class="btn-main" onclick="mulaMisi()">SAYA SEDIA! <img src="Images/Icons/sheild.png" class="ico" alt=""></button>
     </div>
 
     <!-- SKRIN 0.7: MENU UTAMA (HUB) - VERSION 9.1.0 -->
@@ -553,9 +553,9 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
         <div style="display: grid; gap: 15px; width: 100%; margin-bottom: 25px;">
             <!-- 2. FLOW TERUS KE PETA LEVEL -->
-            <button class="btn-main" onclick="renderMap()">🎮 MOD PERMAINAN</button>
-            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">📖 KOLEKSI KOSA KATA</button>
-            <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()">🧠 ARENA ULANGKAJI</button>
+            <button class="btn-main" onclick="renderMap()">MOD PERMAINAN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
+            <button class="btn-main" style="background:#00b894; box-shadow:0 8px 0 #00947a;" onclick="openKamus()">KOLEKSI KOSA KATA <img src="Images/Icons/fav-folder.png" class="ico" alt=""></button>
+            <button class="btn-main" style="background:#e17055; box-shadow:0 8px 0 #bf553a;" onclick="openUlangkaji()">ARENA ULANGKAJI <img src="Images/Icons/bell.png" class="ico" alt=""></button>
         </div>
 
         <!-- 3. MINI PROFILE (DI BAWAH SEKALI) -->
@@ -571,30 +571,30 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">BINTANG</small>
         </div>
         <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;">📍 <span id="mini-level-num">1</span></div>
+        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/bookmark-fav.png" class="ico" alt=""> <span id="mini-level-num">1</span></div>
         <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">LEVEL</small>
         </div>
         <div style="background:rgba(255,255,255,0.5); padding:8px; border-radius:15px;">
-        <div style="font-size: 14px; font-weight: bold;">📝 <span id="mini-soalan">1</span></div>
+        <div style="font-size: 14px; font-weight: bold;"><img src="Images/Icons/file-text.png" class="ico" alt=""> <span id="mini-soalan">1</span></div>
         <small style="font-size: 8px; color: #7f8c8d; font-weight:bold;">SOALAN</small>
         </div>
         </div>
-        <div style="font-size: 9px; color: #a29bfe; margin-top: 10px;">Ketik untuk lihat Profil Penuh 🔍</div>
+        <div style="font-size: 9px; color: #a29bfe; margin-top: 10px;">Ketik untuk lihat Profil Penuh <img src="Images/Icons/zoom.png" class="ico" alt=""></div>
         </div>
-        <div class="parent-link" onclick="openParentPIN()">👨‍👩‍👧 Kawalan Ibu Bapa</div>
+        <div class="parent-link" onclick="openParentPIN()"><img src="Images/Icons/lock.png" class="ico" alt="" style="width:18px; height:18px; margin:0;"> Kawalan Ibu Bapa</div>
     </div>
 
     <!-- 1. STARTUP -->
     <div id="startup-page" class="container">
         <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -30px; position: relative; z-index: 2;">
-            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi">🔊</button>
+            <button class="btn-gear btn-mute" onclick="quickToggleMute()" title="Bunyi"><img src="Images/Icons/music.png" alt="Bunyi"></button>
         </div>
         <h1 class="brand">JAGUH KOSA KATA</h1>
         <p style="color: #636e72; font-size: 14px;">Daftar profil jaguh anda</p>
         <input type="text" id="player-name" placeholder="Nama Hero..." maxlength="12">
         <p style="font-size:12px; color:#6c5ce7; font-weight:600; margin:0;">Pilih avatar jaguh anda:</p>
         <div id="avatar-grid"></div>
-        <button class="btn-main" onclick="saveAndStart()">JOM MULA 🚀</button>
+        <button class="btn-main" onclick="saveAndStart()">JOM MULA <img src="Images/Icons/flash.png" class="ico" alt=""></button>
     </div>
 
     <!-- 2. DASHBOARD -->
@@ -607,12 +607,12 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         <div class="player-name-big" id="dash-name">Pemain</div>
         <div id="dash-gelaran" class="rank-badge">PELAJAR TEKUN 🎓</div>
         <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
-        <div class="stat-card"><span class="stat-value" id="dash-level-num">1</span><span class="stat-label">Level</span></div>
-        <div class="stat-card"><span class="stat-value" id="dash-soalan">1</span><span class="stat-label">Soalan</span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-level-num">1</span><span class="stat-label">Level <img src="Images/Icons/bookmark-fav.png" class="ico" alt=""></span></div>
+        <div class="stat-card"><span class="stat-value" id="dash-soalan">1</span><span class="stat-label">Soalan <img src="Images/Icons/file-text.png" class="ico" alt=""></span></div>
         <div class="stat-card"><span class="stat-value" id="dash-score-display">0</span><span class="stat-label">Koin <img src="Images/Icons/koin.png" class="ico" alt=""></span></div>
         <div class="stat-card"><span class="stat-value" id="dash-stars-display">0</span><span class="stat-label">Bintang <img src="Images/Icons/bintang.png" class="ico" alt=""></span></div>
         </div>
-        <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN 🔥</button>
+        <button class="btn-main" onclick="renderMap()">SAMBUNG MAIN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
         <button class="btn-main" style="background: #b2bec3; box-shadow: 0 8px 0 #95a5a6;" onclick="mulaMisi()">KEMBALI KE LAMAN UTAMA</button>
         <button class="btn-main btn-alt" onclick="openResetModal()">RESET DATA</button>
     </div>
@@ -646,19 +646,24 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div id="game-level-title" style="font-size: 14px; color: #6c5ce7; font-weight: bold; margin-bottom: 2px;">Sila Tunggu...</div>
 
 <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px;">
-<button class="nav-arrow" id="prev-soalan" onclick="prevSoalan()">⬅️</button>
+<button class="nav-arrow" id="prev-soalan" onclick="prevSoalan()"><img src="Images/Icons/back.png" class="ico" alt="" title="Soalan sebelum"></button>
 <div style="font-size: 11px; color: #a29bfe; font-weight: bold; text-transform: uppercase;" id="level-text">SOALAN 1</div>
-<button class="nav-arrow" id="next-soalan" onclick="nextSoalan()">➡️</button>
+<button class="nav-arrow" id="next-soalan" onclick="nextSoalan()"><img src="Images/Icons/forward.png" class="ico" alt="" title="Soalan seterusnya"></button>
 </div>
 
-<div class="streak-container" id="streak-bar">
-    <div class="streak-dot"></div>
-    <div class="streak-dot"></div>
-    <div class="streak-dot"></div>
-    <div class="streak-dot"></div>
-    <div class="streak-dot bonus" title="Bonus Ganjaran!"><img src="Images/Icons/hadiah.png" alt=""></div>
+<div class="streak-card" id="streak-bar">
+    <div class="streak-path">
+        <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
+        <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
+        <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
+        <div class="streak-node"><img src="Images/Icons/fire.png" alt=""></div><div class="streak-line"><span></span></div>
+        <div class="streak-node bonus" title="Bonus Ganjaran!"><img src="Images/Icons/crown.png" alt=""></div>
+    </div>
+    <div class="streak-info">
+        <span id="streak-msg">Jawab tanpa klu untuk mula streak!</span>
+        <span class="streak-reward">Bonus +20 <img src="Images/Icons/koin.png" alt=""></span>
+    </div>
 </div>
-<div id="streak-msg" style="font-size: 10px; color: #6c5ce7; font-weight: bold; margin-top: -15px; margin-bottom: 15px;">STREAK BIJAKSANA: 0/5</div>
 
 <p id="game-question" style="margin: 10px 0; font-size: 14px; line-height: 1.4;">Memuatkan soalan...</p>
 
@@ -669,7 +674,7 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div class="tab-container">
 <button id="btn-tab-q" class="tab-btn" onclick="toggleTab('q')">Contoh Soalan</button>
 <button id="btn-tab-h" class="tab-btn" onclick="toggleTab('h')">Perlu Klu?</button>
-<button id="btn-video-toggle" class="tab-btn" style="flex:0.4;" onclick="toggleVideo()">⏸️</button>
+<button id="btn-video-toggle" class="tab-btn" style="flex:0.4;" onclick="toggleVideo()"><img src="Images/Icons/pause.png" class="ico" alt=""></button>
 </div>
 
 <div id="tab-content" class="tab-content-area"></div>
@@ -685,20 +690,22 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
 <!-- 2. BUTANG BELI KLU -->
 <button id="btn-buy-hint" onclick="buyHint()" style="background: #f1c40f; color: #000; border: none; border-radius: 15px; padding: 10px; font-weight: bold; font-size: 12px; cursor: pointer; margin-bottom: 10px; width: 80%; box-shadow: 0 4px 0 #d35400;">
-💡 BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin">4)
+BELI KLU <img src="Images/Icons/bulb.png" class="ico" alt="">
 </button>
 
 <!-- 3. BUTANG HANTAR -->
-<button class="btn-main btn-submit" id="submit-btn" onclick="checkAnswer()" style="margin-top: 5px; margin-bottom: 20px;">HANTAR 🚀</button>
+<button class="btn-main btn-submit" id="submit-btn" onclick="checkAnswer()" style="margin-top: 5px; margin-bottom: 0;">HANTAR <img src="Images/Icons/tick.png" class="ico" alt=""></button>
+
+<!-- v9.9.7: NOTIFIKASI BETUL/SALAH (bawah butang Hantar) -->
+<p id="result" style="min-height:25px; font-weight:bold; margin:12px 0 18px; font-size:18px;"></p>
 
 <!-- SECTION CARI JAWAPAN (SCROLLABLE) -->
 <div class="hint-section">
-<div style="font-size: 11px; color: #6c5ce7; font-weight: bold; margin-bottom: 2px; text-align: center;">BUNTU? CARI JAWAPAN DI SINI ✨</div>
+<div style="font-size: 11px; color: #6c5ce7; font-weight: bold; margin-bottom: 2px; text-align: center;">BUNTU? CARI JAWAPAN DI SINI <img src="Images/Icons/magic.png" class="ico" alt=""></div>
 <div style="font-size: 10px; color: #a29bfe; margin-bottom: 10px; text-align: center; font-style: italic;">Semakin anda skrol, semakin kuat ingatan kosa kata! 🧠</div>
 <div class="hint-list" id="clue-list"></div>
 </div>
 
-<p id="result" style="min-height:25px; font-weight:bold; margin-top:10px; font-size:18px;"></p>
 </div>
 
     <!-- 5. SETTINGS PAGE -->
@@ -718,10 +725,10 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     <b style="color:#6c5ce7; display:block; margin-bottom:5px; font-size:14px;">Tentang Kami</b>
     <p style="font-size:12px; color:#666; margin:0; line-height:1.4;">Jaguh Kosa Kata adalah aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
     </div>
-            <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">👨‍👩‍👧 KAWALAN IBU BAPA</button>
-            <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN 📢</button>
+            <button class="btn-main" style="background:#fdcb6e; box-shadow:0 8px 0 #e1a73a; color:#2d3436;" onclick="openParentPIN()">KAWALAN IBU BAPA <img src="Images/Icons/lock.png" class="ico" alt=""></button>
+            <button class="btn-main" style="background:#00b894;" onclick="shareGame()">KONGSI GAME DENGAN RAKAN <img src="Images/Icons/location.png" class="ico" alt=""></button>
             <button class="btn-main btn-alt" onclick="closeSettings()">KEMBALI</button>
-            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.4</span> &bull; PIXEL DOVE STUDIO</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #aaa;">VERSI <span id="v-auto">9.9.9</span> &bull; PIXEL DOVE STUDIO</div>
         </div>
     </div>
 
@@ -729,25 +736,40 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 <div id="quit-page">
 <div class="container" style="display:flex;">
 <!-- Tajuk utama (saiz sederhana) -->
-<div style="font-size: 50px; margin-bottom: 5px;">💾</div>
+<div style="margin-bottom: 5px;"><img src="Images/Icons/cup.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
 <h1 style="font-size: 24px; margin: 0 0 10px; color: #6c5ce7;">MAHU REHAT SEKEJAP?</h1>
 
 <!-- Penerangan (saiz kecil & warna lembut sikit) -->
 <p style="font-size: 14px; color: #636e72; margin-bottom: 25px; line-height: 1.5; padding: 0 10px;">
-Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disimpan dengan selamat</b> ✅<br>Sambung misi bila-bila masa sahaja.
+Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disimpan dengan selamat</b> <img src="Images/Icons/tick.png" class="ico" alt=""><br>Sambung misi bila-bila masa sahaja.
 </p>
 
-<button class="btn-main" onclick="continueGame()">SAMBUNG MAIN 🔥</button>
-<button class="btn-main btn-alt" onclick="quitToHub()">KE LAMAN UTAMA 🏠</button>
+<button class="btn-main" onclick="continueGame()">SAMBUNG MAIN <img src="Images/Icons/flash.png" class="ico" alt=""></button>
+<button class="btn-main btn-alt" onclick="quitToHub()">KE LAMAN UTAMA <img src="Images/Icons/home.png" class="ico" alt=""></button>
 </div>
 </div>
-    <div id="reset-modal"><div class="container" style="display:flex;"><h1>⚠️</h1><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
+    <div id="reset-modal"><div class="container" style="display:flex;"><div style="margin:10px 0;"><img src="Images/Icons/trash.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div><p style="font-weight:bold;">Adakah anda pasti mahu memadam semua rekod permainan? Semua koin akan hilang.</p><button class="btn-main" onclick="confirmReset()" style="background:#ff4757;">YA, RESET SEMUA</button><button class="btn-main btn-alt" onclick="closeResetModal()">TIDAK, KEMBALI</button></div></div>
+
+    <!-- v9.9.8: PENGESAHAN BELI KLU -->
+    <div id="hint-confirm-modal" onclick="if (event.target === this) closeHintConfirm()">
+        <div class="container" style="display:flex;">
+            <div style="margin-bottom:5px;"><img src="Images/Icons/bulb.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
+            <h1 style="font-size:22px; margin:0 0 10px; color:#6c5ce7;">GUNA KLU HURUF?</h1>
+            <p style="font-size:14px; color:#636e72; margin:0 0 15px; line-height:1.5; padding:0 10px;">Huruf jawapan akan dipaparkan secara bercampur untuk membantu anda.</p>
+            <div id="hint-streak-warn" style="width:100%; background:#fff1e8; border:2px solid #ffd2b8; border-radius:20px; padding:12px 15px; margin-bottom:20px; display:flex; align-items:center; gap:10px; text-align:left;">
+                <img src="Images/Icons/fire.png" alt="" style="width:36px; height:36px; object-fit:contain; flex-shrink:0;">
+                <div id="hint-streak-text" style="font-size:13px; color:#c2410c; font-weight:600; line-height:1.4;"></div>
+            </div>
+            <button class="btn-main" id="btn-confirm-hint" style="background:#f1c40f; color:#2d3436; box-shadow:0 8px 0 #d35400;" onclick="confirmBuyHint()">BELI KLU (<img src="Images/Icons/koin.png" class="ico" alt="Koin" style="margin:-0.3em 0;">4)</button>
+            <button class="btn-main btn-alt" onclick="closeHintConfirm()">KEMBALI</button>
+        </div>
+    </div>
 
     <!-- SKRIN 6: KAMUS -->
     <div id="kamus-page" class="container">
         <!-- HEADER: TAJUK + TETAPAN -->
         <div style="width:100%; display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;">📖 KOLEKSI KOSA KATA</h1>
+            <h1 class="brand" style="margin:0; font-size:20px; width:auto; text-align:left;"><img src="Images/Icons/medal.png" class="title-ico" alt=""> KOLEKSI KOSA KATA</h1>
             <div style="display: flex; align-items: center; gap: 6px;">
                 <button class="btn-gear" onclick="openSettings()"><img src="Images/Icons/tetapan.png" alt="Tetapan"></button>
                 <button class="btn-home" onclick="mulaMisi()" title="Laman Utama"><img src="Images/Icons/home.png" alt="Laman Utama"></button>
@@ -785,7 +807,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             </div>
         </div>
 
-        <h1 class="brand" style="font-size: 24px;">🧠 ARENA ULANGKAJI</h1>
+        <h1 class="brand" style="font-size: 24px;"><img src="Images/Icons/bell.png" class="title-ico" alt=""> ARENA ULANGKAJI</h1>
 
         <!-- 1. KOTAK SOALAN UTAMA -->
         <div style="background: #ffffff; padding: 15px; border-radius: 20px; border: 3px solid #6c5ce7; margin-bottom: 10px; width: 100%; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.1);">
@@ -795,7 +817,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         <!-- 2. KOTAK KLU & SITUASI LAIN (SENTIASA ADA) -->
         <div id="rev-clue-container" style="background: #eeebff; padding: 12px; border-radius: 20px; margin-bottom: 15px; width: 100%; border-left: 8px solid #a29bfe; text-align: left;">
-            <small style="color: #6c5ce7; font-weight: bold; font-size: 10px;">💡 SITUASI & KLU LAIN:</small>
+            <small style="color: #6c5ce7; font-weight: bold; font-size: 10px;"><img src="Images/Icons/bulb.png" class="ico" alt="" style="width:18px; height:18px; margin:0;"> SITUASI & KLU LAIN:</small>
             <div id="rev-extra-text" style="font-size: 13px; color: #444; margin-top: 5px; line-height: 1.4; white-space: pre-line;">
                 <!-- Klu akan masuk sini secara automatik -->
             </div>
@@ -807,20 +829,20 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         <div id="rev-result-text" style="margin:10px; font-weight:bold; min-height: 24px;"></div>
 
-        <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN ➡️</button>
+        <button id="btn-next-rev" class="btn-main" style="display:none;" onclick="setupRevision()">SOALAN LAIN <img src="Images/Icons/forward.png" class="ico" alt=""></button>
 
     </div>
 
     <!-- v9.3.0: MODAL PIN IBU BAPA -->
     <div id="parent-pin-modal">
         <div class="container" style="display:flex; border-color:#6c5ce7;">
-            <div style="font-size: 50px; margin-bottom: 5px;">🔒</div>
+            <div style="margin-bottom: 5px;"><img src="Images/Icons/lock.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 class="brand" style="font-size:24px;">KAWALAN IBU BAPA</h1>
             <p style="font-size:13px; color:#666;">Masukkan 4 digit PIN untuk akses laporan.</p>
             <input type="password" id="parent-pin-input" maxlength="4" inputmode="numeric" placeholder="****" style="font-size:32px; letter-spacing:15px; width:60%;">
             <div id="pin-error"></div>
             <p style="font-size:10px; color:#aaa; margin-top:-5px;">PIN asal: 1234 (sila tukar selepas masuk)</p>
-            <button class="btn-main" onclick="checkParentPIN()">MASUK 🔓</button>
+            <button class="btn-main" onclick="checkParentPIN()">MASUK <img src="Images/Icons/lock.png" class="ico" alt=""></button>
             <button class="btn-main btn-alt" onclick="closeParentPIN()">KEMBALI</button>
             <div class="parent-link" style="margin-top:0;" onclick="openForgotPIN()">Lupa PIN?</div>
         </div>
@@ -829,7 +851,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
     <!-- v9.4.0: MODAL LUPA PIN (SOALAN KESELAMATAN) -->
     <div id="parent-forgot-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30001; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
         <div class="container" style="display:flex; border-color:#6c5ce7;">
-            <div style="font-size: 50px; margin-bottom: 5px;">🔑</div>
+            <div style="margin-bottom: 5px;"><img src="Images/Icons/key.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 class="brand" style="font-size:24px;">LUPA PIN</h1>
 
             <!-- Kalau soalan keselamatan SUDAH ditetapkan -->
@@ -841,7 +863,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 </div>
                 <input type="text" id="forgot-answer" placeholder="Jawapan anda..." autocomplete="off" style="font-size:16px;">
                 <div id="forgot-error" class="pin-msg-box"></div>
-                <button class="btn-main" onclick="checkForgotAnswer()">SAHKAN ✅</button>
+                <button class="btn-main" onclick="checkForgotAnswer()">SAHKAN <img src="Images/Icons/tick.png" class="ico" alt=""></button>
             </div>
 
             <!-- Kalau soalan keselamatan BELUM ditetapkan -->
@@ -859,7 +881,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
     <!-- v9.4.0: MODAL KOSONGKAN LAPORAN -->
     <div id="parent-reset-modal" onclick="if (event.target === this) closeParentReset()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(45,52,54,0.98); z-index:30000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(10px);">
         <div class="container" style="display:flex;">
-            <div style="font-size:50px; margin-bottom:5px;">🗑️</div>
+            <div style="margin-bottom:5px;"><img src="Images/Icons/trash.png" alt="" style="width:70px; height:70px; object-fit:contain;"></div>
             <h1 style="font-size:22px; margin:0 0 10px; color:#ff4757;">KOSONGKAN LAPORAN?</h1>
             <p style="font-size:14px; color:#636e72; margin-bottom:15px; line-height:1.5; padding:0 10px;">Data berikut akan dipadam:</p>
             <div style="background:#fff5f5; border:2px solid #ffe0e0; border-radius:20px; padding:12px 18px; margin-bottom:15px; width:100%; text-align:left; font-size:13px; color:#2d3436; line-height:1.8;">
@@ -867,7 +889,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 ❌ Masa belajar<br>
                 ❌ Senarai kosa kata mencabar
             </div>
-            <p style="font-size:12px; color:#2ed573; font-weight:600; margin:0 0 20px;">✅ Progress permainan, koin, bintang &amp; mesej tidak terjejas.</p>
+            <p style="font-size:12px; color:#2ed573; font-weight:600; margin:0 0 20px;"><img src="Images/Icons/tick.png" class="ico" alt=""> Progress permainan, koin, bintang &amp; mesej tidak terjejas.</p>
             <button class="btn-main" style="background:#ff4757; box-shadow:0 8px 0 #c0392b;" onclick="confirmParentReset()">YA, KOSONGKAN</button>
             <button class="btn-main btn-alt" onclick="closeParentReset()">BATAL</button>
         </div>
@@ -875,7 +897,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
     <!-- v9.3.0: HALAMAN LAPORAN IBU BAPA -->
     <div id="parent-page" class="container">
-        <h1 class="brand" style="color:#2d3436; font-size:26px;">📊 LAPORAN PRESTASI</h1>
+        <h1 class="brand" style="color:#2d3436; font-size:26px;"><img src="Images/Icons/chart.png" class="title-ico" alt=""> LAPORAN PRESTASI</h1>
         <p style="font-size:12px; color:#666; margin-top:-5px;">Pemain: <b id="p-name">-</b></p>
 
         <div class="parent-stat-grid">
@@ -892,12 +914,12 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         </div>
 
         <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">💌 MESEJ UNTUK ANAK:</b>
+            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/mail.png" class="ico" alt=""> MESEJ UNTUK ANAK:</b>
             <p style="font-size:11px; color:#666; margin:5px 0 0;">Akan dipaparkan di Laman Utama. Pilih jenis mesej:</p>
             <div class="msg-type-grid">
                 <button class="msg-type-btn" data-type="gift" onclick="selectMsgType('gift')"><span><img src="Images/Icons/hadiah.png" alt=""></span>Ganjaran</button>
-                <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span>✉️</span>Pesanan</button>
-                <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span>❤️</span>Motivasi</button>
+                <button class="msg-type-btn" data-type="mail" onclick="selectMsgType('mail')"><span><img src="Images/Icons/mail.png" alt=""></span>Pesanan</button>
+                <button class="msg-type-btn" data-type="heart" onclick="selectMsgType('heart')"><span><img src="Images/Icons/heart.png" alt=""></span>Motivasi</button>
             </div>
             <textarea id="parent-reward-msg" maxlength="150" rows="4" placeholder="Contoh: Jom makan KFC!" style="width:100%; min-height:110px; padding:12px; margin:10px 0 0; font-size:14px; border:3px solid #eee; border-radius:18px; outline:none; resize:vertical; line-height:1.5; font-family:'Fredoka', sans-serif;"></textarea>
             <input type="text" id="parent-msg-from" maxlength="25" placeholder="Daripada: cth. Ibu & Ayah" style="padding:10px; margin:8px 0 0; font-size:14px;">
@@ -908,14 +930,14 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         </div>
 
         <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">🔑 TUKAR PIN:</b>
+            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/key.png" class="ico" alt=""> TUKAR PIN:</b>
             <input type="password" id="parent-new-pin" maxlength="4" inputmode="numeric" placeholder="PIN baru (4 digit)" style="padding:10px; margin:8px 0 0; font-size:14px;">
             <button class="btn-main btn-small" onclick="changeParentPIN()">TUKAR PIN</button>
         </div>
 
         <!-- v9.4.0: SOALAN KESELAMATAN (UNTUK LUPA PIN) -->
         <div class="parent-card">
-            <b style="font-size:13px; color:#2d3436;">🛡️ SOALAN KESELAMATAN:</b>
+            <b style="font-size:13px; color:#2d3436;"><img src="Images/Icons/sheild.png" class="ico" alt=""> SOALAN KESELAMATAN:</b>
             <p style="font-size:11px; color:#666; margin:5px 0 0;">Digunakan jika anda lupa PIN. Pilih soalan yang anak tidak tahu jawapannya.</p>
             <div id="sec-status" style="font-size:11px; font-weight:600; margin-top:8px;"></div>
             <input type="text" id="sec-question" maxlength="80" placeholder="Soalan: cth. Nama sekolah rendah ayah?" style="padding:10px; margin:8px 0 0; font-size:14px; text-align:left;">
@@ -924,7 +946,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <button class="btn-main btn-small" onclick="saveSecurityQA()">SIMPAN SOALAN</button>
         </div>
 
-        <button class="btn-main" style="background:#ff7675; box-shadow:0 8px 0 #d63031; font-size:14px; padding:12px;" onclick="resetParentStats()">KOSONGKAN LAPORAN 🗑️</button>
+        <button class="btn-main" style="background:#ff7675; box-shadow:0 8px 0 #d63031; font-size:14px; padding:12px;" onclick="resetParentStats()">KOSONGKAN LAPORAN <img src="Images/Icons/trash.png" class="ico" alt=""></button>
         <button class="btn-main btn-alt" onclick="mulaMisi()">KEMBALI KE MENU</button>
     </div>
 
@@ -1022,7 +1044,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                     input.focus();
                     return;
                 }
-                showPinError(`🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`);
+                showPinError(`<img src="Images/Icons/lock.png" class="ico" alt=""> Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`);
             };
             tick();
             pinLockTimer = setInterval(tick, 1000);
@@ -1091,7 +1113,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                     area.appendChild(tag);
                 });
             } else {
-                area.innerText = "Anak anda belum menunjukkan sebarang kelemahan. Bagus! 👍";
+                area.innerHTML = 'Anak anda belum menunjukkan sebarang kelemahan. Bagus! <img src="Images/Icons/thumb-up.png" class="ico" alt="">';
             }
 
             document.getElementById('parent-reward-msg').value = localStorage.getItem('jaguh_reward_msg') || "";
@@ -1110,10 +1132,10 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             document.getElementById('sec-question').value = q || "";
             document.getElementById('sec-answer').value = "";
             if (q && localStorage.getItem('jaguh_sec_a')) {
-                status.innerText = "✅ Sudah ditetapkan. Isi semula untuk menukar.";
+                status.innerHTML = '<img src="Images/Icons/tick.png" class="ico" alt=""> Sudah ditetapkan. Isi semula untuk menukar.';
                 status.style.color = "#2ed573";
             } else {
-                status.innerText = "⚠️ Belum ditetapkan — sila tetapkan sekarang.";
+                status.innerHTML = "⚠️ Belum ditetapkan — sila tetapkan sekarang.";
                 status.style.color = "#e17055";
             }
         }
@@ -1126,7 +1148,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             localStorage.setItem('jaguh_sec_q', q);
             localStorage.setItem('jaguh_sec_a', a);
             renderSecurityQA();
-            jaguhAlert("Soalan keselamatan disimpan! 🛡️", "#2ed573");
+            jaguhAlert('Soalan keselamatan disimpan! <img src="Images/Icons/sheild.png" class="ico" alt="">', "#2ed573");
         }
 
         function openForgotPIN() {
@@ -1149,7 +1171,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             const err = document.getElementById('forgot-error');
             if (Date.now() < pinLockUntil) {
                 const left = Math.ceil((pinLockUntil - Date.now()) / 1000);
-                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`;
+                err.innerHTML = `<img src="Images/Icons/lock.png" class="ico" alt=""> Terlalu banyak cubaan salah.<br>Sila tunggu <b>${left}</b> saat.`;
                 err.style.display = 'block';
                 return;
             }
@@ -1179,7 +1201,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             if (!isMuted) { const s = document.getElementById('snd-aww'); s.currentTime = 0; s.play().catch(() => {}); }
             if (pinWrongCount >= PIN_MAX_TRIES) {
                 pinLockUntil = Date.now() + PIN_LOCK_SEC * 1000;
-                err.innerHTML = `🔒 Terlalu banyak cubaan salah.<br>Sila tunggu <b>${PIN_LOCK_SEC}</b> saat.`;
+                err.innerHTML = `<img src="Images/Icons/lock.png" class="ico" alt=""> Terlalu banyak cubaan salah.<br>Sila tunggu <b>${PIN_LOCK_SEC}</b> saat.`;
             } else {
                 err.innerHTML = `❌ Jawapan salah!<br><small style="font-weight:400;">Baki cubaan: ${PIN_MAX_TRIES - pinWrongCount}</small>`;
             }
@@ -1190,8 +1212,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         // Jenis mesej: ikon, label, warna & contoh
         const MSG_TYPES = {
             gift:  { icon: "🎁", img: "hadiah", label: "Ganjaran",      color: "#e17055", bg: "#ffeee8", hint: "Contoh: Jom makan KFC!" },
-            mail:  { icon: "✉️", label: "Pesanan",       color: "#0984e3", bg: "#e6f1fb", hint: "Contoh: Sila praktis 30 minit / Mula latihan pukul 4pm" },
-            heart: { icon: "❤️", label: "Kata Motivasi", color: "#e84393", bg: "#fdeaf3", hint: "Contoh: Syabas, teruskan usaha!" }
+            mail:  { icon: "✉️", img: "mail", label: "Pesanan",       color: "#0984e3", bg: "#e6f1fb", hint: "Contoh: Sila praktis 30 minit / Mula latihan pukul 4pm" },
+            heart: { icon: "❤️", img: "heart", label: "Kata Motivasi", color: "#e84393", bg: "#fdeaf3", hint: "Contoh: Syabas, teruskan usaha!" }
         };
         let selectedMsgType = 'gift';
 
@@ -1226,7 +1248,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             if (!/^\d{4}$/.test(el.value)) return jaguhAlert("PIN mesti 4 digit nombor!");
             localStorage.setItem('jaguh_parent_pin', el.value);
             el.value = "";
-            jaguhAlert("PIN berjaya ditukar! 🔑", "#2ed573");
+            jaguhAlert('PIN berjaya ditukar! <img src="Images/Icons/key.png" class="ico" alt="">', "#2ed573");
         }
 
         function resetParentStats() {
@@ -1270,7 +1292,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         let alertTimer;
         function jaguhAlert(msg, color = "#ff4757") {
             const alertBox = document.getElementById('custom-alert');
-            alertBox.innerText = msg;
+            alertBox.innerHTML = msg;
             alertBox.style.background = color;
             alertBox.style.display = 'block';
             
@@ -1313,8 +1335,8 @@ for (let i = 0; i < nodes.length; i++) {
             const video = document.getElementById('game-video');
             video.onended = function() {
                 playCount++;
-                if (playCount < 3) { video.play().catch(() => {}); document.getElementById('btn-video-toggle').innerText = "⏸️"; } 
-                else { document.getElementById('btn-video-toggle').innerText = "▶️"; }
+                if (playCount < 3) { video.play().catch(() => {}); setVideoBtn(true); } 
+                else { setVideoBtn(false); }
             };
 
             // v9.6.0: Reset avatar emoji lama -> avatar gambar default
@@ -1421,7 +1443,7 @@ function renderKamus() {
         : `Koleksi masih kosong. Jom mula misi! ⚔️`;
 
     if (!unlocked.length) { list.innerHTML = "<p style='grid-column:1/-1'>Koleksi kosong. Jawab soalan dulu!</p>"; return; }
-    if (!results.length) { list.innerHTML = "<p style='grid-column:1/-1'>Tiada kosa kata dijumpai 🔍</p>"; return; }
+    if (!results.length) { list.innerHTML = "<p style='grid-column:1/-1'>Tiada kosa kata dijumpai <img src='Images/Icons/zoom.png' class='ico' alt=''></p>"; return; }
 
     results.forEach(data => {
         let div = document.createElement('div');
@@ -1437,7 +1459,7 @@ function renderKamus() {
             let btn = document.createElement('button');
             btn.className = "kamus-vid-btn";
             btn.title = "Tonton video";
-            btn.innerText = "📺";
+            btn.innerHTML = VID_ICON;
             btn.onclick = () => toggleKamusVid(btn, data.vid);
             div.querySelector('.kamus-head').appendChild(btn);
         }
@@ -1445,6 +1467,7 @@ function renderKamus() {
     });
 }
 
+const VID_ICON = '<img src="Images/Icons/video.png" class="ico" alt="Video">';
 function toggleKamusVid(btn, vidSrc) {
     const list = document.getElementById('kamus-list');
     const item = btn.closest('.kamus-item');
@@ -1455,7 +1478,7 @@ function toggleKamusVid(btn, vidSrc) {
     list.querySelectorAll('.kamus-item').forEach(i => {
         i.classList.remove('active-vid');
         const b = i.querySelector('.kamus-vid-btn');
-        if (b) b.innerText = "📺";
+        if (b) b.innerHTML = VID_ICON;
     });
     if (existingPanel) existingPanel.remove();
     if (isAlreadyActive) return;
@@ -1582,7 +1605,7 @@ function setupRevision() {
         localStorage.setItem('jaguh_stars', stars);
         document.getElementById('rev-stars').innerText = stars;
 
-        resText.innerText = "TEPAT! +2 ⭐";
+        resText.innerHTML = 'TEPAT! +2 <img src="Images/Icons/bintang.png" class="ico" alt="">';
         resText.style.color = "#2ed573";
         nextBtn.style.display = "block";
         if (!isMuted) { const s = document.getElementById('snd-kaching'); s.currentTime = 0; s.play().catch(() => {}); }
@@ -1598,9 +1621,9 @@ function setupRevision() {
         stars = Math.max(0, stars - 1);
         localStorage.setItem('jaguh_stars', stars);
         document.getElementById('rev-stars').innerText = stars;
-        resText.innerText = "SALAH! -1 ⭐ Cuba lagi 🙊";
+        resText.innerHTML = 'SALAH! -1 <img src="Images/Icons/bintang.png" class="ico" alt=""> Cuba lagi <img src="Images/Icons/ghost.png" class="ico" alt="">';
         } else {
-        resText.innerText = "Masih Salah! Cuba pilihan lain 🧐";
+        resText.innerHTML = 'Masih Salah! Cuba pilihan lain <img src="Images/Icons/ghost.png" class="ico" alt="">';
         }
 
         resText.style.color = "#ff4757";
@@ -1632,7 +1655,7 @@ function setupRevision() {
         }
         function updateMuteButtons() {
             document.querySelectorAll('.btn-mute').forEach(b => {
-                b.innerText = isMuted ? '🔇' : '🔊';
+                b.innerHTML = '<img src="Images/Icons/music.png" alt="Bunyi">';
                 b.title = isMuted ? 'Hidupkan bunyi' : 'Matikan bunyi';
                 b.classList.toggle('muted', isMuted);
             });
@@ -1686,7 +1709,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             const video = document.getElementById('game-video');
             video.muted = isMuted; 
             const levelNum = Math.min(Math.floor(idx / 50) + 1, ranks.length);
-            playCount = 0; document.getElementById('btn-video-toggle').innerText = "⏸️";
+            playCount = 0; setVideoBtn(true);
             
 // Status sama ada level ni dah pernah dijawab
             
@@ -1791,10 +1814,10 @@ function checkAnswer() {
 
         // 4. Maklum Balas Visual & Bunyi
         if (isStreakBonus) {
-            jaguhAlert("LUAR BIASA! Bonus Bijaksana +30 Emas! 🏆", "#f1c40f");
+            jaguhAlert('LUAR BIASA! Bonus Bijaksana +30 Emas! <img src="Images/Icons/trofi.png" class="ico" alt="">', "#f1c40f");
             confetti({ particleCount: 250, spread: 100, origin: { y: 0.3 } });
         } else {
-            const msg = usedHint ? "BETUL! 💰+10 (Klu diguna, streak reset 🔄)" : "BETUL! 💰+10 🔥";
+            const msg = usedHint ? 'BETUL! <img src="Images/Icons/koin.png" class="ico" alt="">+10 (Klu diguna, streak reset 🔄)' : 'BETUL! <img src="Images/Icons/koin.png" class="ico" alt="">+10 <img src="Images/Icons/fire.png" class="ico" alt="">';
             jaguhAlert(msg, "#2ed573");
             confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
         }
@@ -1814,7 +1837,7 @@ function checkAnswer() {
         }
 
         document.getElementById('score').innerText = score;
-        document.getElementById('result').innerText = "BETUL! 🔥";
+        document.getElementById('result').innerHTML = 'BETUL! <img src="Images/Icons/fire.png" class="ico" alt="">';
         document.getElementById('result').style.color = "#2ed573";
         updateStreakUI(); // Tunjuk 5/5 dulu kalau dapat bonus
         if (isStreakBonus) noHintStreak = 0; // Reset bar balik lepas menang hadiah 🎁
@@ -1841,7 +1864,7 @@ function checkAnswer() {
             sndWrong.currentTime = 0;
             sndWrong.play().catch(() => {});
         }
-        document.getElementById('result').innerText = "Opps! Cuba lagi 🙊";
+        document.getElementById('result').innerHTML = 'Opps! Cuba lagi <img src="Images/Icons/ghost.png" class="ico" alt="">';
         document.getElementById('result').style.color = "#ff4757";
     }
 }
@@ -1887,7 +1910,7 @@ function checkAnswer() {
             updatePlayTime(); // v9.3.0: Simpan masa setiap kali tukar skrin
             currentPageId = id;
             if (BGM_PAGES.includes(id) && !isMuted) startBGM(); else stopBGM(); // v9.8.0: muzik latar
-            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal', 'parent-forgot-modal'];
+            const pages = ['security-page','welcome-page','menu-page','startup-page', 'dashboard-page', 'map-page', 'game-page', 'quit-page', 'reset-modal', 'settings-page', 'kamus-page', 'ulangkaji-page', 'parent-pin-modal', 'parent-page', 'parent-reset-modal', 'parent-forgot-modal', 'hint-confirm-modal'];
             pages.forEach(p => { const el = document.getElementById(p); if(el) el.style.display = 'none'; });
             
             const v = document.getElementById('game-video');
@@ -1944,10 +1967,13 @@ function checkAnswer() {
             });
             showPage('map-page');
         }
+function setVideoBtn(isPlaying) {
+            document.getElementById('btn-video-toggle').innerHTML = `<img src="Images/Icons/${isPlaying ? 'pause' : 'play'}.png" class="ico" alt="${isPlaying ? 'Henti' : 'Main'}">`;
+        }
 function toggleVideo() { 
             const v = document.getElementById('game-video'); const b = document.getElementById('btn-video-toggle'); 
-            if (v.paused) { if(playCount >= 3) playCount = 0; v.play().catch(() => {}); b.innerText = "⏸️"; } 
-            else { v.pause(); b.innerText = "▶️"; } 
+            if (v.paused) { if(playCount >= 3) playCount = 0; v.play().catch(() => {}); setVideoBtn(true); } 
+            else { v.pause(); setVideoBtn(false); } 
         }
         function prevSoalan() { cancelNextLevel(); if (currentLevel > 0) { currentLevel--; loadLevel(currentLevel); } }
        function nextSoalan() {
@@ -2134,7 +2160,7 @@ function toggleMeaning(el) {
             const v = document.getElementById('game-video');
             if (document.hidden) {
                 updatePlayTime(); // v9.3.0: Simpan masa bila app ditutup / ke background
-                if (v) { v.pause(); document.getElementById('btn-video-toggle').innerText = "▶️"; }
+                if (v) { v.pause(); setVideoBtn(false); }
                 stopBGM();
             } else {
                 startTime = Date.now(); // Mula kira semula bila kembali
@@ -2187,7 +2213,7 @@ function toggleMeaning(el) {
             if (!t) return;
             const oc = t.getAttribute('onclick') || '';
             if (t.id === 'submit-btn') return;                                       // bunyi betul/salah sedia ada
-            if (t.id === 'btn-buy-hint') return playSfx('coin');
+            if (t.id === 'btn-confirm-hint') return playSfx('coin');
             if (t.classList.contains('level-node')) return playSfx(t.classList.contains('unlocked') ? 'open' : 'locked');
             if (t.classList.contains('avatar-item')) return playSfx('sparkle');
             if (t.matches('.btn-gear, .btn-home, .nav-arrow, .tab-btn, .dot, .hint-item, .msg-type-btn, .kamus-vid-btn')) return playSfx('tick');
@@ -2275,11 +2301,48 @@ function toggleMeaning(el) {
         return;
     }
 
-    // 3. Proses tolak koin (hanya kalau belum pernah beli)
+    // 3. Koin tak cukup? Beritahu terus, tak perlu buka pengesahan
     if (score < 4) {
-        jaguhAlert("Koin tak cukup! Kena kumpul koin lagi. 💰");
+        jaguhAlert('Koin tak cukup! Kena kumpul koin lagi. <img src="Images/Icons/koin.png" class="ico" alt="">');
         return;
     }
+
+    // v9.9.8: Minta pengesahan dulu
+    const n = Math.min(noHintStreak, 5);
+    document.getElementById('hint-streak-text').innerHTML = n > 0
+        ? `Streak api anda (<b>${n}/5</b>) akan terpadam dan bermula semula dari 0.`
+        : `Jawapan dengan klu tidak dikira untuk streak bonus +20 koin.`;
+    // v9.9.9: Henti video sementara kotak pengesahan dibuka
+    const v = document.getElementById('game-video');
+    hintVideoWasPlaying = v && !v.paused && !v.ended;
+    if (hintVideoWasPlaying) { v.pause(); setVideoBtn(false); }
+    document.getElementById('hint-confirm-modal').style.display = 'flex';
+}
+
+let hintVideoWasPlaying = false;
+function closeHintConfirm() {
+    document.getElementById('hint-confirm-modal').style.display = 'none';
+    // Sambung semula video kalau tadi sedang dimainkan
+    if (hintVideoWasPlaying) {
+        hintVideoWasPlaying = false;
+        const v = document.getElementById('game-video');
+        if (v) { v.play().catch(() => {}); setVideoBtn(true); }
+    }
+}
+
+function confirmBuyHint() {
+    closeHintConfirm();
+    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
+    if (boughtHints.includes(currentLevel)) { renderScramble(); return; }
+    if (score < 4) {
+        jaguhAlert('Koin tak cukup! Kena kumpul koin lagi. <img src="Images/Icons/koin.png" class="ico" alt="">');
+        return;
+    }
+
+    // Streak terus hilang (paparan goncang serta-merta)
+    noHintStreak = 0;
+    localStorage.setItem('jaguh_streak', 0);
+    updateStreakUI();
 
     // Tolak koin & simpan score baru
     score -= 4;
@@ -2325,19 +2388,36 @@ function toggleMeaning(el) {
      });
    }
 
+let lastStreakShown = null;
 function updateStreakUI() {
-    const dots = document.querySelectorAll('.streak-dot');
+    const n = Math.min(noHintStreak, 5);
+    const nodes = document.querySelectorAll('.streak-node');
+    const lines = document.querySelectorAll('.streak-line');
     const msg = document.getElementById('streak-msg');
-    
-    dots.forEach((dot, index) => {
-        if (index < noHintStreak) {
-            dot.classList.add('active');
-        } else {
-            dot.classList.remove('active');
+    const card = document.getElementById('streak-bar');
+
+    nodes.forEach((node, i) => {
+        node.classList.toggle('active', i < n);
+        node.classList.toggle('next', i === n);
+        // Animasi pop hanya pada api yang BARU menyala
+        if (lastStreakShown !== null && i < n && i >= lastStreakShown) {
+            node.classList.remove('pop'); void node.offsetWidth; node.classList.add('pop');
         }
     });
-    
-    msg.innerText = `STREAK BIJAKSANA: ${noHintStreak}/5`;
+    lines.forEach((line, i) => line.classList.toggle('active', i < n - 1));
+
+    // Goncang bila streak hilang (guna klu)
+    if (lastStreakShown !== null && lastStreakShown > 0 && n === 0 && lastStreakShown < 5) {
+        card.classList.remove('reset'); void card.offsetWidth; card.classList.add('reset');
+        setTimeout(() => card.classList.remove('reset'), 500);
+    }
+
+    if (n >= 5) msg.innerText = "STREAK PENUH! Bonus dicapai!";
+    else if (n === 0) msg.innerText = "Jawab tanpa klu untuk mula streak!";
+    else if (n === 4) msg.innerText = "Satu lagi! Mahkota menanti!";
+    else msg.innerText = `${n} berturut-turut! Lagi ${5 - n} untuk bonus`;
+
+    lastStreakShown = n;
 }
         
     </script>
