@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'jaguh-kosa-kata-v1';
+const CACHE_NAME = 'jaguh-kosa-kata-v10';
 const urlsToCache = [
   '/',
   '/index.html',
