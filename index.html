@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 10.1.0
+VERSION: 11.0.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -847,6 +847,40 @@ h1.brand { color: #5B3FD1; }
 .access-sheet label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A3F7A; }
 .access-sheet #access-code { height: 56px; margin: 0; border: 2px solid #E3D6F7; border-radius: 18px; letter-spacing: 5px; font-size: 18px; color: #2A1E5C; }
 .access-sheet #access-code:focus { border-color: #5B3FD1; }
+/* ===== v11.0.0: PUZZLE TEMPAT ===== */
+.pz-card { background: #fff; border: 2px solid #F2E6CC; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pz-head { display: flex; align-items: center; gap: 8px; }
+.pz-head b { flex: 1; font-size: 18px; font-weight: 600; }
+.pz-count { font-size: 13px; font-weight: 600; background: #fff; border: 2px solid #FFE08A; border-radius: 14px; padding: 3px 10px; color: #854F0B; }
+.pz-zoom-btn { height: 34px; border-radius: 12px; border: 2px solid #E3D6F7; background: #F4EEFF; color: #5B3FD1; font-size: 13px; font-weight: 600; padding: 0 10px; font-family: 'Fredoka', sans-serif; cursor: pointer; }
+.pz-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background-color: #CFC7F2; background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.pz-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(5, 1fr); }
+.pz-cell { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #EEEDFE; background: #5B3FD1; box-shadow: inset 0 0 0 1px #3E2A99; cursor: pointer; transition: background 0.5s, box-shadow 0.5s; user-select: none; }
+.pz-cell.done { background: transparent; box-shadow: none; color: transparent; }
+.pz-cell.empty { background: #3A2E6B; color: transparent; cursor: default; }
+.pz-cell.last { background: #C6F432; color: #173404; }
+.pz-bar { height: 8px; background: #E3D6F7; border-radius: 4px; overflow: hidden; }
+.pz-bar span { display: block; height: 100%; background: #13B88A; border-radius: 4px; transition: width 0.5s; }
+.pz-done-msg { font-size: 13px; font-weight: 600; color: #0C7A5B; text-align: center; }
+.place-list { display: flex; flex-direction: column; gap: 6px; }
+.place-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #F2E6CC; border-radius: 14px; padding: 8px 12px; cursor: pointer; text-align: left; font-family: 'Fredoka', sans-serif; color: #2A1E5C; width: 100%; }
+.place-row.on { border-color: #5B3FD1; background: #F4EEFF; }
+.place-row.off { opacity: 0.55; cursor: default; }
+.place-row b { flex: 1; font-size: 15px; font-weight: 600; }
+.place-row .pr-bar { width: 70px; height: 6px; background: #F4EEFF; border-radius: 3px; overflow: hidden; }
+.place-row .pr-bar span { display: block; height: 100%; background: #13B88A; }
+.place-row small { font-size: 12px; color: #6B5FA0; min-width: 40px; text-align: right; }
+/* Zoom: puzzle dipusing 90° supaya penuh skrin (telefon menegak) */
+#pz-zoom { display: none; position: fixed; inset: 0; background: #120D24; z-index: 25000; align-items: center; justify-content: center; overflow: hidden; }
+#pz-zoom .pz-frame { flex-shrink: 0; width: min(92vh, calc(92vw * 16 / 9)); transform: rotate(90deg); border-radius: 14px; }
+#pz-zoom .pz-cell { font-size: 16px; }
+#pz-zoom-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 14px; border: none; background: #fff; font-size: 22px; font-weight: 700; color: #2A1E5C; cursor: pointer; z-index: 2; }
+@media (orientation: landscape) { #pz-zoom .pz-frame { width: min(92vw, calc(92vh * 16 / 9)); transform: none; } }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gallery-item { background: #fff; border: 2px solid #F2E6CC; border-radius: 14px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.gallery-item .pz-frame { border-radius: 8px; }
+.v11 #backup-code { width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; resize: vertical; word-break: break-all; outline: none; }
+
 .access-link { background: none; border: none; text-align: center; font-size: 14px; font-weight: 600; color: #5B3FD1; padding: 10px 0; cursor: pointer; text-decoration: underline; font-family: 'Fredoka', sans-serif; }
 
     </style>
@@ -913,8 +947,8 @@ h1.brand { color: #5B3FD1; }
         <div class="m10-stats" id="menu-mini-profile" onclick="showDashboard()" title="Lihat Profil Penuh">
             <div class="m10-stat"><div class="m10-stat-num" style="color:#C57A00;"><img src="Images/Icons/koin.png" alt=""><span id="mini-score">0</span></div><div class="m10-stat-lbl">Koin</div></div>
             <div class="m10-stat"><div class="m10-stat-num" style="color:#C2246E;"><img src="Images/Icons/bintang.png" alt=""><span id="mini-stars">0</span></div><div class="m10-stat-lbl">Bintang</div></div>
-            <div class="m10-stat"><div class="m10-stat-num" style="color:#5B3FD1;"><span id="mini-level-num">1</span></div><div class="m10-stat-lbl">Level</div></div>
-            <div class="m10-stat"><div class="m10-stat-num" style="color:#0E7FA3;"><span id="mini-soalan">1</span></div><div class="m10-stat-lbl">Soalan</div></div>
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#5B3FD1;"><span id="mini-level-num">0</span></div><div class="m10-stat-lbl">Tempat</div></div>
+            <div class="m10-stat"><div class="m10-stat-num" style="color:#0E7FA3;"><span id="mini-soalan">0</span></div><div class="m10-stat-lbl">Siap</div></div>
         </div>
 
         <!-- v9.3.0: MESEJ GANJARAN DARI IBU BAPA -->
@@ -1005,8 +1039,8 @@ h1.brand { color: #5B3FD1; }
         </div>
 
         <div class="p-stats">
-            <div class="p-stat"><b style="color:#5B3FD1;" id="dash-level-num">1</b><span>Level</span></div>
-            <div class="p-stat"><b style="color:#0E7FA3;" id="dash-soalan">1</b><span>Soalan</span></div>
+            <div class="p-stat"><b style="color:#5B3FD1;" id="dash-level-num">0</b><span>Tempat siap</span></div>
+            <div class="p-stat"><b style="color:#0E7FA3;" id="dash-soalan">0</b><span>Soalan siap</span></div>
             <div class="p-stat"><b style="color:#C57A00;"><img src="Images/Icons/koin.png" alt=""><span id="dash-score-display" style="font-size:inherit;color:inherit;font-weight:inherit;">0</span></b><span>Koin</span></div>
             <div class="p-stat"><b style="color:#C2246E;"><img src="Images/Icons/bintang.png" alt=""><span id="dash-stars-display" style="font-size:inherit;color:inherit;font-weight:inherit;">0</span></b><span>Bintang</span></div>
         </div>
@@ -1025,18 +1059,18 @@ h1.brand { color: #5B3FD1; }
     <!-- 3. LEVEL MAP - v10.1.0 -->
     <div id="map-page" class="container v11">
         <div class="v11-head">
-            <h1>Peta Level</h1>
+            <h1>Peta Tempat</h1>
             <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
 
         <div class="v11-dark">
-            <span class="v11-eyebrow" id="map-hero-eyebrow">LEVEL 1 DARIPADA 10</span>
+            <span class="v11-eyebrow" id="map-hero-eyebrow">GELARAN ANDA</span>
             <span class="map-hero-title" id="map-hero-title">Pelajar Tekun</span>
             <div class="v11-progress">
                 <div class="v11-bar"><span id="map-hero-fill"></span></div>
                 <small id="map-hero-text">0/50</small>
             </div>
-            <button class="m10-play" id="map-hero-btn" onclick="playFromHome()" style="height:50px; font-size:16px;">SAMBUNG SOALAN 1</button>
+            <button class="m10-play" id="map-hero-btn" onclick="playFromHome()" style="height:50px; font-size:16px;">SAMBUNG MAIN</button>
         </div>
 
         <div id="map-area"></div>
@@ -1154,6 +1188,16 @@ h1.brand { color: #5B3FD1; }
                 </button>
             </div>
 
+            <span class="v11-label">SIMPAN KEMAJUAN</span>
+            <div class="v11-card">
+                <p class="s-about">Salin kod simpanan dan hantar ke WhatsApp atau e-mel sendiri. Jika data game hilang atau tukar telefon, tampal semula kod di sini untuk pulihkan koin, bintang dan soalan yang siap.</p>
+                <textarea id="backup-code" rows="3" placeholder="Tampal kod simpanan di sini..." aria-label="Kod simpanan"></textarea>
+                <div class="s-print-grid">
+                    <button class="v11-purple" onclick="copyBackup()">Salin kod</button>
+                    <button class="v11-white" onclick="restoreBackup()">Pulihkan</button>
+                </div>
+            </div>
+
             <span class="v11-label">LATIHAN BERCETAK</span>
             <div class="v11-card">
                 <div style="display:flex; align-items:center; gap:12px;">
@@ -1171,7 +1215,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">10.1.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.0.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -1224,6 +1268,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             <img src="Images/Icons/zoom.png" alt="">
             <input type="text" id="search-kamus" placeholder="Cari perkataan..." oninput="renderKamus()" aria-label="Cari perkataan">
         </label>
+
+        <div id="gallery-wrap" style="display:none; flex-direction:column; gap:8px;"><span class="v11-label" style="margin:0;">GALERI TEMPAT SIAP</span><div class="gallery" id="gallery"></div></div>
 
         <div id="kamus-list"></div>
 
@@ -1423,6 +1469,12 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         </div>
     </div>
 
+    <!-- v11.0.0: ZOOM PUZZLE -->
+    <div id="pz-zoom" onclick="if (event.target === this) closeZoom()">
+        <button id="pz-zoom-close" onclick="closeZoom()" aria-label="Tutup zoom">✕</button>
+        <div id="pz-zoom-body"></div>
+    </div>
+
     <audio id="snd-kaching" src="audio/win.wav"></audio>
     <audio id="snd-aww" src="audio/wrong.wav"></audio>
 
@@ -1599,7 +1651,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             document.getElementById('p-accuracy').innerText = accuracy + "%";
             document.getElementById('p-ring').style.setProperty('--p', accuracy);
             document.getElementById('p-time').innerText = formatPlayTime(timeSec);
-            document.getElementById('p-solved').innerText = maxLevelReached;
+            document.getElementById('p-solved').innerText = solved.size;
             document.getElementById('p-attempts').innerText = attempts;
 
             const struggles = JSON.parse(localStorage.getItem('jaguh_struggles') || '{}');
@@ -1812,14 +1864,178 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
                 alertBox.style.display = 'none';
             }, 2500);
         }
-        let score = 0, stars = 0, currentLevel = 0, maxLevelReached = 0, chosenAvatar = 'boy', activeTab = 'q', isMuted = false;
+        let score = 0, stars = 0, currentLevel = 0, solved = new Set(), chosenAvatar = 'boy', activeTab = 'q', isMuted = false;
         let gameData = [];
+
+        /* ===== v11.0.0: TEMPAT, PUZZLE, ZOOM & SIMPAN KEMAJUAN ===== */
+        // Senarai tempat. Gambar: Images/Tempat/<id>.jpg (16:9). Medan "tempat" dalam data.json mesti sama dengan id.
+        const PLACES = [
+            { id: 'rumah',    name: 'Rumah' },
+            { id: 'dapur',    name: 'Dapur' },
+            { id: 'sekolah',  name: 'Sekolah' },
+            { id: 'taman',    name: 'Taman Permainan' },
+            { id: 'kedai',    name: 'Kedai' },
+            { id: 'restoran', name: 'Restoran' },
+            { id: 'hospital', name: 'Hospital' },
+            { id: 'kampung',  name: 'Kampung' },
+            { id: 'pantai',   name: 'Pantai' },
+            { id: 'jalan',    name: 'Jalan Raya' }
+        ];
+        const PUZZLE_SIZE = 50; // 10 lajur × 5 baris
+        const placeImg = id => `Images/Tempat/${id}.jpg`;
+        const wkey = d => (d && d.word ? d.word.trim().toLowerCase() : '');
+        const getPlace = id => PLACES.find(p => p.id === id) || PLACES[0];
+        const placeOf = d => (d && PLACES.some(p => p.id === d.tempat)) ? d.tempat : PLACES[0].id;
+        // Indeks soalan bagi satu tempat, ikut susunan dalam data.json (maksimum 50)
+        function placeQs(id) {
+            const out = [];
+            gameData.forEach((d, i) => { if (placeOf(d) === id && out.length < PUZZLE_SIZE) out.push(i); });
+            return out;
+        }
+        const solvedInPlace = id => placeQs(id).filter(i => solved.has(wkey(gameData[i]))).length;
+        const placeComplete = id => { const q = placeQs(id); return q.length === PUZZLE_SIZE && q.every(i => solved.has(wkey(gameData[i]))); };
+        const placesDone = () => PLACES.filter(p => placeComplete(p.id)).length;
+        function saveSolved() { localStorage.setItem('jaguh_solved', JSON.stringify([...solved])); }
+        function getBoughtHints() { try { return JSON.parse(localStorage.getItem('jaguh_bought_hints')) || []; } catch (e) { return []; } }
+        function setSelectedPlace(id) { localStorage.setItem('jaguh_place', id); }
+        function selectedPlace() {
+            const saved = localStorage.getItem('jaguh_place');
+            if (saved && placeQs(saved).length) return saved;
+            const firstOpen = PLACES.find(p => placeQs(p.id).some(i => !solved.has(wkey(gameData[i]))));
+            const firstAny = PLACES.find(p => placeQs(p.id).length);
+            return (firstOpen || firstAny || PLACES[0]).id;
+        }
+        // Soalan belum dijawab seterusnya: dalam tempat ini dulu, kemudian tempat lain
+        function nextUnsolved(pid, afterIdx = -1) {
+            const qs = placeQs(pid);
+            const start = Math.max(0, qs.indexOf(afterIdx) + 1);
+            const order = qs.slice(start).concat(qs.slice(0, start));
+            const inPlace = order.find(i => !solved.has(wkey(gameData[i])));
+            if (inPlace !== undefined) return inPlace;
+            for (const p of PLACES) {
+                const i = placeQs(p.id).find(i => !solved.has(wkey(gameData[i])));
+                if (i !== undefined) return i;
+            }
+            return -1;
+        }
+        // Selepas jawapan betul: ke soalan belum siap seterusnya dalam tempat yang sama
+        function advanceAfterCorrect() {
+            const pid = placeOf(gameData[currentLevel]);
+            const qs = placeQs(pid);
+            const pos = qs.indexOf(currentLevel);
+            const next = qs.slice(pos + 1).concat(qs.slice(0, pos)).find(i => !solved.has(wkey(gameData[i])));
+            if (next !== undefined) { currentLevel = next; loadLevel(next); return; }
+            // Semua soalan tempat ini siap → tunjuk puzzle
+            setSelectedPlace(pid);
+            if (!placeComplete(pid)) jaguhAlert(`Semua soalan ${getPlace(pid).name} setakat ini selesai!`, "#2ed573");
+            renderMap();
+        }
+
+        // Bina puzzle 10 × 5 (zoom = kepingan besar dalam skrin penuh)
+        function buildPuzzle(pid, zoom) {
+            const frame = document.createElement('div');
+            frame.className = 'pz-frame';
+            frame.style.backgroundImage = `url('${placeImg(pid)}')`;
+            const grid = document.createElement('div');
+            grid.className = 'pz-grid';
+            const qs = placeQs(pid);
+            const lastIdx = (localStorage.getItem('jaguh_place') === pid) ? currentLevel : -1;
+            for (let k = 0; k < PUZZLE_SIZE; k++) {
+                const cell = document.createElement('div');
+                cell.className = 'pz-cell';
+                const idx = qs[k];
+                if (idx === undefined) {
+                    cell.classList.add('empty');
+                } else {
+                    const done = solved.has(wkey(gameData[idx]));
+                    if (done) cell.classList.add('done');
+                    else if (idx === lastIdx) cell.classList.add('last');
+                    cell.innerText = k + 1;
+                    cell.title = `Soalan ${k + 1}`;
+                    cell.onclick = () => { if (zoom) closeZoom(); startLevel(idx); };
+                }
+                grid.appendChild(cell);
+            }
+            frame.appendChild(grid);
+            return frame;
+        }
+        function openZoom(pid) {
+            const body = document.getElementById('pz-zoom-body');
+            body.innerHTML = '';
+            body.appendChild(buildPuzzle(pid, true));
+            body.style.cssText = 'display:flex; align-items:center; justify-content:center; width:100%; height:100%;';
+            document.getElementById('pz-zoom').style.display = 'flex';
+        }
+        function closeZoom() { document.getElementById('pz-zoom').style.display = 'none'; }
+
+        // Galeri gambar tempat yang sudah lengkap (halaman Koleksi)
+        function renderGallery() {
+            const wrap = document.getElementById('gallery-wrap');
+            const g = document.getElementById('gallery');
+            const done = PLACES.filter(p => placeComplete(p.id));
+            wrap.style.display = done.length ? 'flex' : 'none';
+            g.innerHTML = '';
+            done.forEach(p => {
+                const it = document.createElement('div');
+                it.className = 'gallery-item';
+                it.innerHTML = `<div class="pz-frame" style="background-image:url('${placeImg(p.id)}')"></div>${p.name}`;
+                it.onclick = () => openZoom(p.id);
+                g.appendChild(it);
+            });
+        }
+
+        // Pindah data lama (v10: soalan ikut urutan) ke sistem baru (senarai perkataan siap)
+        function migrateProgress() {
+            if (!gameData.length) return;
+            if (localStorage.getItem('jaguh_solved') === null) {
+                const max = parseInt(localStorage.getItem('jaguh_max')) || 0;
+                const list = gameData.slice(0, max).map(wkey);
+                localStorage.setItem('jaguh_solved', JSON.stringify(list));
+            }
+            const hints = getBoughtHints();
+            if (hints.some(h => typeof h === 'number')) {
+                const conv = hints.map(h => typeof h === 'number' ? wkey(gameData[h]) : h).filter(Boolean);
+                localStorage.setItem('jaguh_bought_hints', JSON.stringify(conv));
+            }
+            syncStats();
+        }
+
+        // Kod simpanan: semua data jaguh_* kecuali akses, PIN & soalan keselamatan
+        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max'];
+        function copyBackup() {
+            updatePlayTime();
+            const data = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) data[k] = localStorage.getItem(k);
+            }
+            const code = 'JKK1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+            const box = document.getElementById('backup-code');
+            box.value = code;
+            box.select();
+            const done = () => jaguhAlert("Kod disalin! Simpan di WhatsApp atau e-mel anda.", "#2ed573");
+            if (navigator.clipboard) navigator.clipboard.writeText(code).then(done).catch(() => jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7"));
+            else jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
+        }
+        function restoreBackup() {
+            const code = document.getElementById('backup-code').value.trim();
+            if (!code.startsWith('JKK1:')) return jaguhAlert("Kod simpanan tidak sah. Sila tampal kod penuh.");
+            let data;
+            try { data = JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); }
+            catch (e) { return jaguhAlert("Kod simpanan rosak atau tidak lengkap."); }
+            if (!data || typeof data !== 'object' || !data.jaguh_name) return jaguhAlert("Kod simpanan tidak sah.");
+            if (!confirm(`Pulihkan kemajuan "${data.jaguh_name}"? Data permainan sekarang akan diganti.`)) return;
+            Object.keys(localStorage).filter(k => k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)).forEach(k => localStorage.removeItem(k));
+            Object.entries(data).forEach(([k, v]) => { if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) localStorage.setItem(k, v); });
+            window.location.reload();
+        }
+        // Minta pelayar simpan data secara kekal (kurangkan risiko dipadam automatik)
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        /* ===== TAMAT v11.0.0 ===== */
         let nextLevelTimer = null; // Timer pindah ke soalan seterusnya
         function cancelNextLevel() { clearTimeout(nextLevelTimer); nextLevelTimer = null; }
         let startX = 0, currentClueIdx = 0, playCount = 0;
         const SHARE_LINK = "https://pixeldove.sellhiz.win/product/misi-pemulihan-3m-basic-copy?sh=cp";
-        //superadmin role
-        const SECRET_KEY = "mmr0518";
         const ranks = [
             { title: "Pelajar Tekun 🎓", range: [1, 50] }, { title: "Peneroka Pintar 🧭", range: [51, 100] },
             { title: "Pengembara Gigih 🗺️", range: [101, 150] }, { title: "Perajurit Perkasa 🛡️", range: [151, 200] },
@@ -1880,7 +2096,7 @@ function initGame(isReturning = false) {
     })
     .then(data => {
         gameData = data;
-        syncStats();
+        migrateProgress();
         console.log("Data Jaguh Ready!");
         if (isReturning) routeReturning();
     })
@@ -1920,30 +2136,26 @@ function initGame(isReturning = false) {
             updateDailyStreak();
 
             // Bar atas: nama, avatar & gelaran
-            const levelNum = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            const pr = levelProgress();
             document.getElementById('user-hi-name').innerText = name;
             setAvatarEl(document.getElementById('user-hi-avatar'));
-            document.getElementById('menu-rank').innerText = ranks[levelNum - 1].title;
+            document.getElementById('menu-rank').innerText = ranks[pr.levelNum - 1].title;
 
             // Statistik
             document.getElementById('mini-score').innerText = score;
             document.getElementById('mini-stars').innerText = stars;
-            document.getElementById('mini-level-num').innerText = levelNum;
-            document.getElementById('mini-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
+            document.getElementById('mini-level-num').innerText = placesDone();
+            document.getElementById('mini-soalan').innerText = solved.size;
 
-            // Kad cabaran: kemajuan dalam level semasa (50 soalan setiap level)
-            const total = gameData.length || 0;
-            const allDone = total > 0 && maxLevelReached >= total;
-            const isTopLevel = levelNum >= ranks.length;
-            const inLevel = allDone || isTopLevel ? Math.min(maxLevelReached - (levelNum - 1) * 50, 50) : maxLevelReached % 50;
-            document.getElementById('hero-progress-fill').style.width = (inLevel / 50 * 100) + '%';
-            document.getElementById('hero-progress-text').innerText = inLevel + '/50';
-            document.getElementById('hero-desc').innerText = allDone
+            // Kad cabaran: kemajuan ke gelaran seterusnya (setiap 50 soalan siap)
+            document.getElementById('hero-progress-fill').style.width = (pr.inLevel / 50 * 100) + '%';
+            document.getElementById('hero-progress-text').innerText = pr.inLevel + '/50';
+            document.getElementById('hero-desc').innerText = pr.allDone
                 ? 'Semua soalan selesai! Ulang kaji untuk kekal jaguh.'
-                : isTopLevel
-                    ? 'Anda di level tertinggi. Teruskan, Jaguh Ulung!'
-                    : `Lagi ${50 - inLevel} soalan untuk naik ke Level ${levelNum + 1}.`;
-            document.getElementById('tile-kamus').innerText = `${Math.min(maxLevelReached, total || maxLevelReached)} perkataan dikumpul`;
+                : pr.isTop
+                    ? 'Anda di gelaran tertinggi. Teruskan, Jaguh Ulung!'
+                    : `Lagi ${50 - pr.inLevel} soalan untuk gelaran ${ranks[pr.levelNum].title}.`;
+            document.getElementById('tile-kamus').innerText = `${solved.size} perkataan dikumpul`;
 
             updateRewardBanner();
             showPage('menu-page');
@@ -1952,7 +2164,9 @@ function initGame(isReturning = false) {
         // v10.0.0: Butang MULA BERTARUNG — terus ke soalan semasa
         function playFromHome() {
             if (!gameData.length) { renderMap(); return; }
-            startLevel(Math.min(maxLevelReached, gameData.length - 1));
+            const idx = nextUnsolved(selectedPlace());
+            if (idx === -1) { jaguhAlert("Semua soalan sudah dijawab! Hebat!", "#2ed573"); renderMap(); return; }
+            startLevel(idx);
         }
 
         /* ===== v10.0.0: RENTAK HARIAN (buka app setiap hari, 7 hari berturut = +50 koin) ===== */
@@ -2020,7 +2234,8 @@ function renderKamus() {
     const search = document.getElementById('search-kamus').value.toLowerCase();
     list.innerHTML = "";
 
-    const unlocked = gameData.slice(0, maxLevelReached).sort((a,b) => a.word.localeCompare(b.word));
+    renderGallery();
+    const unlocked = gameData.filter(d => solved.has(wkey(d))).sort((a,b) => a.word.localeCompare(b.word));
     const results = unlocked.filter(d => d.word.toLowerCase().includes(search));
 
     // Update Statistik dengan ayat yang lebih puitis
@@ -2109,7 +2324,7 @@ let wrongGuesses = []; // Jawapan salah yang dah diketik untuk soalan semasa
 function openUlangkaji() {
     syncStats();
     if (!gameData.length) { initGame(); return jaguhAlert("Data belum siap, cuba sekejap lagi"); }
-    if (maxLevelReached < 3) return jaguhAlert("Unlock 3 soalan dulu!");
+    if (solved.size < 3) return jaguhAlert("Jawab sekurang-kurangnya 3 soalan dulu!");
     showPage('ulangkaji-page');
     setupRevision();
 }
@@ -2133,7 +2348,8 @@ function setupRevision() {
     nextBtn.style.display = "none";
     resText.innerText = "";
 
-    currentRevData = gameData[Math.floor(Math.random() * Math.min(maxLevelReached || 1, gameData.length))];
+    const revPool = gameData.filter(d => solved.has(wkey(d)));
+    currentRevData = revPool[Math.floor(Math.random() * revPool.length)] || gameData[0];
     currentRevAns = currentRevData.word.trim().toLowerCase();
 
     // Pilih Situasi Utama
@@ -2218,7 +2434,7 @@ function setupRevision() {
     });
 }
         function syncStats() {
-            maxLevelReached = parseInt(localStorage.getItem('jaguh_max')) || 0;
+            try { solved = new Set(JSON.parse(localStorage.getItem('jaguh_solved') || '[]')); } catch (e) { solved = new Set(); }
             score = parseInt(localStorage.getItem('jaguh_score')) || 0;
             stars = parseInt(localStorage.getItem('jaguh_stars')) || 0; // Ambil data bintang
         }
@@ -2280,6 +2496,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             cancelNextLevel();
             if (!gameData.length) { initGame(); return jaguhAlert("Data belum siap, cuba sekejap lagi"); }
             idx = Math.min(idx, gameData.length - 1);
+            setSelectedPlace(placeOf(gameData[idx]));
             currentLevel = idx; loadLevel(currentLevel); initClues(); showPage('game-page'); }
 
 // --- BAHAGIAN SCRIPT YANG DIKEMASKINI ---
@@ -2287,75 +2504,58 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
         function loadLevel(idx) {
             const data = gameData[idx]; if (!data) return;
             updateStreakUI();
-            //role superadmin
-            const isAdmin = localStorage.getItem('jaguh_name') === SECRET_KEY;
-
             const video = document.getElementById('game-video');
-            video.muted = isMuted; 
-            const levelNum = Math.min(Math.floor(idx / 50) + 1, ranks.length);
+            video.muted = isMuted;
             playCount = 0; setVideoBtn(true);
-            
-// Status sama ada level ni dah pernah dijawab
-            
-    const isAnswered = idx < maxLevelReached;
-    const inputField = document.getElementById('user-input');
-    const submitBtn = document.getElementById('submit-btn');
-    
-            setAvatarEl(document.getElementById('game-avatar'), true);
-            document.getElementById('game-level-title').innerText = `Level ${levelNum} · ${ranks[levelNum-1].title}`;
-            document.getElementById('level-text').innerText = `Soalan ${idx + 1}`;
-            document.getElementById('game-question').innerText = data.q || "Tonton video dan teka aksi ini!";
+
+            // v11.0.0: soalan dikenal pasti ikut tempat & nombor kepingan puzzle
+            const pid = placeOf(data);
+            const qs = placeQs(pid);
+            const pos = qs.indexOf(idx);
+            const isAnswered = solved.has(wkey(data));
+            const inputField = document.getElementById('user-input');
+            const submitBtn = document.getElementById('submit-btn');
+
+            document.getElementById('game-level-title').innerText = `${getPlace(pid).name} · ${solvedInPlace(pid)}/${PUZZLE_SIZE} siap`;
+            document.getElementById('level-text').innerText = `Soalan ${pos + 1}` + (isAnswered ? ' ✓' : '');
+            document.getElementById('game-question').innerText = isAnswered
+                ? "Soalan ini sudah dijawab. Tonton semula video untuk ulang kaji!"
+                : (data.q || "Tonton video dan teka aksi ini!");
             document.getElementById('video-source').src = data.vid;
             video.load();
-            toggleTab('q'); 
+            toggleTab('q');
 
-// LOGIC BARU: Sembunyikan input & butang jika sudah dijawab
-    if (isAnswered) {
-        inputField.style.display = 'none';
-        submitBtn.style.display = 'none';
-    } else {
-        inputField.style.display = 'block';
-        submitBtn.style.display = 'block';
+            // Soalan yang sudah dijawab: sorok input (koin hanya untuk jawapan kali pertama)
+            if (isAnswered) {
+                inputField.style.display = 'none';
+                submitBtn.style.display = 'none';
+            } else {
+                inputField.style.display = 'block';
+                submitBtn.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = "1";
+                inputField.disabled = false;
+                inputField.value = "";
+                setTimeout(() => inputField.focus(), 100);
+            }
 
-// --- TAMBAH DUA BARIS NI UNTUK SAFETY ---
-    submitBtn.disabled = false; 
-    submitBtn.style.opacity = "1";
-    inputField.disabled = false;
-    // ---------------------------------------
-    
-        inputField.value = ""; 
-        setTimeout(() => 
-        inputField.focus(), 100); // Guna timeout sikit supaya focus lebih stabil
-
-    }
-
-            document.getElementById('prev-soalan').disabled = (idx === 0);
-            
-// MOD ADMIN: Butang 'Next' sentiasa boleh ditekan kalau guna mmr0518
-    document.getElementById('next-soalan').disabled = isAdmin ? (idx >= gameData.length - 1) : (idx >= maxLevelReached);
+            // Anak panah: bergerak antara soalan dalam tempat yang sama (semua terbuka)
+            document.getElementById('prev-soalan').disabled = (pos <= 0);
+            document.getElementById('next-soalan').disabled = (pos >= qs.length - 1);
 
             document.getElementById('result').innerText = "";
             document.getElementById('score').innerText = score;
-            // RESET POWER-UP UNTUK SOALAN BARU
 
-//document.getElementById('scramble-container').style.display = 'none';
-//document.getElementById('btn-buy-hint').style.display = isAnswered ? 'none' : 'block';
-
-    // --- SISTEM INGATAN KLU (FIXED) ---
-    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
-    
-    if (isAnswered) {
-        // Kalau dah jawab, sorok semua
-        document.getElementById('scramble-container').style.display = 'none';
-        document.getElementById('btn-buy-hint').style.display = 'none';
-    } else if (boughtHints.includes(idx)) {
-        // Kalau BELUM jawab tapi PERNAH beli klu, terus tunjuk!
-        renderScramble(); 
-    } else {
-        // Kalau baru pertama kali sampai & belum beli
-        document.getElementById('scramble-container').style.display = 'none';
-        document.getElementById('btn-buy-hint').style.display = 'block';
-    }
+            // Klu yang pernah dibeli (disimpan ikut perkataan)
+            if (isAnswered) {
+                document.getElementById('scramble-container').style.display = 'none';
+                document.getElementById('btn-buy-hint').style.display = 'none';
+            } else if (getBoughtHints().includes(wkey(data))) {
+                renderScramble();
+            } else {
+                document.getElementById('scramble-container').style.display = 'none';
+                document.getElementById('btn-buy-hint').style.display = 'block';
+            }
         }
 
 function checkAnswer() {
@@ -2364,7 +2564,7 @@ function checkAnswer() {
     const input = inputField.value.toLowerCase().trim();
     const data = gameData[currentLevel];
 
-    if (!input) return;
+    if (!input || !data || solved.has(wkey(data))) return;
 
     // --- JAWAPAN BETUL ---
     if (input === data.word.trim().toLowerCase() || (data.root && input === data.root.trim().toLowerCase())) {
@@ -2377,9 +2577,8 @@ function checkAnswer() {
         submitBtn.style.opacity = "0.5";
 
         // 2. Logik Streak Bijaksana
-        let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
         let isStreakBonus = false;
-        const usedHint = boughtHints.includes(currentLevel);
+        const usedHint = getBoughtHints().includes(wkey(data));
 
         if (!usedHint) {
             noHintStreak++; // Naik streak
@@ -2414,9 +2613,15 @@ function checkAnswer() {
         // 5. Simpan Progress & Update UI
         localStorage.setItem('jaguh_streak', isStreakBonus ? 0 : noHintStreak);
         localStorage.setItem('jaguh_score', score);
-        if (currentLevel === maxLevelReached) { 
-            maxLevelReached++; 
-            localStorage.setItem('jaguh_max', maxLevelReached); 
+        // v11.0.0: tandakan soalan ini siap (kepingan puzzle terbuka)
+        solved.add(wkey(data));
+        saveSolved();
+        const pidNow = placeOf(data);
+        if (placeComplete(pidNow)) {
+            setTimeout(() => {
+                jaguhAlert(`GAMBAR ${getPlace(pidNow).name.toUpperCase()} SIAP! <img src="Images/Icons/trofi.png" class="ico" alt="">`, "#f1c40f");
+                confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
+            }, 900);
         }
 
         document.getElementById('score').innerText = score;
@@ -2426,17 +2631,9 @@ function checkAnswer() {
         if (isStreakBonus) noHintStreak = 0; // Reset bar balik lepas menang hadiah 🎁
 
         // 6. Pergi ke Level Seterusnya
-        nextLevelTimer = setTimeout(() => { 
+        nextLevelTimer = setTimeout(() => {
             nextLevelTimer = null;
-            currentLevel++; 
-            if (currentLevel < gameData.length) {
-                submitBtn.disabled = false;
-                inputField.disabled = false;
-                submitBtn.style.opacity = "1";
-                loadLevel(currentLevel); 
-            } else { 
-                showDashboard(); 
-            } 
+            advanceAfterCorrect();
         }, 2000);
 
     } else {
@@ -2456,7 +2653,7 @@ function checkAnswer() {
             const data = gameData[currentLevel];
             const area = document.getElementById('tab-content');
             const btnQ = document.getElementById('btn-tab-q'); const btnH = document.getElementById('btn-tab-h');
-            const isAnswered = currentLevel < maxLevelReached;
+            const isAnswered = !!data && solved.has(wkey(data));
             btnQ.classList.remove('active'); btnH.classList.remove('active');
             if (t === 'q') {
                 btnQ.classList.add('active');
@@ -2512,15 +2709,14 @@ function checkAnswer() {
             syncStats();
             document.getElementById('dash-name').innerText = localStorage.getItem('jaguh_name') || "Pemain";
             setAvatarEl(document.getElementById('dash-avatar'));
-            document.getElementById('dash-level-num').innerText = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
-            document.getElementById('dash-soalan').innerText = Math.min(maxLevelReached + 1, gameData.length || Infinity);
+            document.getElementById('dash-level-num').innerText = placesDone();
+            document.getElementById('dash-soalan').innerText = solved.size;
             document.getElementById('dash-score-display').innerText = score;
             document.getElementById('dash-stars-display').innerText = stars; // Papar bintang kat profile
-            const levelIdx = Math.min(Math.floor(maxLevelReached / 50), ranks.length - 1);
-            document.getElementById('dash-gelaran').innerText = ranks[levelIdx].title;
+            document.getElementById('dash-gelaran').innerText = ranks[levelProgress().levelNum - 1].title;
             // v10.1.0: kemajuan ke level seterusnya
             const pr = levelProgress();
-            document.getElementById('dash-prog-label').innerText = pr.isTop ? 'Level tertinggi' : `Ke Level ${pr.levelNum + 1}`;
+            document.getElementById('dash-prog-label').innerText = pr.isTop ? 'Gelaran tertinggi' : `Ke gelaran ${ranks[pr.levelNum].title}`;
             document.getElementById('dash-prog-text').innerText = pr.inLevel + '/50';
             document.getElementById('dash-prog-fill').style.width = (pr.inLevel / 50 * 100) + '%';
             showPage('dashboard-page'); 
@@ -2528,71 +2724,75 @@ function checkAnswer() {
 
         // v10.1.0: kiraan kemajuan dikongsi (Laman Utama, Peta, Profil)
         function levelProgress() {
-            const levelNum = Math.min(Math.floor(maxLevelReached / 50) + 1, ranks.length);
+            const n = solved.size;
+            const levelNum = Math.min(Math.floor(n / 50) + 1, ranks.length);
             const total = gameData.length || 0;
-            const allDone = total > 0 && maxLevelReached >= total;
+            const allDone = total > 0 && n >= total;
             const isTop = levelNum >= ranks.length;
-            const inLevel = allDone || isTop ? Math.min(maxLevelReached - (levelNum - 1) * 50, 50) : maxLevelReached % 50;
+            const inLevel = isTop ? Math.min(n - (levelNum - 1) * 50, 50) : n % 50;
             return { levelNum, inLevel, allDone, isTop, total };
         }
 
+        /* ===== v11.0.0: PETA TEMPAT (PUZZLE 10 × 5) ===== */
         function renderMap() {
             cancelNextLevel();
-            // Pemain baru (belum daftar nama) → hantar ke halaman daftar dulu
             if (!localStorage.getItem('jaguh_name')) { showPage('startup-page'); return; }
             syncStats();
-            const area = document.getElementById('map-area'); area.innerHTML = "";
-            const isAdmin = localStorage.getItem('jaguh_name') === SECRET_KEY;
 
-            // Kad level semasa
             const pr = levelProgress();
-            document.getElementById('map-hero-eyebrow').innerText = `LEVEL ${pr.levelNum} DARIPADA ${ranks.length}`;
             document.getElementById('map-hero-title').innerText = ranks[pr.levelNum - 1].title;
             document.getElementById('map-hero-fill').style.width = (pr.inLevel / 50 * 100) + '%';
-            document.getElementById('map-hero-text').innerText = pr.inLevel + '/50';
-            const nextQ = Math.min(maxLevelReached + 1, pr.total || maxLevelReached + 1);
-            document.getElementById('map-hero-btn').innerText = pr.allDone ? 'ULANG SOALAN TERAKHIR' : `SAMBUNG SOALAN ${nextQ}`;
+            document.getElementById('map-hero-text').innerText = pr.isTop ? `${pr.inLevel}/50` : `${pr.inLevel}/50 ke gelaran seterusnya`;
 
-            ranks.forEach((r, i) => {
-                const first = r.range[0];
-                const last = Math.min(r.range[1], gameData.length || r.range[1]);
-                if (gameData.length && first > gameData.length) return; // tiada soalan untuk level ini
-                const open = isAdmin || first <= maxLevelReached + 1;
+            const area = document.getElementById('map-area');
+            area.innerHTML = "";
+            const pid = selectedPlace();
+            const place = getPlace(pid);
 
-                if (!open) {
-                    // Level berkunci: kad ringkas
-                    const card = document.createElement('div');
-                    card.className = 'map-card map-locked';
-                    const hint = (i > 0 && ranks[i - 1].range[0] <= maxLevelReached + 1)
-                        ? `Selesaikan Level ${i} untuk buka`
-                        : `Soalan ${first}–${r.range[1]}`;
-                    card.innerHTML = `<span class="map-lock-ico"><img src="Images/Icons/lock.png" alt=""></span>
-                        <span class="map-locked-txt"><b>Level ${i + 1} · ${r.title}</b><span>${hint}</span></span>`;
-                    area.appendChild(card);
-                    return;
-                }
+            // Kad puzzle tempat terpilih
+            const card = document.createElement('div');
+            card.className = 'pz-card';
+            const n = solvedInPlace(pid);
+            card.innerHTML = `<div class="pz-head"><b>${place.name}</b><span class="pz-count">${n}/${PUZZLE_SIZE}</span>
+                <button class="pz-zoom-btn" onclick="openZoom('${pid}')">🔍 Zoom</button></div>`;
+            card.appendChild(buildPuzzle(pid, false));
+            const bar = document.createElement('div');
+            bar.className = 'pz-bar';
+            bar.innerHTML = `<span style="width:${n / PUZZLE_SIZE * 100}%"></span>`;
+            card.appendChild(bar);
+            if (placeComplete(pid)) {
+                const m = document.createElement('div'); m.className = 'pz-done-msg';
+                m.innerText = 'Gambar lengkap! Hebat, Jaguh!';
+                card.appendChild(m);
+            } else if (placeQs(pid).length < PUZZLE_SIZE) {
+                const m = document.createElement('div'); m.className = 'lp-note'; m.style.textAlign = 'center';
+                m.innerText = `${placeQs(pid).length} soalan tersedia. Kepingan gelap akan dibuka bila soalan baru ditambah.`;
+                card.appendChild(m);
+            }
+            area.appendChild(card);
 
-                const card = document.createElement('div');
-                card.className = 'map-card';
-                card.innerHTML = `<div class="map-card-head"><b>Level ${i + 1} · ${r.title}</b><span>Soalan ${first}–${last}</span></div>`;
-                const grid = document.createElement('div'); grid.className = "level-grid";
-                for (let l = first; l <= last; l++) {
-                    const node = document.createElement('div'); node.className = "level-node"; node.innerText = l;
-                    if (l <= maxLevelReached + 1 || isAdmin) {
-                        node.classList.add('unlocked');
-                        if (l === maxLevelReached + 1) node.classList.add('current');
-                        node.onclick = () => startLevel(l - 1);
-                    }
-                    grid.appendChild(node);
-                }
-                card.appendChild(grid);
-                area.appendChild(card);
+            // Senarai semua tempat
+            const label = document.createElement('span');
+            label.className = 'v11-label'; label.style.margin = '0';
+            label.innerText = 'PILIH TEMPAT';
+            area.appendChild(label);
+            const list = document.createElement('div');
+            list.className = 'place-list';
+            PLACES.forEach(p => {
+                const total = placeQs(p.id).length;
+                const done = solvedInPlace(p.id);
+                const row = document.createElement('button');
+                row.className = 'place-row' + (p.id === pid ? ' on' : '') + (total ? '' : ' off');
+                row.innerHTML = `<b>${p.name}${placeComplete(p.id) ? ' ✓' : ''}</b>
+                    <span class="pr-bar"><span style="width:${done / PUZZLE_SIZE * 100}%"></span></span>
+                    <small>${total ? done + '/' + PUZZLE_SIZE : 'Akan datang'}</small>`;
+                if (total) row.onclick = () => { setSelectedPlace(p.id); renderMap(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+                list.appendChild(row);
             });
+            area.appendChild(list);
             showPage('map-page');
-            // Skrol ke soalan semasa
-            const cur = area.querySelector('.level-node.current');
-            if (cur) setTimeout(() => cur.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
         }
+
 function setVideoBtn(isPlaying) {
             document.getElementById('btn-video-toggle').innerHTML = `<img src="Images/Icons/${isPlaying ? 'pause' : 'play'}.png" class="ico" alt="${isPlaying ? 'Henti' : 'Main'}">`;
         }
@@ -2601,27 +2801,15 @@ function toggleVideo() {
             if (v.paused) { if(playCount >= 3) playCount = 0; v.play().catch(() => {}); setVideoBtn(true); } 
             else { v.pause(); setVideoBtn(false); } 
         }
-        function prevSoalan() { cancelNextLevel(); if (currentLevel > 0) { currentLevel--; loadLevel(currentLevel); } }
-       function nextSoalan() {
-cancelNextLevel();
-// 1. Check dulu dia ni admin ke bukan
-const isAdmin = localStorage.getItem('jaguh_name') === SECRET_KEY;
-
-// 2. Kalau dia dah lepas level tu (currentLevel < maxLevelReached)
-// ATAU dia adalah admin (|| isAdmin), baru boleh jalan
-if (currentLevel < maxLevelReached || isAdmin) {
-
-// 3. Check juga supaya tak terlepas lebih dari jumlah soalan yang ada
-if (currentLevel < gameData.length - 1) {
-currentLevel++;
-loadLevel(currentLevel);
-}
-} else {
-// Kalau user biasa cuba skip level yang belum unlock,
-// kita boleh bagi amaran (optional)
-console.log("Selesaikan soalan ni dulu, bro!");
-}
-}
+        function prevSoalan() { stepSoalan(-1); }
+        function nextSoalan() { stepSoalan(1); }
+        function stepSoalan(dir) {
+            cancelNextLevel();
+            pendingAdvance = false;
+            const qs = placeQs(placeOf(gameData[currentLevel]));
+            const pos = qs.indexOf(currentLevel) + dir;
+            if (pos >= 0 && pos < qs.length) { currentLevel = qs[pos]; loadLevel(currentLevel); }
+        }
         /* ===== v9.6.0: AVATAR GAMBAR (folder Images/) ===== */
         const AVATARS = [
             { id: 'boy',     name: 'Pendekar Siber', desc: 'Tradisional Moden' },
@@ -2738,11 +2926,7 @@ function toggleMeaning(el) {
             if (settingsFromGame) {
                 settingsFromGame = false;
                 showPage('game-page');
-                if (pendingAdvance) {
-                    pendingAdvance = false;
-                    currentLevel++;
-                    if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
-                }
+                if (pendingAdvance) { pendingAdvance = false; advanceAfterCorrect(); }
                 return;
             }
             if (settingsFromKamus) { settingsFromKamus = false; openKamus(); return; }
@@ -2758,8 +2942,7 @@ function toggleMeaning(el) {
         function releaseNextLevel() {
             if (!pendingAdvance) return;
             pendingAdvance = false;
-            currentLevel++;
-            if (currentLevel < gameData.length) loadLevel(currentLevel); else showDashboard();
+            advanceAfterCorrect();
         }
         function showQuitPage() { holdNextLevel(); showPage('quit-page'); }
         function continueGame() { showPage('game-page'); releaseNextLevel(); }
@@ -2919,10 +3102,8 @@ function toggleMeaning(el) {
 
     function buyHint() {
         // 1. Ambil rekod klu yang pernah dibeli dari simpanan (localStorage)
-    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
-    
-    // 2. Kalau dah pernah beli untuk level ni, terus tunjuk klu (jangan tolak koin)
-    if (boughtHints.includes(currentLevel)) {
+    // 2. Kalau dah pernah beli untuk soalan ni, terus tunjuk klu (jangan tolak koin)
+    if (getBoughtHints().includes(wkey(gameData[currentLevel]))) {
         renderScramble();
         return;
     }
@@ -2958,8 +3139,9 @@ function closeHintConfirm() {
 
 function confirmBuyHint() {
     closeHintConfirm();
-    let boughtHints = JSON.parse(localStorage.getItem('jaguh_bought_hints')) || [];
-    if (boughtHints.includes(currentLevel)) { renderScramble(); return; }
+    const boughtHints = getBoughtHints();
+    const hk = wkey(gameData[currentLevel]);
+    if (boughtHints.includes(hk)) { renderScramble(); return; }
     if (score < 4) {
         jaguhAlert('Koin tak cukup! Kena kumpul koin lagi. <img src="Images/Icons/koin.png" class="ico" alt="">');
         return;
@@ -2976,7 +3158,7 @@ function confirmBuyHint() {
     document.getElementById('score').innerText = score;
 
     // 4. Simpan level ni dalam senarai "Dah Beli"
-    boughtHints.push(currentLevel);
+    boughtHints.push(hk);
     localStorage.setItem('jaguh_bought_hints', JSON.stringify(boughtHints));
 
     // 5. Tampilkan klu kat skrin
