@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.1.0
+VERSION: 11.1.2
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -1215,7 +1215,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.1.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.1.2</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -1866,6 +1866,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
         let score = 0, stars = 0, currentLevel = 0, solved = new Set(), chosenAvatar = 'boy', activeTab = 'q', isMuted = false;
         let gameData = [];
+        // v11.1.1: Arahan soalan kini tetap di sini (medan "q" dibuang dari data.json)
+        const SOALAN_TEKS = "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!";
 
         /* ===== v11.0.0: TEMPAT, PUZZLE, ZOOM & SIMPAN KEMAJUAN ===== */
         // Senarai tempat. Gambar: Images/Tempat/<id>.jpg (16:9). Medan "tempat" dalam data.json mesti sama dengan id.
@@ -1874,7 +1876,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             { id: 'dapur',    name: 'Dapur' },
             { id: 'sekolah',  name: 'Sekolah' },
             { id: 'taman',    name: 'Taman' },
-            { id: 'kedai',    name: 'Kedai' },
+            { id: 'kedai',    name: 'Pasaraya' },
             { id: 'restoran', name: 'Restoran' },
             { id: 'hospital', name: 'Hospital' },
             { id: 'kampung',  name: 'Kampung' },
@@ -2358,7 +2360,7 @@ function setupRevision() {
     if (currentRevData.h1) situations.push("h1");
     let mainChoice = situations.length ? situations[Math.floor(Math.random() * situations.length)] : "q";
     
-    let questionDisplay = currentRevData.q || "Pilih perkataan yang betul!";
+    let questionDisplay = "Pilih perkataan yang betul!";
     if (mainChoice === "example") questionDisplay = currentRevData.example.replace(/_+/g, "_______");
     if (mainChoice === "h1") questionDisplay = currentRevData.h1;
     document.getElementById('rev-question').innerText = questionDisplay;
@@ -2472,7 +2474,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             if (isRandom) dataToPrint.sort(() => Math.random() - 0.5);
             let printWindow = window.open('', '_blank');
             printWindow.document.write('<html><head><title>Latihan Jaguh Kosa Kata</title><style>body{font-family:sans-serif; padding:40px;} .q-box{margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;} .ans{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:11px; margin-top:50px;}</style></head><body><h1>JAGUH KOSA KATA - MOD LATIHAN</h1>');
-            dataToPrint.forEach((item, index) => { printWindow.document.write(`<div class="q-box"><b>Soalan ${index+1}:</b> ${item.q || 'Teka aksi ini'}<br><i>Contoh: ${item.example || '______'}</i></div>`); });
+            dataToPrint.forEach((item, index) => { printWindow.document.write(`<div class="q-box"><b>Soalan ${index+1}:</b> ${SOALAN_TEKS}<br><i>Contoh: ${item.example || '______'}</i></div>`); });
             printWindow.document.write('<div style="page-break-before:always;"><h2>Skema Jawapan</h2><div class="ans">');
             dataToPrint.forEach((item, index) => { printWindow.document.write(`<div>${index+1}. ${item.word}</div>`); });
             printWindow.document.write('</div></div></body></html>');
@@ -2520,7 +2522,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             document.getElementById('level-text').innerText = `Soalan ${pos + 1}` + (isAnswered ? ' ✓' : '');
             document.getElementById('game-question').innerText = isAnswered
                 ? "Soalan ini sudah dijawab. Tonton semula video untuk ulang kaji!"
-                : (data.q || "Tonton video dan teka aksi ini!");
+                : SOALAN_TEKS;
             document.getElementById('video-source').src = data.vid;
             video.load();
             toggleTab('q');
