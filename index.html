@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.0.0
+VERSION: 11.1.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -1215,7 +1215,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.0.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.1.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -1873,13 +1873,13 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             { id: 'rumah',    name: 'Rumah' },
             { id: 'dapur',    name: 'Dapur' },
             { id: 'sekolah',  name: 'Sekolah' },
-            { id: 'taman',    name: 'Taman' },
+            { id: 'taman',    name: 'Taman Permainan' },
             { id: 'kedai',    name: 'Kedai' },
             { id: 'restoran', name: 'Restoran' },
             { id: 'hospital', name: 'Hospital' },
             { id: 'kampung',  name: 'Kampung' },
-            { id: 'jalan',   name: 'Jalan raya' },
-            { id: 'istana',    name: 'Istana' }
+            { id: 'pantai',   name: 'Pantai' },
+            { id: 'jalan',    name: 'Jalan Raya' }
         ];
         const PUZZLE_SIZE = 50; // 10 lajur × 5 baris
         const placeImg = id => `Images/Tempat/${id}.jpg`;
@@ -2855,8 +2855,9 @@ function toggleVideo() {
     if (!list || !gameData || gameData.length === 0) return;
     list.innerHTML = "";
 
-    // Ambil 100 perkataan & susun A-Z
-    const sortedData = [...gameData].slice(0, 100).sort((a, b) => a.word.localeCompare(b.word));
+    // v11.1.0: hanya perkataan dari tempat soalan semasa, susun A-Z
+    const pid = placeOf(gameData[currentLevel]);
+    const sortedData = placeQs(pid).map(i => gameData[i]).sort((a, b) => a.word.localeCompare(b.word));
 
     sortedData.forEach((item, index) => {
         let btn = document.createElement('div');
