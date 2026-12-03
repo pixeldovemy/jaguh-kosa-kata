@@ -1,320 +1,18 @@
 [
   {
-    "word": "bermain",
-    "tempat": "taman",
-    "root": "main",
-    "vid": "https://video.pixeldovestudio.com/Bermain.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Adik ______ bola dengan kawan-kawannya di halaman rumah.",
-    "h1": "Melakukan sesuatu yang seronok, seorang diri atau bersama orang lain",
-    "h2": "Situasi lain : juga digunakan untuk alat muzik seperti gitar"
-  },
-  {
-    "word": "berbaring",
-    "tempat": "rumah",
-    "root": "baring",
-    "vid": "https://video.pixeldovestudio.com/Berbaring.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayah ______ di atas sofa kerana terlalu letih.",
-    "h1": "Meletakkan atau merebah seluruh badan di atas sesuatu seperti katil atau lantai",
-    "h2": "Situasi lain : juga digunakan untuk orang sakit di hospital"
-  },
-  {
-    "word": "menyiram",
-    "tempat": "rumah",
-    "root": "siram",
-    "vid": "https://video.pixeldovestudio.com/Menyiram.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Mak ______ pokok bunga kesayangannya pada waktu petang.",
-    "h1": "Pokok diberi air dengan cara dicurahkan atau dijirus",
-    "h2": "Situasi lain : juga digunakan ketika mandi menggunakan gayung"
-  },
-  {
-    "word": "melekat",
-    "tempat": "sekolah",
-    "root": "lekat",
-    "vid": "https://video.pixeldovestudio.com/Melekat.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Gula-gula getah merah jambu ______ pada kasut adik semasa dia berjalan di koridor.",
-    "h1": "Gula-gula getah tidak mahu tanggal dari kasut.",
-    "h2": "Situasi lain : juga digunakan untuk magnet pada permukaan besi"
-  },
-  {
-    "word": "berehat",
-    "tempat": "taman",
-    "root": "rehat",
-    "vid": "https://video.pixeldovestudio.com/Berehat.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Para pekerja ______ di bawah pokok yang redup bersama bekal makanan mereka.",
-    "h1": "Berhenti sekejap kerana penat.",
-    "h2": "Situasi lain : juga digunakan untuk murid di kantin semasa waktu rehat sekolah"
-  },
-  {
-    "word": "berebut",
-    "tempat": "kampung",
-    "root": "rebut",
-    "vid": "https://video.pixeldovestudio.com/Berebut.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Kucing-kucing itu ______ ikan di dalam pinggan sambil saling mendesis.",
-    "h1": "Masing-masing mahukan benda yang sama dan cuba ambil dulu dengan paksa.",
-    "h2": "Situasi lain : juga digunakan untuk kanak-kanak yang mahukan mainan yang sama"
-  },
-  {
-    "word": "bergoyang",
-    "tempat": "sekitar",
-    "root": "goyang",
-    "vid": "https://video.pixeldovestudio.com/Bergoyang.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Beberapa batang pokok kelapa di tepi pantai ______ ditiup angin petang.",
-    "h1": "Berayun atau bergerak ke sana ke mari atau ke kiri dan ke kanan secara berulang-ulang, tidak tetap pada kedudukannya.",
-    "h2": "Situasi lain : juga digunakan untuk gigi yang hampir tercabut"
-  },
-  {
-    "word": "berbuai",
-    "tempat": "taman",
-    "root": "buai",
-    "vid": "https://video.pixeldovestudio.com/Berbuai.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Dua beradik itu seronok ______ di taman sehingga waktu senja.",
-    "h1": "Duduk di atas tempat duduk yang tergantung dan berayun dengan bergerak ke depan dan ke belakang.",
-    "h2": "Situasi lain : juga digunakan untuk bayi yang tidur dalam kain yang diayun perlahan"
-  },
-  {
-    "word": "berbual",
-    "tempat": "rumah",
-    "root": "bual",
-    "vid": "https://video.pixeldovestudio.com/Berbual.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Adik ______ dengan ibu di ruang tamu selepas pulang dari sekolah.",
-    "h1": "Dua orang atau lebih bercakap-cakap antara satu sama lain",
-    "h2": "Situasi lain : juga digunakan untuk orang yang bercakap melalui telefon"
-  },
-  {
-    "word": "bercakar",
-    "tempat": "kampung",
-    "root": "cakar",
-    "vid": "https://video.pixeldovestudio.com/Bercakar.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayam jantan merah ______ dengan ayam jantan putih di hadapan reban kayu.",
-    "h1": "Dua ekor haiwan menyerang antara satu sama lain dengan kuku.",
-    "h2": "Situasi lain : juga digunakan untuk dua ekor kucing yang bergaduh"
-  },
-  {
-    "word": "menebar",
-    "tempat": "restoran",
-    "root": "tebar",
-    "vid": "https://video.pixeldovestudio.com/Menebar.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Pemuda itu ______ roti canai dengan cekap untuk pelanggannya.",
-    "h1": "Memusingkan doh roti di udara sehingga menjadi nipis dan lebar",
-    "h2": "Situasi lain : juga digunakan untuk nelayan yang melempar jala ke dalam air untuk menangkap ikan"
-  },
-  {
-    "word": "berdandan",
-    "tempat": "rumah",
-    "root": "dandan",
-    "vid": "https://video.pixeldovestudio.com/Berdandan.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Mei Ling ______ cantik di depan cermin sebelum ke kenduri kahwin sahabatnya, Aisyah",
-    "h1": "Bersiap dengan memakai baju yang elok dan mengemaskan rambut supaya kelihatan cantik atau segak",
-    "h2": "Situasi lain : juga digunakan untuk murid yang bersiap sebelum persembahan di pentas sekolah"
-  },
-  {
-    "word": "berjabat",
-    "tempat": "sekolah",
-    "root": "jabat",
-    "vid": "https://video.pixeldovestudio.com/Berjabat.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ali ______ tangan dengan guru besar semasa majlis penyampaian sijil.",
-    "h1": "Sama maksud dengan bersalam tangan",
-    "h2": "Situasi lain : juga digunakan untuk pemain bola selepas tamat perlawanan"
-  },
-  {
-    "word": "berdansa",
-    "tempat": "sekolah",
-    "root": "dansa",
-    "vid": "https://video.pixeldovestudio.com/Berdansa.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Pasangan penari Itali itu ______ dengan anggun di atas ais.",
-    "h1": "Menari berpasangan mengikut irama muzik",
-    "h2": "Situasi lain : juga digunakan untuk pasangan yang menari di atas pentas"
-  },
-  {
-    "word": "berkeliaran",
-    "tempat": "jalan",
-    "root": "liar",
-    "vid": "https://video.pixeldovestudio.com/Berkeliaran.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Kami melihat sekumpulan gajah ______ di tepi jalan semasa pulang ke kampung.",
-    "h1": "Merayau, berjalan atau terbang ke merata tempat.",
-    "h2": "Situasi lain: Banyak anjing liar ______ di kawasan perumahan itu pada waktu malam."
-  },
-  {
-    "word": "bergegar",
-    "tempat": "jalan",
-    "root": "gegar",
-    "vid": "https://video.pixeldovestudio.com/Bergegar.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Bas itu ______ kuat apabila terlanggar lubang besar sehingga semua penumpangnya terangkat.",
-    "h1": "Bergoncang dengan kuat sehingga benda di sekelilingnya turut bergerak",
-    "h2": "Situasi lain : juga digunakan untuk rumah ketika berlaku gempa bumi"
-  },
-  {
-    "word": "berkocak",
-    "tempat": "kampung",
-    "root": "kocak",
-    "vid": "https://video.pixeldovestudio.com/Berkocak.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Air kolam ______ apabila tiga ekor itik terjun dan bermain air dengan sayapnya",
-    "h1": "Permukaan air jadi tidak tenang dan berombak kecil, bergelora atau bergelombang.",
-    "h2": "Situasi lain : Adik menepuk air di dalam besen hingga airnya memercik."
-  },
-  {
-    "word": "berkokok",
-    "tempat": "kampung",
-    "root": "kokok",
-    "vid": "https://video.pixeldovestudio.com/Berkokok.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayam jantan itu ______ pada waktu subuh setiap hari.",
-    "h1": "Ayam jantan memanjangkan leher dan berbunyi kukuruyuk sebaik langit mula cerah",
-    "h2": "Bunyi ayam ini mengejutkan orang kampung daripada tidur"
-  },
-  {
-    "word": "berlaga",
-    "tempat": "kampung",
-    "root": "laga",
-    "vid": "https://video.pixeldovestudio.com/Berlaga.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Dua ekor kerbau itu ______ tanduk di tengah-tengah sawah.",
-    "h1": "Dua ekor haiwan bertemu kepala dan saling menolak dengan kuat.",
-    "h2": "Situasi lain : Dua ekor ayam jantan bertemu kepala dan saling menolak"
-  },
-  {
-    "word": "berlunjur",
-    "tempat": "rumah",
-    "root": "lunjur",
-    "vid": "https://video.pixeldovestudio.com/Berlunjur.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Setelah lama berdiri, Ibu duduk ______ di atas lantai untuk merehatkan kakinya.",
-    "h1": "Cara duduk dengan kedua-dua kaki lurus ke hadapan",
-    "h2": "Adik duduk di atas pasir dengan kaki lurus sambil bermain air pantai."
-  },
-  {
-    "word": "bersantap",
-    "tempat": "restoran",
-    "root": "santap",
-    "vid": "https://video.pixeldovestudio.com/Bersantap.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Raja dan permaisuri ______ bersama-sama di ruang makan istana.",
-    "h1": "Bahasa istana untuk makan",
-    "h2": "Situasi lain : Pengantin menjamu selera di meja beradab selepas bersanding."
-  },
-  {
-    "word": "bersimpuh",
-    "tempat": "rumah",
-    "root": "simpuh",
-    "vid": "https://video.pixeldovestudio.com/Bersimpuh.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ibu duduk ______ di atas permaidani sambil memeriksa balang kuih raya.",
-    "h1": "Duduk sopan di atas lantai dengan kedua-dua kaki dilipat ke tepi. Selalu dilakukan oleh perempuan.",
-    "h2": "Situasi lain : Nenek duduk di atas lantai dengan kaki dilipat ke tepi sambil menumbuk cili dengan lesung batu."
-  },
-  {
-    "word": "bersiul",
-    "tempat": "rumah",
-    "root": "siul",
-    "vid": "https://video.pixeldovestudio.com/Bersiul.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Atuk ______ di halaman rumah dan burung di atas pokok ikut bersiul",
-    "h1": "Mengeluarkan bunyi nyaring dengan meniup udara melalui bibir yang dimuncungkan.",
-    "h2": "Situasi lain: Ayah memuncungkan bibir dan meniup lagu riang sambil membasuh kereta."
-  },
-  {
-    "word": "berteduh",
-    "tempat": "kampung",
-    "root": "teduh",
-    "vid": "https://video.pixeldovestudio.com/Berteduh.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Kami ______ di bawah pondok kecil apabila hujan turun dengan lebat.",
-    "h1": "Berlindung di bawah pokok atau bumbung supaya tidak basah atau kepanasan.",
-    "h2": "Situasi lain : Adik berlari ke bawah pokok untuk berlindung daripada panas terik"
-  },
-  {
-    "word": "bertempiaran",
-    "tempat": "kampung",
-    "root": "tempiar",
-    "vid": "https://video.pixeldovestudio.com/Bertempiaran.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayam-ayam itu lari ______ apabila seekor kucing melompat ke kawasan reban.",
-    "h1": "Tiba-tiba lari berpecah ke merata arah dengan kelam-kabut kerana terkejut atau takut.",
-    "h2": "Situasi lain : Murid-murid di padang berlari ke merata arah apabila terdengar bunyi guruh."
-  },
-  {
-    "word": "bertempik",
-    "tempat": "kampung",
-    "root": "tempik",
-    "vid": "https://video.pixeldovestudio.com/Bertempik.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Penggembala itu ______ dengan kuat memanggil kambing-kambingnya pulang ke kandang",
-    "h1": "Menjerit atau memekik sekuat hati sehingga orang yang jauh pun boleh dengar.",
-    "h2": "Situasi lain : Kakak menjerit kuat kerana terkejut melihat lipas di dalam bilik air"
-  },
-  {
-    "word": "bertenggek",
-    "tempat": "kampung",
-    "root": "tenggek",
-    "vid": "https://video.pixeldovestudio.com/Bertenggek.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Beberapa ekor burung gagak ______ di atas wayar elektrik sambil menggauk.",
-    "h1": "Duduk di tempat yg agak tinggi",
-    "h2": "Situasi lain : Abang duduk di atas dahan pokok rambutan sambil makan buah"
-  },
-  {
-    "word": "membilas",
-    "tempat": "dapur",
-    "root": "bilas",
-    "vid": "https://video.pixeldovestudio.com/Membilas.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ibu ______ pinggan yang bersabun dengan air paip sehingga bersih",
-    "h1": "Mencuci sekali lagi dengan air bersih untuk menghilangkan sabun atau kotoran",
-    "h2": "Situasi lain : Adik mencelup berus cat air ke dalam air bersih selepas mewarna."
-  },
-  {
     "word": "mencelur",
     "tempat": "dapur",
     "root": "celur",
     "vid": "https://video.pixeldovestudio.com/Mencelur.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
     "example": "Nenek ______ sayur ulam sebentar supaya lembut dan mudah dimakan.",
     "h1": "Cara merebus makanan dengan air mendidih sekejap sahaja, kemudian diangkat.",
     "h2": "Situasi lain : Ibu mencelup mi kuning dalam air mendidih, lalu memasukkannya ke dalam mangkuk sup."
-  },
-  {
-    "word": "menggilap",
-    "tempat": "rumah",
-    "root": "gilap",
-    "vid": "https://video.pixeldovestudio.com/Menggilap.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Pada hari cuti, ayah rajin ______ keretanya dengan kain lap hingga berkilat.",
-    "h1": "Menggosok sesuatu berulang kali dengan kain sehingga permukaannya licin, bersih dan berkilat",
-    "h2": "Situasi lain : Atok mengelap trofi lamanya sehingga berkilat."
-  },
-  {
-    "word": "menghayun",
-    "tempat": "kampung",
-    "root": "hayun",
-    "vid": "https://video.pixeldovestudio.com/Menghayun.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayah ______ kapak dengan kuat untuk membelah kayu api di belakang rumah.",
-    "h1": "Menggerakkan sesuatu ke depan dan ke belakang, atau dari atas ke bawah, dengan ayunan",
-    "h2": "Situasi lain : Perbuatan menggerakkan raket dengan laju untuk memukul bulu tangkis semasa bermain badminton."
   },
   {
     "word": "mengukus",
     "tempat": "dapur",
     "root": "kukus",
     "vid": "https://video.pixeldovestudio.com/Mengukus.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
     "example": "Ibu ______ pau di dalam periuk untuk minum petang kami sekeluarga.",
     "h1": "Perbuatan memasak makanan menggunakan wap air panas di dalam periuk bertutup.",
     "h2": "Situasi lain : Nenek memasak pulut kuning dengan wap air panas untuk kenduri esok"
@@ -324,139 +22,494 @@
     "tempat": "dapur",
     "root": "rebus",
     "vid": "https://video.pixeldovestudio.com/Merebus.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
     "example": "Pada malam Hari Raya, ibu ______ ketupat untuk dimakan pada pagi esok",
     "h1": "Memasak atau memanaskan sesuatu di dalam air yang mendidih.",
     "h2": "Situasi lain : Botol susu adik direndam dalam air yang menggelegak supaya bebas kuman."
-  },
-  {
-    "word": "menyental",
-    "tempat": "rumah",
-    "root": "sental",
-    "vid": "https://video.pixeldovestudio.com/Menyental.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ali ______ kasut bola dengan berus bagi membuang lumpur yang melekat.",
-    "h1": "Gosok kuat-kuat untuk buang kotoran yang melekat.",
-    "h2": "Situasi lain : Ibu berus kuat-kuat kesan air coklat pada baju sekolah adik."
   },
   {
     "word": "menanak",
     "tempat": "dapur",
     "root": "tanak",
     "vid": "https://video.pixeldovestudio.com/Menanak.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
     "example": "Ibu sedang ______ nasi di atas dapur gas dengan berhati-hati.",
     "h1": "Perkataan lain yang boleh guna untuk memasak nasi",
     "h2": "Situasi lain : Nenek memasak nasi di atas dapur kayu api di kampung"
-  },
-  {
-    "word": "hinggap",
-    "tempat": "kampung",
-    "root": "hinggap",
-    "vid": "https://video.pixeldovestudio.com/Hinggap.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Seekor lebah kecil ______ di atas bunga untuk mengumpul nektar.",
-    "h1": "Berhenti terbang lalu duduk atau berhenti di atas sesuatu. Biasanya untuk burung, serangga atau benda yang terbang.",
-    "h2": "Situasi lain: Nyamuk terbang berpusing-pusing, kemudian berhenti di atas pipi bayi yang sedang tidur."
-  },
-  {
-    "word": "melambung",
-    "tempat": "sekolah",
-    "root": "lambung",
-    "vid": "https://video.pixeldovestudio.com/Melambung.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Abang ______ topi konvokesyennya ke udara kerana terlalu gembira.",
-    "h1": "Membaling atau mencampakkan sesuatu ke atas, ke udara.",
-    "h2": "Situasi lain: Harga barang keperluan pada zaman ini naik mendadak."
-  },
-  {
-    "word": "melakar",
-    "tempat": "sekolah",
-    "root": "lakar",
-    "vid": "https://video.pixeldovestudio.com/Melakar.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Tukang jahit itu ______ bentuk baju di atas kain sebelum mengguntingnya.",
-    "h1": "Melukis secara kasar atau ringkas, biasanya dengan pensel, untuk menunjukkan bentuk asas sesuatu sebelum dikemaskan atau diwarnakan.",
-    "h2": "Situasi lain: Seorang murid melukis garis halus bentuk buah epal sebelum mewarnakannya."
-  },
-  {
-    "word": "melaung",
-    "tempat": "rumah",
-    "root": "laung",
-    "vid": "https://video.pixeldovestudio.com/Melaung.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Kakak ______ memanggil ayah supaya pulang ke rumah untuk makan tengah hari.",
-    "h1": "Memanggil atau bercakap dengan suara yang kuat dan panjang, supaya orang yang berada jauh boleh dengar.",
-    "h2": "Situasi lain: Abang berdiri di tepi padang dan memanggil kawannya di seberang sana dengan suara yang sangat kuat: \"Ali! Mari main bola!\""
-  },
-  {
-    "word": "melentur",
-    "tempat": "kampung",
-    "root": "lentur",
-    "vid": "https://video.pixeldovestudio.com/Melentur.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ayah ______ buluh yang nipis itu perlahan-lahan untuk membuat kraf tangan.",
-    "h1": "Membengkokkan sesuatu perlahan-lahan sehingga menjadi melengkung, tetapi tidak patah.",
-    "h2": "Situasi lain: Atlet gimnastik itu membengkokkan badannya ke belakang seperti jambatan."
-  },
-  {
-    "word": "melilit",
-    "tempat": "kampung",
-    "root": "lilit",
-    "vid": "https://video.pixeldovestudio.com/Melilit.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ular yang berwarna coklat itu ______ dahan pokok dengan erat.",
-    "h1": "Berpusing mengelilingi sesuatu banyak kali, sampai benda itu terbalut.",
-    "h2": "Situasi lain: Pokok bunga itu tumbuh naik berpusing-pusing pada tiang pagar rumah."
-  },
-  {
-    "word": "melepak",
-    "tempat": "restoran",
-    "root": "lepak",
-    "vid": "https://video.pixeldovestudio.com/Melepak.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Petang itu, Kamal dan abangnya ______ di kedai kopi sambil berbual mesra.",
-    "h1": "Duduk atau baring dengan santai tanpa membuat apa-apa kerja, sekadar berehat dan membuang masa.",
-    "h2": "Situasi lain: Pada hari cuti, Adik hanya duduk santai di bawah pokok sambil memandang langit."
-  },
-  {
-    "word": "melonjak",
-    "tempat": "rumah",
-    "root": "lonjak",
-    "vid": "https://video.pixeldovestudio.com/Melonjak.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Abang ______ gembira di depan TV apabila pasukan bola sepaknya menjaringkan gol.",
-    "h1": "Melompat tinggi ke atas secara tiba-tiba, biasanya kerana kita rasa sangat gembira atau teruja.",
-    "h2": "Situasi lain: Adik lompat-lompat kegembiraan bila nampak ayah bawa balik kek hari jadi."
   },
   {
     "word": "melumur",
     "tempat": "dapur",
     "root": "lumur",
     "vid": "https://video.pixeldovestudio.com/Melumur.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Ibu ______ kunyit dan garam pada ikan sebelum menggorengnya di dapur.",
+    "example": "Ibu ______ kunyit dan garam pada ikan sebelum menggorengnya di dapur",
     "h1": "Menyapu sesuatu dengan tangan pada sesuatu benda sampai rata.",
-    "h2": "Situasi lain: Ibu menyapu minyak bayi pada kaki adik dengan tangannya selepas mandi."
+    "h2": "Situasi lain : Ibu menyapu minyak bayi pada kaki adik dengan tangannya selepas mandi."
+  },
+  {
+    "word": "memanggang",
+    "tempat": "dapur",
+    "root": "panggang",
+    "vid": "https://video.pixeldovestudio.com/Memanggang.mp4",
+    "example": "Ayah ______ ketulan ayam di atas dawai dengan arang menyala di bawahnya.",
+    "h1": "Cara memasak makanan dengan meletakkannya di atas api, di atas bara yang panas atau di dalam ketuhar.",
+    "h2": "Situasi lain : Ibu memasukkan kepingan roti ke dalam ketuhar kecil. Tidak lama kemudian, roti itu menjadi rangup dan keemasan."
+  },
+  {
+    "word": "memarut",
+    "tempat": "dapur",
+    "root": "parut",
+    "vid": "https://video.pixeldovestudio.com/Memarut.mp4",
+    "example": "Ayah sedang ______ kelapa di dapur untuk dijadikan santan segar.",
+    "h1": "Menggosok kelapa, lobak atau keju pada alat parut sehingga jadi cebisan kecil dan halus.",
+    "h2": "Situasi lain : juga digunakan untuk mendapatkan cebisan halus daripada keju, lobak, ubi dan halia."
+  },
+  {
+    "word": "bersantap",
+    "tempat": "istana",
+    "root": "santap",
+    "vid": "https://video.pixeldovestudio.com/Bersantap.mp4",
+    "example": "Raja dan permaisuri ______ bersama-sama di ruang makan istana.",
+    "h1": "Bahasa istana untuk makan",
+    "h2": "Situasi lain : Pengantin menjamu selera di meja beradab selepas bersanding."
+  },
+  {
+    "word": "berkeliaran",
+    "tempat": "kampung",
+    "root": "liar",
+    "vid": "https://video.pixeldovestudio.com/Berkeliaran.mp4",
+    "example": "Kami melihat sekumpulan gajah ______ di tepi jalan semasa pulang ke kampung.",
+    "h1": "Merayau, berjalan atau terbang ke merata tempat.",
+    "h2": "Situasi lain : Banyak anjing liar merayau di kawasan perumahan itu pada waktu malam."
+  },
+  {
+    "word": "berkocak",
+    "tempat": "kampung",
+    "root": "kocak",
+    "vid": "https://video.pixeldovestudio.com/Berkocak.mp4",
+    "example": "Air kolam ______ apabila tiga ekor itik terjun dan bermain air dengan sayapnya.",
+    "h1": "Permukaan air jadi tidak tenang dan berombak kecil, bergelora atau bergelombang.",
+    "h2": "Situasi lain : Adik menepuk air di dalam besen hingga airnya memercik."
+  },
+  {
+    "word": "berkokok",
+    "tempat": "kampung",
+    "root": "kokok",
+    "vid": "https://video.pixeldovestudio.com/Berkokok.mp4",
+    "example": "Ayam jantan itu ______ pada waktu subuh setiap hari.",
+    "h1": "Ayam jantan memanjangkan leher dan berbunyi kukuruyuk sebaik langit mula cerah",
+    "h2": "Bunyi ayam ini mengejutkan orang kampung daripada tidur"
+  },
+  {
+    "word": "berlaga",
+    "tempat": "kampung",
+    "root": "laga",
+    "vid": "https://video.pixeldovestudio.com/Berlaga.mp4",
+    "example": "Dua ekor kerbau itu ______ tanduk di tengah-tengah sawah.",
+    "h1": "Dua ekor haiwan bertemu kepala dan saling menolak dengan kuat.",
+    "h2": "Situasi lain : Dua ekor ayam jantan bertemu kepala dan saling menolak"
+  },
+  {
+    "word": "bertempiaran",
+    "tempat": "kampung",
+    "root": "tempiar",
+    "vid": "https://video.pixeldovestudio.com/Bertempiaran.mp4",
+    "example": "Ayam-ayam itu lari ______ apabila seekor kucing melompat ke kawasan reban.",
+    "h1": "Tiba-tiba lari berpecah ke merata arah dengan kelam-kabut kerana terkejut atau takut.",
+    "h2": "Situasi lain : Murid-murid di padang berlari ke merata arah apabila terdengar bunyi guruh."
+  },
+  {
+    "word": "bertempik",
+    "tempat": "kampung",
+    "root": "tempik",
+    "vid": "https://video.pixeldovestudio.com/Bertempik.mp4",
+    "example": "Penggembala itu ______ dengan kuat memanggil kambing-kambingnya pulang ke kandang.",
+    "h1": "Menjerit atau memekik sekuat hati sehingga orang yang jauh pun boleh dengar.",
+    "h2": "Situasi lain : Kakak menjerit kuat kerana terkejut melihat lipas di dalam bilik air"
+  },
+  {
+    "word": "menghayun",
+    "tempat": "kampung",
+    "root": "hayun",
+    "vid": "https://video.pixeldovestudio.com/Menghayun.mp4",
+    "example": "Ayah ______ kapak dengan kuat untuk membelah kayu api di belakang rumah.",
+    "h1": "Menggerakkan sesuatu ke depan dan ke belakang, atau dari atas ke bawah, dengan ayunan",
+    "h2": "Situasi lain : Perbuatan menggerakkan raket dengan laju untuk memukul bulu tangkis semasa bermain badminton."
+  },
+  {
+    "word": "memahat",
+    "tempat": "kampung",
+    "root": "pahat",
+    "vid": "https://video.pixeldovestudio.com/Memahat.mp4",
+    "example": "Abang ______ kayu di atas meja dengan pahat dan tukul.",
+    "h1": "Membuang sedikit demi sedikit bahagian kayu atau batu dengan alat tajam yang dipanggil pahat; untuk membuat bentuk atau corak yang cantik",
+    "h2": "Situasi lain : Semasa kelas Seni, cikgu menunjukkan cara membuang serpihan kayu untuk membentuk seekor ikan"
+  },
+  {
+    "word": "mematuk",
+    "tempat": "kampung",
+    "root": "patuk",
+    "vid": "https://video.pixeldovestudio.com/Mematuk.mp4",
+    "example": "Ayam itu ______ biji jagung yang bertaburan di atas tanah.",
+    "h1": "Apabila burung atau ayam menggunakan paruhnya untuk mengambil makanan atau mengetuk sesuatu, atau apabila ular menyerang dengan mulutnya secara tiba-tiba.",
+    "h2": "Situasi lain : Seekor tikus melarikan diri apabila seekor ular cuba menyerangnya."
+  },
+  {
+    "word": "membaja",
+    "tempat": "kampung",
+    "root": "baja",
+    "vid": "https://video.pixeldovestudio.com/Membaja.mp4",
+    "example": "Pak Ahmad ______ pokok pisang di kebunnya dengan baja organik.",
+    "h1": "Memberi \"makanan\" kepada pokok supaya pokok tumbuh sihat, subur dan cepat besar.",
+    "h2": "Situasi lain : Nenek menabur butiran kecil berwarna putih di sekeliling pokok bunga raya supaya bunganya lebih banyak."
+  },
+  {
+    "word": "membajak",
+    "tempat": "kampung",
+    "root": "bajak",
+    "vid": "https://video.pixeldovestudio.com/Membajak.mp4",
+    "example": "Sebelum traktor diperkenalkan, pesawah ______ tanah sawah dengan bantuan kerbau.",
+    "h1": "Kerja membalikkan tanah atau menggemburkannya dengan alat atau traktor. Tujuannya supaya tanah menjadi lembut dan sedia untuk ditanam.",
+    "h2": "Situasi lain : Petani memandu traktor di sawah untuk menggemburkan tanah sebelum menanam padi."
+  },
+  {
+    "word": "bercakar",
+    "tempat": "kampung",
+    "root": "cakar",
+    "vid": "https://video.pixeldovestudio.com/Bercakar.mp4",
+    "example": "Ayam jantan merah ______ dengan ayam jantan putih di hadapan reban kayu.",
+    "h1": "Dua ekor haiwan menyerang antara satu sama lain dengan kuku.",
+    "h2": "Situasi lain : juga digunakan untuk dua ekor kucing yang bergaduh"
+  },
+  {
+    "word": "menebar",
+    "tempat": "restoran",
+    "root": "tebar",
+    "vid": "https://video.pixeldovestudio.com/Menebar.mp4",
+    "example": "Pemuda itu ______ roti canai dengan cekap untuk pelanggannya.",
+    "h1": "Memusingkan doh roti di udara sehingga menjadi nipis dan lebar",
+    "h2": "Situasi lain : juga digunakan untuk nelayan yang melempar jala ke dalam air untuk menangkap ikan"
+  },
+  {
+    "word": "melakar",
+    "tempat": "kedai",
+    "root": "lakar",
+    "vid": "https://video.pixeldovestudio.com/Melakar.mp4",
+    "example": "Tukang jahit itu ______ bentuk baju di atas kain sebelum mengguntingnya",
+    "h1": "melukis secara kasar atau ringkas, biasanya dengan pensel, untuk menunjukkan bentuk asas sesuatu sebelum dikemaskan atau diwarnakan.",
+    "h2": "Situasi lain : Seorang murid melukis garis halus bentuk buah epal sebelum mewarnakannya."
+  },
+  {
+    "word": "melepak",
+    "tempat": "restoran",
+    "root": "lepak",
+    "vid": "https://video.pixeldovestudio.com/Melepak.mp4",
+    "example": "Petang itu, Kamal dan abangnya ______ di kedai kopi sambil berbual mesra.",
+    "h1": "Duduk atau baring dengan santai tanpa membuat apa-apa kerja, sekadar berehat dan membuang masa.",
+    "h2": "Situasi lain : Pada hari cuti, Adik hanya duduk santai di bawah pokok sambil memandang langit."
+  },
+  {
+    "word": "berbaring",
+    "tempat": "rumah",
+    "root": "baring",
+    "vid": "https://video.pixeldovestudio.com/Berbaring.mp4",
+    "example": "Ayah ______ di atas sofa kerana terlalu letih.",
+    "h1": "Meletakkan atau merebah seluruh badan di atas sesuatu seperti katil atau lantai",
+    "h2": "Situasi lain : juga digunakan untuk orang sakit di hospital"
+  },
+  {
+    "word": "berbual",
+    "tempat": "rumah",
+    "root": "bual",
+    "vid": "https://video.pixeldovestudio.com/Berbual.mp4",
+    "example": "Adik ______ dengan ibu di ruang tamu selepas pulang dari sekolah.",
+    "h1": "Dua orang atau lebih bercakap-cakap antara satu sama lain",
+    "h2": "Situasi lain : juga digunakan untuk orang yang bercakap melalui telefon"
+  },
+  {
+    "word": "berdandan",
+    "tempat": "rumah",
+    "root": "dandan",
+    "vid": "https://video.pixeldovestudio.com/Berdandan.mp4",
+    "example": "Mei Ling ______ cantik di depan cermin sebelum ke kenduri kahwin sahabatnya, Aisyah.",
+    "h1": "Bersiap dengan memakai baju yang elok dan mengemaskan rambut supaya kelihatan cantik atau segak",
+    "h2": "Situasi lain : juga digunakan untuk murid yang bersiap sebelum persembahan di pentas sekolah"
+  },
+  {
+    "word": "berlunjur",
+    "tempat": "rumah",
+    "root": "lunjur",
+    "vid": "https://video.pixeldovestudio.com/Berlunjur.mp4",
+    "example": "Setelah lama berdiri, Ibu duduk ______ di atas lantai untuk merehatkan kakinya.",
+    "h1": "Cara duduk dengan kedua-dua kaki lurus ke hadapan",
+    "h2": "Adik duduk di atas pasir dengan kaki lurus sambil bermain air pantai."
+  },
+  {
+    "word": "bersimpuh",
+    "tempat": "rumah",
+    "root": "simpuh",
+    "vid": "https://video.pixeldovestudio.com/Bersimpuh.mp4",
+    "example": "Ibu duduk ______ di atas permaidani sambil memeriksa balang kuih raya.",
+    "h1": "Duduk sopan di atas lantai dengan kedua-dua kaki dilipat ke tepi. Selalu dilakukan oleh perempuan.",
+    "h2": "Situasi lain : Nenek duduk di atas lantai dengan kaki dilipat ke tepi sambil menumbuk cili dengan lesung batu."
+  },
+  {
+    "word": "membilas",
+    "tempat": "rumah",
+    "root": "bilas",
+    "vid": "https://video.pixeldovestudio.com/Membilas.mp4",
+    "example": "Ibu ______ pinggan yang bersabun dengan air paip sehingga bersih.",
+    "h1": "Mencuci sekali lagi dengan air bersih untuk menghilangkan sabun atau kotoran",
+    "h2": "Situasi lain : Adik mencelup berus cat air ke dalam air bersih selepas mewarna."
+  },
+  {
+    "word": "menyental",
+    "tempat": "rumah",
+    "root": "sental",
+    "vid": "https://video.pixeldovestudio.com/Menyental.mp4",
+    "example": "Ali ______ kasut bola dengan berus bagi membuang lumpur yang melekat.",
+    "h1": "Gosok kuat-kuat untuk buang kotoran yang melekat.",
+    "h2": "Situasi lain : Ibu berus kuat-kuat kesan air coklat pada baju sekolah adik."
+  },
+  {
+    "word": "melaung",
+    "tempat": "rumah",
+    "root": "laung",
+    "vid": "https://video.pixeldovestudio.com/Melaung.mp4",
+    "example": "Kakak ______ memanggil ayah supaya pulang ke rumah untuk makan tengah hari.",
+    "h1": "Memanggil atau bercakap dengan suara yang kuat dan panjang, supaya orang yang berada jauh boleh dengar.",
+    "h2": "Situasi lain : Abang berdiri di tepi padang dan memanggil kawannya di seberang sana dengan suara yang sangat kuat: \"Ali! Mari main bola!\""
+  },
+  {
+    "word": "melentur",
+    "tempat": "rumah",
+    "root": "lentur",
+    "vid": "https://video.pixeldovestudio.com/Melentur.mp4",
+    "example": "Ayah ______ buluh yang nipis itu perlahan-lahan untuk membuat kraf tangan.",
+    "h1": "Membengkokkan sesuatu perlahan-lahan sehingga menjadi melengkung, tetapi tidak patah.",
+    "h2": "Situasi lain : Atlet gimnastik itu membengkokkan badannya ke belakang seperti jambatan."
+  },
+  {
+    "word": "melonjak",
+    "tempat": "rumah",
+    "root": "lonjak",
+    "vid": "https://video.pixeldovestudio.com/Melonjak.mp4",
+    "example": "Abang ______ gembira di depan TV apabila pasukan bola sepaknya menjaringkan gol.",
+    "h1": "Melompat tinggi ke atas secara tiba-tiba, biasanya kerana kita rasa sangat gembira atau teruja.",
+    "h2": "Situasi lain : Adik lompat-lompat kegembiraan bila nampak ayah bawa balik kek hari jadi."
+  },
+  {
+    "word": "memangku",
+    "tempat": "rumah",
+    "root": "pangku",
+    "vid": "https://video.pixeldovestudio.com/Memangku.mp4",
+    "example": "Nenek ______ cucunya dengan penuh kasih sayang di beranda rumah.",
+    "h1": "Meletakkan seseorang atau sesuatu di atas riba (paha) kita ketika kita sedang duduk, sambil memegangnya supaya tidak jatuh.",
+    "h2": "Situasi lain : Ibu duduk di kerusi klinik sambil bayi duduk di atas pahanya menunggu giliran."
+  },
+  {
+    "word": "berebut",
+    "tempat": "rumah",
+    "root": "rebut",
+    "vid": "https://video.pixeldovestudio.com/Berebut.mp4",
+    "example": "Kucing-kucing itu ______ ikan di dalam pinggan sambil saling mendesis.",
+    "h1": "Masing-masing mahukan benda yang sama dan cuba ambil dulu dengan paksa.",
+    "h2": "Situasi lain : juga digunakan untuk kanak-kanak yang mahukan mainan yang sama"
+  },
+  {
+    "word": "menggilap",
+    "tempat": "rumah",
+    "root": "gilap",
+    "vid": "https://video.pixeldovestudio.com/Menggilap.mp4",
+    "example": "Pada hari cuti, ayah rajin ______ keretanya dengan kain lap hingga berkilat.",
+    "h1": "Menggosok sesuatu berulang kali dengan kain sehingga permukaannya licin, bersih dan berkilat",
+    "h2": "Situasi lain : Atok mengelap trofi lamanya sehingga berkilat."
+  },
+  {
+    "word": "menyiram",
+    "tempat": "sekitar",
+    "root": "siram",
+    "vid": "https://video.pixeldovestudio.com/Menyiram.mp4",
+    "example": "Mak ______ pokok bunga kesayangannya pada waktu petang.",
+    "h1": "Pokok diberi air dengan cara dicurahkan atau dijirus",
+    "h2": "Situasi lain : juga digunakan ketika mandi menggunakan gayung"
+  },
+  {
+    "word": "berehat",
+    "tempat": "sekitar",
+    "root": "rehat",
+    "vid": "https://video.pixeldovestudio.com/Berehat.mp4",
+    "example": "Para pekerja ______ di bawah pokok yang redup bersama bekal makanan mereka.",
+    "h1": "Berhenti sekejap kerana penat.",
+    "h2": "Situasi lain : juga digunakan untuk murid di kantin semasa waktu rehat sekolah"
+  },
+  {
+    "word": "bergoyang",
+    "tempat": "sekitar",
+    "root": "goyang",
+    "vid": "https://video.pixeldovestudio.com/Bergoyang.mp4",
+    "example": "Beberapa batang pokok kelapa di tepi pantai ______ ditiup angin petang.",
+    "h1": "Berayun atau bergerak ke sana ke mari atau ke kiri dan ke kanan secara berulang-ulang, tidak tetap pada kedudukannya.",
+    "h2": "Situasi lain : juga digunakan untuk gigi yang hampir tercabut"
+  },
+  {
+    "word": "berdansa",
+    "tempat": "sekitar",
+    "root": "dansa",
+    "vid": "https://video.pixeldovestudio.com/Berdansa.mp4",
+    "example": "Pasangan penari Itali itu ______ dengan anggun di atas ais.",
+    "h1": "Menari berpasangan mengikut irama muzik",
+    "h2": "Situasi lain : juga digunakan untuk pasangan yang menari di atas pentas"
+  },
+  {
+    "word": "bergegar",
+    "tempat": "sekitar",
+    "root": "gegar",
+    "vid": "https://video.pixeldovestudio.com/Bergegar.mp4",
+    "example": "Bas itu ______ kuat apabila terlanggar lubang besar sehingga semua penumpangnya terangkat.",
+    "h1": "Bergoncang dengan kuat sehingga benda di sekelilingnya turut bergerak",
+    "h2": "Situasi lain : juga digunakan untuk rumah ketika berlaku gempa bumi"
+  },
+  {
+    "word": "bersiul",
+    "tempat": "sekitar",
+    "root": "siul",
+    "vid": "https://video.pixeldovestudio.com/Bersiul.mp4",
+    "example": "Atuk ______ di halaman rumah dan burung di atas pokok ikut bersiul.",
+    "h1": "Mengeluarkan bunyi nyaring dengan meniup udara melalui bibir yang dimuncungkan.",
+    "h2": "Situasi lain : Ayah memuncungkan bibir dan meniup lagu riang sambil membasuh kereta."
+  },
+  {
+    "word": "berteduh",
+    "tempat": "sekitar",
+    "root": "teduh",
+    "vid": "https://video.pixeldovestudio.com/Berteduh.mp4",
+    "example": "Ayah memberhentikan motosikal lalu ______ di perhentian bas kerana hujan lebat.",
+    "h1": "Berlindung di bawah pokok atau bumbung supaya tidak basah atau kepanasan.",
+    "h2": "Situasi lain : Adik berlari ke bawah pokok untuk berlindung daripada panas terik"
+  },
+  {
+    "word": "bertenggek",
+    "tempat": "sekitar",
+    "root": "tenggek",
+    "vid": "https://video.pixeldovestudio.com/Bertenggek.mp4",
+    "example": "Beberapa ekor burung gagak ______ di atas wayar elektrik sambil menggauk.",
+    "h1": "Duduk di tempat yg agak tinggi",
+    "h2": "Situasi lain : Abang duduk di atas dahan pokok rambutan sambil makan buah"
+  },
+  {
+    "word": "melilit",
+    "tempat": "sekitar",
+    "root": "lilit",
+    "vid": "https://video.pixeldovestudio.com/Melilit.mp4",
+    "example": "Ular yang berwarna coklat itu ______ dahan pokok dengan erat.",
+    "h1": "Berpusing mengelilingi sesuatu banyak kali, sampai benda itu terbalut.",
+    "h2": "Situasi lain : Pokok bunga itu tumbuh naik berpusing-pusing pada tiang pagar rumah"
+  },
+  {
+    "word": "memandu",
+    "tempat": "sekitar",
+    "root": "pandu",
+    "vid": "https://video.pixeldovestudio.com/Memandu.mp4",
+    "example": "Ibu ______ kereta untuk menghantar saya ke sekolah setiap pagi.",
+    "h1": "Mengawal kenderaan seperti kereta, bas atau lori supaya kenderaan itu bergerak ke tempat yang kita mahu.",
+    "h2": "Situasi lain : Pak cik membawa bas ekspres dengan cermat supaya semua penumpang selamat."
+  },
+  {
+    "word": "melekat",
+    "tempat": "sekolah",
+    "root": "lekat",
+    "vid": "https://video.pixeldovestudio.com/Melekat.mp4",
+    "example": "Gula-gula getah merah jambu ______ pada kasut adik semasa dia berjalan di koridor.",
+    "h1": "Gula-gula getah tidak mahu tanggal dari kasut.",
+    "h2": "Situasi lain : juga digunakan untuk magnet pada permukaan besi"
+  },
+  {
+    "word": "berjabat",
+    "tempat": "sekolah",
+    "root": "jabat",
+    "vid": "https://video.pixeldovestudio.com/Berjabat.mp4",
+    "example": "Ali ______ tangan dengan guru besar semasa majlis penyampaian sijil.",
+    "h1": "Sama maksud dengan bersalam tangan",
+    "h2": "Situasi lain : juga digunakan untuk pemain bola selepas tamat perlawanan"
+  },
+  {
+    "word": "melambung",
+    "tempat": "sekolah",
+    "root": "lambung",
+    "vid": "https://video.pixeldovestudio.com/Melambung.mp4",
+    "example": "Abang ______ topi konvokesyennya ke udara kerana terlalu gembira.",
+    "h1": "Membaling atau mencampakkan sesuatu ke atas, ke udara.",
+    "h2": "Situasi lain : Harga barang keperluan pada zaman ini naik mendadak."
+  },
+  {
+    "word": "bermain",
+    "tempat": "taman",
+    "root": "main",
+    "vid": "https://video.pixeldovestudio.com/Bermain.mp4",
+    "example": "Adik ______ bola dengan kawan-kawannya di halaman rumah.",
+    "h1": "Melakukan sesuatu yang seronok, seorang diri atau bersama orang lain",
+    "h2": "Situasi lain : juga digunakan untuk alat muzik seperti gitar"
+  },
+  {
+    "word": "berbuai",
+    "tempat": "taman",
+    "root": "buai",
+    "vid": "https://video.pixeldovestudio.com/Berbuai.mp4",
+    "example": "Dua beradik itu seronok ______ di taman sehingga waktu senja.",
+    "h1": "Duduk di atas tempat duduk yang tergantung dan berayun dengan bergerak ke depan dan ke belakang.",
+    "h2": "Situasi lain : juga digunakan untuk bayi yang tidur dalam kain yang diayun perlahan"
+  },
+  {
+    "word": "hinggap",
+    "tempat": "taman",
+    "root": "hinggap",
+    "vid": "https://video.pixeldovestudio.com/Hinggap.mp4",
+    "example": "Seekor lebah kecil ______ di atas bunga untuk mengumpul nektar.",
+    "h1": "Berhenti terbang lalu duduk atau berhenti di atas sesuatu. Biasanya untuk burung, serangga atau benda yang terbang.",
+    "h2": "Situasi lain : Nyamuk terbang berpusing-pusing, kemudian berhenti di atas pipi bayi yang sedang tidur"
   },
   {
     "word": "meluncur",
     "tempat": "taman",
     "root": "luncur",
     "vid": "https://video.pixeldovestudio.com/Meluncur.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
     "example": "Adik ______ dari atas papan gelongsor di taman permainan dengan gembira.",
     "h1": "Bergerak dengan licin dan lancar ke bawah atau ke depan tanpa berjalan atau berlari.",
-    "h2": "Situasi lain: Kakak memakai kasut roda, lalu bergerak dengan lancar di atas jalan yang licin dan rata."
+    "h2": "Situasi lain : Kakak memakai kasut roda, lalu bergerak dengan lancar di atas jalan yang licin dan rata."
   },
   {
-    "word": "memahat",
-    "tempat": "sekolah",
-    "root": "pahat",
-    "vid": "https://video.pixeldovestudio.com/Memahat.mp4",
-    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Abang ______ kayu di atas meja dengan alat tajam dan tukul.",
-    "h1": "Membuang sedikit demi sedikit bahagian kayu atau batu dengan alat tajam yang dipanggil pahat, untuk membuat bentuk atau corak yang cantik.",
-    "h2": "Situasi lain: Semasa kelas Seni, cikgu menunjukkan cara membuang serpihan kayu untuk membentuk seekor ikan."
+    "word": "memangkas",
+    "tempat": "taman",
+    "root": "pangkas",
+    "vid": "https://video.pixeldovestudio.com/Memangkas.mp4",
+    "example": "Tukang kebun ______ dahan pokok yang panjang supaya taman nampak kemas.",
+    "h1": "Memotong hujung daun, dahan dan ranting supaya jadi pendek, kemas dan cantik.",
+    "h2": "Situasi lain : Pekerja taman memotong hujung daun pokok bunga kertas supaya bentuknya seragam."
+  },
+  {
+    "word": "membalut",
+    "tempat": "hospital",
+    "root": "balut",
+    "vid": "https://video.pixeldovestudio.com/Membalut.mp4",
+    "example": "Jururawat ______ luka di lengan pesakit kecil itu dengan berhati-hati",
+    "h1": "Menutup sesuatu dengan cara melilitnya menggunakan kain, kertas atau plastik.",
+    "h2": "Situasi lain : juga boleh digunakan semasa kita menutup hadiah dengan kertas cantik untuk memberi kejutan kepada seseorang."
+  },
+  {
+    "word": "membedil",
+    "tempat": "kampung",
+    "root": "bedil",
+    "vid": "https://video.pixeldovestudio.com/Membedil.mp4",
+    "example": "Abang ______ tin kosong di atas tiang dengan senapang kayu buatannya.",
+    "h1": "Menembak menggunakan senjata seperti senapang atau meriam.",
+    "h2": "Situasi lain : Di pesta ria, ayah menembak belon dengan pistol mainan untuk menang hadiah."
+  },
+  {
+    "word": "membelek",
+    "tempat": "kedai",
+    "root": "belek",
+    "vid": "https://video.pixeldovestudio.com/Membelek.mp4",
+    "example": "Ayah ______ sebiji tembikai di pasar raya sebelum memasukkannya ke dalam troli",
+    "h1": "Melihat sesuatu dengan teliti sambil memusing-musingkannya di tangan atau membalik-balikkannya.",
+    "h2": "Situasi lain : Abang memegang sepasang kasut dan melihat semua bahagiannya dengan teliti sebelum membelinya."
   }
 ]
