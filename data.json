@@ -1,6 +1,7 @@
 [
   {
     "word": "bermain",
+    "tempat": "taman",
     "root": "main",
     "vid": "https://video.pixeldovestudio.com/Bermain.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -10,6 +11,7 @@
   },
   {
     "word": "berbaring",
+    "tempat": "rumah",
     "root": "baring",
     "vid": "https://video.pixeldovestudio.com/Berbaring.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -19,6 +21,7 @@
   },
   {
     "word": "menyiram",
+    "tempat": "rumah",
     "root": "siram",
     "vid": "https://video.pixeldovestudio.com/Menyiram.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -28,6 +31,7 @@
   },
   {
     "word": "melekat",
+    "tempat": "sekolah",
     "root": "lekat",
     "vid": "https://video.pixeldovestudio.com/Melekat.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -37,6 +41,7 @@
   },
   {
     "word": "berehat",
+    "tempat": "taman",
     "root": "rehat",
     "vid": "https://video.pixeldovestudio.com/Berehat.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -46,6 +51,7 @@
   },
   {
     "word": "berebut",
+    "tempat": "kampung",
     "root": "rebut",
     "vid": "https://video.pixeldovestudio.com/Berebut.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -55,6 +61,7 @@
   },
   {
     "word": "bergoyang",
+    "tempat": "pantai",
     "root": "goyang",
     "vid": "https://video.pixeldovestudio.com/Bergoyang.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -64,6 +71,7 @@
   },
   {
     "word": "berbuai",
+    "tempat": "taman",
     "root": "buai",
     "vid": "https://video.pixeldovestudio.com/Berbuai.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -73,6 +81,7 @@
   },
   {
     "word": "berbual",
+    "tempat": "rumah",
     "root": "bual",
     "vid": "https://video.pixeldovestudio.com/Berbual.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -82,6 +91,7 @@
   },
   {
     "word": "bercakar",
+    "tempat": "kampung",
     "root": "cakar",
     "vid": "https://video.pixeldovestudio.com/Bercakar.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -91,6 +101,7 @@
   },
   {
     "word": "menebar",
+    "tempat": "restoran",
     "root": "tebar",
     "vid": "https://video.pixeldovestudio.com/Menebar.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -100,6 +111,7 @@
   },
   {
     "word": "berdandan",
+    "tempat": "rumah",
     "root": "dandan",
     "vid": "https://video.pixeldovestudio.com/Berdandan.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -109,6 +121,7 @@
   },
   {
     "word": "berjabat",
+    "tempat": "sekolah",
     "root": "jabat",
     "vid": "https://video.pixeldovestudio.com/Berjabat.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -118,6 +131,7 @@
   },
   {
     "word": "berdansa",
+    "tempat": "sekolah",
     "root": "dansa",
     "vid": "https://video.pixeldovestudio.com/Berdansa.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -127,6 +141,7 @@
   },
   {
     "word": "berkeliaran",
+    "tempat": "jalan",
     "root": "liar",
     "vid": "https://video.pixeldovestudio.com/Berkeliaran.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -136,6 +151,7 @@
   },
   {
     "word": "bergegar",
+    "tempat": "jalan",
     "root": "gegar",
     "vid": "https://video.pixeldovestudio.com/Bergegar.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -145,6 +161,7 @@
   },
   {
     "word": "berkocak",
+    "tempat": "kampung",
     "root": "kocak",
     "vid": "https://video.pixeldovestudio.com/Berkocak.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -154,6 +171,7 @@
   },
   {
     "word": "berkokok",
+    "tempat": "kampung",
     "root": "kokok",
     "vid": "https://video.pixeldovestudio.com/Berkokok.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -163,6 +181,7 @@
   },
   {
     "word": "berlaga",
+    "tempat": "kampung",
     "root": "laga",
     "vid": "https://video.pixeldovestudio.com/Berlaga.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -172,6 +191,7 @@
   },
   {
     "word": "berlunjur",
+    "tempat": "rumah",
     "root": "lunjur",
     "vid": "https://video.pixeldovestudio.com/Berlunjur.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -181,6 +201,7 @@
   },
   {
     "word": "bersantap",
+    "tempat": "restoran",
     "root": "santap",
     "vid": "https://video.pixeldovestudio.com/Bersantap.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -190,6 +211,7 @@
   },
   {
     "word": "bersimpuh",
+    "tempat": "rumah",
     "root": "simpuh",
     "vid": "https://video.pixeldovestudio.com/Bersimpuh.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -199,6 +221,7 @@
   },
   {
     "word": "bersiul",
+    "tempat": "rumah",
     "root": "siul",
     "vid": "https://video.pixeldovestudio.com/Bersiul.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -208,15 +231,17 @@
   },
   {
     "word": "berteduh",
+    "tempat": "kampung",
     "root": "teduh",
     "vid": "https://video.pixeldovestudio.com/Berteduh.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-    "example": "Setelah lama berdiri, Ibu duduk ______ di atas lantai untuk merehatkan kakinya.",
+    "example": "Kami ______ di bawah pondok kecil apabila hujan turun dengan lebat.",
     "h1": "Berlindung di bawah pokok atau bumbung supaya tidak basah atau kepanasan.",
     "h2": "Situasi lain : Adik berlari ke bawah pokok untuk berlindung daripada panas terik"
   },
   {
     "word": "bertempiaran",
+    "tempat": "kampung",
     "root": "tempiar",
     "vid": "https://video.pixeldovestudio.com/Bertempiaran.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -226,6 +251,7 @@
   },
   {
     "word": "bertempik",
+    "tempat": "kampung",
     "root": "tempik",
     "vid": "https://video.pixeldovestudio.com/Bertempik.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -235,6 +261,7 @@
   },
   {
     "word": "bertenggek",
+    "tempat": "kampung",
     "root": "tenggek",
     "vid": "https://video.pixeldovestudio.com/Bertenggek.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -244,6 +271,7 @@
   },
   {
     "word": "membilas",
+    "tempat": "dapur",
     "root": "bilas",
     "vid": "https://video.pixeldovestudio.com/Membilas.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -253,6 +281,7 @@
   },
   {
     "word": "mencelur",
+    "tempat": "dapur",
     "root": "celur",
     "vid": "https://video.pixeldovestudio.com/Mencelur.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -262,6 +291,7 @@
   },
   {
     "word": "menggilap",
+    "tempat": "rumah",
     "root": "gilap",
     "vid": "https://video.pixeldovestudio.com/Menggilap.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -271,6 +301,7 @@
   },
   {
     "word": "menghayun",
+    "tempat": "kampung",
     "root": "hayun",
     "vid": "https://video.pixeldovestudio.com/Menghayun.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -280,6 +311,7 @@
   },
   {
     "word": "mengukus",
+    "tempat": "dapur",
     "root": "kukus",
     "vid": "https://video.pixeldovestudio.com/Mengukus.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -289,6 +321,7 @@
   },
   {
     "word": "merebus",
+    "tempat": "dapur",
     "root": "rebus",
     "vid": "https://video.pixeldovestudio.com/Merebus.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -298,6 +331,7 @@
   },
   {
     "word": "menyental",
+    "tempat": "rumah",
     "root": "sental",
     "vid": "https://video.pixeldovestudio.com/Menyental.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -307,6 +341,7 @@
   },
   {
     "word": "menanak",
+    "tempat": "dapur",
     "root": "tanak",
     "vid": "https://video.pixeldovestudio.com/Menanak.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -316,6 +351,7 @@
   },
   {
     "word": "hinggap",
+    "tempat": "kampung",
     "root": "hinggap",
     "vid": "https://video.pixeldovestudio.com/Hinggap.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -325,6 +361,7 @@
   },
   {
     "word": "melambung",
+    "tempat": "sekolah",
     "root": "lambung",
     "vid": "https://video.pixeldovestudio.com/Melambung.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -334,6 +371,7 @@
   },
   {
     "word": "melakar",
+    "tempat": "sekolah",
     "root": "lakar",
     "vid": "https://video.pixeldovestudio.com/Melakar.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -343,6 +381,7 @@
   },
   {
     "word": "melaung",
+    "tempat": "rumah",
     "root": "laung",
     "vid": "https://video.pixeldovestudio.com/Melaung.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -352,6 +391,7 @@
   },
   {
     "word": "melentur",
+    "tempat": "kampung",
     "root": "lentur",
     "vid": "https://video.pixeldovestudio.com/Melentur.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -361,6 +401,7 @@
   },
   {
     "word": "melilit",
+    "tempat": "kampung",
     "root": "lilit",
     "vid": "https://video.pixeldovestudio.com/Melilit.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -370,6 +411,7 @@
   },
   {
     "word": "melepak",
+    "tempat": "restoran",
     "root": "lepak",
     "vid": "https://video.pixeldovestudio.com/Melepak.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -379,6 +421,7 @@
   },
   {
     "word": "melonjak",
+    "tempat": "rumah",
     "root": "lonjak",
     "vid": "https://video.pixeldovestudio.com/Melonjak.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -388,6 +431,7 @@
   },
   {
     "word": "melumur",
+    "tempat": "dapur",
     "root": "lumur",
     "vid": "https://video.pixeldovestudio.com/Melumur.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -397,6 +441,7 @@
   },
   {
     "word": "meluncur",
+    "tempat": "taman",
     "root": "luncur",
     "vid": "https://video.pixeldovestudio.com/Meluncur.mp4",
     "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
@@ -405,13 +450,13 @@
     "h2": "Situasi lain: Kakak memakai kasut roda, lalu bergerak dengan lancar di atas jalan yang licin dan rata."
   },
   {
-  "word": "memahat",
-  "root": "pahat",
-  "vid": "https://video.pixeldovestudio.com/Memahat.mp4",
-  "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
-  "example": "Abang ______ kayu di atas meja dengan alat tajam dan tukul.",
-  "h1": "Membuang sedikit demi sedikit bahagian kayu atau batu dengan alat tajam yang dipanggil pahat, untuk membuat bentuk atau corak yang cantik.",
-  "h2": "Situasi lain: Semasa kelas Seni, cikgu menunjukkan cara membuang serpihan kayu untuk membentuk seekor ikan."
-}
+    "word": "memahat",
+    "tempat": "sekolah",
+    "root": "pahat",
+    "vid": "https://video.pixeldovestudio.com/Memahat.mp4",
+    "q": "Tonton video dan taipkan kata kerja bagi aksi yang dilihat. Kata dasar pun tidak mengapa!",
+    "example": "Abang ______ kayu di atas meja dengan alat tajam dan tukul.",
+    "h1": "Membuang sedikit demi sedikit bahagian kayu atau batu dengan alat tajam yang dipanggil pahat, untuk membuat bentuk atau corak yang cantik.",
+    "h2": "Situasi lain: Semasa kelas Seni, cikgu menunjukkan cara membuang serpihan kayu untuk membentuk seekor ikan."
+  }
 ]
-
