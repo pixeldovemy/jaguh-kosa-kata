@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.5.1
+VERSION: 11.5.2
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -1354,7 +1354,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.5.1</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.5.2</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2244,6 +2244,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             setTimeout(() => showBackupNudge(msg), placeDone ? 3200 : 2400); // tunggu animasi & mesej BETUL habis
         }
         function showBackupNudge(msg) {
+            restoreNudgeBtns(); // v11.5.2: kembalikan butang asal jika tadi dalam mod "Fail dah dihantar?"
             document.getElementById('bn-msg').textContent = msg;
             document.getElementById('bn-share').style.display = canShareFile() ? '' : 'none';
             document.getElementById('backup-nudge').classList.add('show');
@@ -2274,12 +2275,45 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             markBackedUp();
             jaguhAlert(`Fail disimpan: ${f.name}`, "#2ed573");
         }
+        /* ===== v11.5.2: Kongsi tidak bergantung pada balasan telefon =====
+           Kebanyakan telefon tidak membalas "berjaya" selepas kongsi ke WhatsApp dll.
+           Jadi bila pemain keluar ke app lain dan kembali, game tanya "Fail dah dihantar?".
+           Jika pemain batal tanpa keluar dari game, soalan tidak ditanya.
+           Jika telefon kebetulan membalas "berjaya", terus dikira sudah simpan. */
+        let shareActive = false, shareLeft = false, nudgeBtnsHTML = null;
         function shareBackupFile() {
             const f = backupFile();
+            shareActive = true; shareLeft = false;
             navigator.share({ files: [f], title: 'Fail Simpanan Jaguh Kosa Kata' })
-                .then(() => { markBackedUp(); jaguhAlert("Fail dikongsi!", "#2ed573"); })
-                .catch(() => {}); // pemain batalkan: banner kekal
+                .then(() => { shareActive = false; markBackedUp(); jaguhAlert("Fail dikongsi!", "#2ed573"); })
+                .catch(() => {
+                    if (!shareActive) return;           // soalan dah ditanya
+                    shareActive = false;
+                    if (shareLeft) askShareSent();      // keluar ke app lain, kemudian telefon balas "batal"
+                });                                      // batal tanpa keluar: banner kekal seperti biasa
         }
+        document.addEventListener('visibilitychange', () => {
+            if (!shareActive) return;
+            if (document.hidden) { shareLeft = true; return; }
+            if (shareLeft) { shareActive = false; setTimeout(askShareSent, 400); } // kembali ke game
+        });
+        function restoreNudgeBtns() {
+            const box = document.querySelector('#backup-nudge .bn-btns');
+            if (box && nudgeBtnsHTML !== null) { box.innerHTML = nudgeBtnsHTML; nudgeBtnsHTML = null; }
+        }
+        function askShareSent() {
+            const box = document.querySelector('#backup-nudge .bn-btns');
+            if (nudgeBtnsHTML === null) nudgeBtnsHTML = box.innerHTML;
+            document.getElementById('bn-msg').textContent = 'Fail simpanan dah dihantar? (contohnya ke WhatsApp atau e-mel)';
+            box.innerHTML = '<button class="bn-copy" onclick="shareSent(true)">Ya, dah</button>'
+                          + '<button class="bn-later" onclick="shareSent(false)">Belum</button>';
+            document.getElementById('backup-nudge').classList.add('show');
+        }
+        function shareSent(yes) {
+            if (yes) { restoreNudgeBtns(); markBackedUp(); jaguhAlert("Bagus! Kemajuan dah disimpan.", "#2ed573"); }
+            else showBackupNudge("Fail belum dihantar. Simpan atau kongsi lagi supaya kemajuan tak hilang.");
+        }
+        /* ===== TAMAT v11.5.2 ===== */
         function restoreFromFile(input) {
             const f = input.files && input.files[0];
             input.value = '';
