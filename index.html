@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.2.0
+VERSION: 11.3.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -910,8 +910,8 @@ h1.brand { color: #5B3FD1; }
     <div id="backup-nudge" role="status" aria-live="polite">
         <div class="bn-msg" id="bn-msg"></div>
         <div class="bn-btns">
-            <button class="bn-copy" onclick="nudgeCopy()">Salin Kod</button>
-            <button class="bn-share" id="bn-share" onclick="nudgeShare()" style="display:none;">Kongsi</button>
+            <button class="bn-copy" onclick="saveBackupFile()">Simpan Fail</button>
+            <button class="bn-share" id="bn-share" onclick="shareBackupFile()" style="display:none;">Kongsi</button>
             <button class="bn-later" onclick="nudgeLater()">Nanti</button>
         </div>
     </div>
@@ -1217,7 +1217,14 @@ h1.brand { color: #5B3FD1; }
 
             <span class="v11-label">SIMPAN KEMAJUAN</span>
             <div class="v11-card">
-                <p class="s-about">Salin kod simpanan dan hantar ke WhatsApp atau e-mel sendiri. Jika data game hilang atau tukar telefon, tampal semula kod di sini untuk pulihkan koin, bintang dan soalan yang siap.</p>
+                <p class="s-about">Simpan fail kemajuan dan hantar ke WhatsApp atau e-mel sendiri. Jika data game hilang atau tukar telefon, pilih fail itu di sini untuk pulihkan koin, bintang dan soalan yang siap.</p>
+                <div class="s-print-grid">
+                    <button class="v11-purple" onclick="saveBackupFile()">Simpan Fail</button>
+                    <button class="v11-white" onclick="document.getElementById('backup-file').click()">Pilih Fail</button>
+                </div>
+                <button class="v11-white" id="s-share-file" onclick="shareBackupFile()" style="display:none;">Kongsi Fail (WhatsApp)</button>
+                <input type="file" id="backup-file" style="display:none;" onchange="restoreFromFile(this)">
+                <span class="v11-sub" style="font-size:12px;">Atau guna kod teks:</span>
                 <textarea id="backup-code" rows="3" placeholder="Tampal kod simpanan di sini..." aria-label="Kod simpanan"></textarea>
                 <div class="s-print-grid">
                     <button class="v11-purple" onclick="copyBackup()">Salin kod</button>
@@ -1252,7 +1259,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.2.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.3.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2070,7 +2077,10 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             if (v === '0') hideBackupNudge();
             jaguhAlert(v === '0' ? "Peringatan simpan kod ditutup." : `Peringatan setiap ${v} soalan.`, "#6c5ce7");
         }
-        function syncBackupSetting() { const s = document.getElementById('backup-every'); if (s) s.value = String(backupEvery()); }
+        function syncBackupSetting() {
+            const s = document.getElementById('backup-every'); if (s) s.value = String(backupEvery());
+            const b = document.getElementById('s-share-file'); if (b) b.style.display = canShareFile() ? '' : 'none';
+        }
         // Dipanggil selepas jawapan betul. placeDone = gambar satu tempat baru siap.
         function checkBackupNudge(placeDone) {
             const every = backupEvery();
@@ -2086,33 +2096,55 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
         function showBackupNudge(msg) {
             document.getElementById('bn-msg').textContent = msg;
-            document.getElementById('bn-share').style.display = navigator.share ? '' : 'none';
+            document.getElementById('bn-share').style.display = canShareFile() ? '' : 'none';
             document.getElementById('backup-nudge').classList.add('show');
         }
         function hideBackupNudge() { const n = document.getElementById('backup-nudge'); if (n) n.classList.remove('show'); }
-        function nudgeCopy() {
-            const code = makeBackupCode();
-            const ok = () => { markBackedUp(); jaguhAlert("Kod disalin! Tampal di WhatsApp atau e-mel anda.", "#2ed573"); };
-            const manual = () => { hideBackupNudge(); openSettingsBackup(code); };
-            if (navigator.clipboard) navigator.clipboard.writeText(code).then(ok).catch(manual);
-            else manual();
+        // Fail simpanan: Jaguh-<Nama>-<N>soalan-<tarikh>.txt (.txt supaya boleh dikongsi ke WhatsApp)
+        function backupFileName() {
+            const name = (localStorage.getItem('jaguh_name') || 'Jaguh').replace(/[^A-Za-z0-9]+/g, '') || 'Jaguh';
+            const d = new Date(), pad = n => String(n).padStart(2, '0');
+            return `Jaguh-${name}-${solved.size}soalan-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.txt`;
         }
-        function nudgeShare() {
-            const code = makeBackupCode();
+        function backupFile() {
             const name = localStorage.getItem('jaguh_name') || 'Jaguh';
-            navigator.share({ title: 'Kod Simpanan Jaguh Kosa Kata', text: `Kod simpanan Jaguh Kosa Kata (${name}):\n${code}` })
-                .then(() => { markBackedUp(); jaguhAlert("Kod dikongsi!", "#2ed573"); })
+            const text = `Fail simpanan Jaguh Kosa Kata\nPemain: ${name}\nSoalan dijawab: ${solved.size}\n\n${makeBackupCode()}\n`;
+            return new File([text], backupFileName(), { type: 'text/plain' });
+        }
+        function canShareFile() {
+            try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.txt', { type: 'text/plain' })] })); }
+            catch (e) { return false; }
+        }
+        function saveBackupFile() {
+            const f = backupFile();
+            const url = URL.createObjectURL(f);
+            const a = document.createElement('a');
+            a.href = url; a.download = f.name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            markBackedUp();
+            jaguhAlert(`Fail disimpan: ${f.name}`, "#2ed573");
+        }
+        function shareBackupFile() {
+            const f = backupFile();
+            navigator.share({ files: [f], title: 'Fail Simpanan Jaguh Kosa Kata' })
+                .then(() => { markBackedUp(); jaguhAlert("Fail dikongsi!", "#2ed573"); })
                 .catch(() => {}); // pemain batalkan: banner kekal
+        }
+        function restoreFromFile(input) {
+            const f = input.files && input.files[0];
+            input.value = '';
+            if (!f) return;
+            if (f.size > 1000000) return jaguhAlert("Fail ini bukan fail simpanan Jaguh.");
+            f.text().then(t => {
+                const m = t.match(/JKK1:[A-Za-z0-9+/=]+/);
+                if (!m) return jaguhAlert("Fail ini bukan fail simpanan Jaguh.");
+                document.getElementById('backup-code').value = m[0];
+                restoreBackup();
+            }).catch(() => jaguhAlert("Fail tidak dapat dibaca."));
         }
         // "Nanti": ingatkan semula selepas bilangan soalan yang sama
         function nudgeLater() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
-        // Jika salin automatik gagal: buka Tetapan dengan kod terpapar
-        function openSettingsBackup(code) {
-            if (typeof openSettings === 'function') openSettings();
-            const box = document.getElementById('backup-code');
-            box.value = code; box.focus(); box.select();
-            jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
-        }
         /* ===== TAMAT v11.2.0 ===== */
 
         function restoreBackup() {
