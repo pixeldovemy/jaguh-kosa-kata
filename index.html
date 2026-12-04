@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.5.0
+VERSION: 11.5.1
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -212,6 +212,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 #backup-help .bh-q { font-weight: 600; margin-top: 8px !important; }
 .bh-link { background: none; border: none; color: #5B3FD1; font-weight: 600; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 2px 0; text-align: left; }
 
+/* v11.5.1: lencana mod ujian admin */
+#ujian-badge { position: fixed; top: 8px; left: 8px; z-index: 10001; background: #FF6B35; color: #fff; font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 12px; border: none; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
 #custom-alert {
     position: fixed;
     top: 20px; 
@@ -1352,7 +1354,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.5.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.5.1</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2161,8 +2163,39 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             else jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
         }
 
+        /* ===== v11.5.1: Mod ujian admin =====
+           Buka game dengan ?ujian=3 → had amaran ! dan peringatan simpan jadi 3 soalan.
+           Kekal sepanjang tab dibuka (sessionStorage). Tutup tab, ?ujian=0, atau tekan lencana untuk keluar.
+           Tiada data pemain diubah. */
+        const UJIAN = (() => {
+            try {
+                const q = new URLSearchParams(location.search).get('ujian');
+                if (q !== null) {
+                    const n = parseInt(q);
+                    if (n > 0) sessionStorage.setItem('jaguh_ujian', String(Math.min(n, 50)));
+                    else sessionStorage.removeItem('jaguh_ujian');
+                }
+                return parseInt(sessionStorage.getItem('jaguh_ujian')) || 0;
+            } catch (e) { return 0; }
+        })();
+        function exitUjian() {
+            try { sessionStorage.removeItem('jaguh_ujian'); } catch (e) {}
+            location.href = location.pathname;
+        }
+        if (UJIAN) {
+            const showBadge = () => {
+                const b = document.createElement('button');
+                b.id = 'ujian-badge';
+                b.textContent = `🧪 MOD UJIAN · had ${UJIAN} soalan · tekan untuk keluar`;
+                b.onclick = () => { if (confirm('Keluar dari mod ujian?')) exitUjian(); };
+                document.body.appendChild(b);
+            };
+            if (document.body) showBadge(); else document.addEventListener('DOMContentLoaded', showBadge);
+        }
+        /* ===== TAMAT v11.5.1 ===== */
+
         /* ===== v11.2.0: Peringatan simpan kod ===== */
-        const backupEvery = () => { const v = localStorage.getItem('jaguh_backup_every'); return v === null ? 20 : (parseInt(v) || 0); };
+        const backupEvery = () => { if (UJIAN) return UJIAN; const v = localStorage.getItem('jaguh_backup_every'); return v === null ? 20 : (parseInt(v) || 0); };
         const backupAt = () => parseInt(localStorage.getItem('jaguh_backup_at')) || 0;
         function markBackedUp() {
             localStorage.setItem('jaguh_backup_at', solved.size);
@@ -2174,7 +2207,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
            jaguh_saved_at = bilangan soalan siap semasa simpanan SEBENAR terakhir
            (Simpan Fail, Kongsi berjaya, Salin kod, Pulih). Tekan "Nanti" tidak mengubahnya.
            Pemain lama tanpa rekod dianggap belum pernah simpan. Tetap keluar walaupun peringatan "Tutup". */
-        const SAVE_WARN_AFTER = 50;
+        const SAVE_WARN_AFTER = UJIAN || 50; // mod ujian: ikut ?ujian=N
         function unsavedCount() {
             let at = parseInt(localStorage.getItem('jaguh_saved_at')) || 0;
             if (at > solved.size) { at = solved.size; localStorage.setItem('jaguh_saved_at', at); } // selepas reset
