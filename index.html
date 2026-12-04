@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.6.1
+VERSION: 11.7.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -18,6 +18,15 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
     
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Bagel+Fat+One&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // v11.7.0 (#34): tiada internet → perpustakaan confetti tidak dimuat; jangan biar game ralat
+        window.confetti = window.confetti || function () {};
+        // v11.7.0 (#34): gambar gagal dimuat → sorok dengan kemas (ruangnya kekal) supaya susun atur tidak pecah
+        document.addEventListener('error', function (e) {
+            var t = e.target;
+            if (t && t.tagName === 'IMG' && !t.getAttribute('onerror')) { t.alt = ''; t.style.visibility = 'hidden'; }
+        }, true);
+    </script>
     <style>
         * { box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
         body { 
@@ -214,6 +223,15 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
 /* v11.5.1: lencana mod ujian admin */
 #ujian-badge { position: fixed; top: 8px; left: 8px; z-index: 10001; background: #FF6B35; color: #fff; font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 12px; border: none; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
+/* v11.7.0 (#34): paparan video bila tiada internet */
+.video-wrapper { position: relative; }
+#video-offline { display: none; position: absolute; inset: 0; z-index: 2; background: #231A45; color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; text-align: center; }
+#video-offline.show { display: flex; }
+#video-offline img { width: 64px; height: 64px; object-fit: contain; }
+#video-offline b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+#video-offline span { font-size: 12px; color: #CFC6F5; line-height: 1.35; }
+#video-offline button { margin-top: 4px; padding: 7px 18px; border: none; border-radius: 14px; background: #C6F432; color: #2A1E5C; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; }
 #custom-alert {
     position: fixed;
     top: 20px; 
@@ -1243,6 +1261,12 @@ h1.brand { color: #5B3FD1; }
 
         <div class="video-wrapper">
             <video id="game-video" autoplay playsinline><source id="video-source" src="" type="video/mp4"></video>
+            <div id="video-offline" role="status" aria-live="polite">
+                <img src="Images/maskot-pahlawan.png" alt="" onerror="this.style.display='none'">
+                <b id="vo-title">Tiada sambungan internet</b>
+                <span id="vo-sub">Video akan dimainkan bila internet kembali. Sementara itu, cuba jawab guna Contoh Ayat dan Klu.</span>
+                <button onclick="retryVideo()">Cuba lagi</button>
+            </div>
         </div>
 
         <div class="tab-container">
@@ -1361,7 +1385,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.6.1</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.7.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2467,6 +2491,16 @@ for (let i = 0; i < nodes.length; i++) {
   // --- END AUTO VERSION SCANNER ---
             
             const video = document.getElementById('game-video');
+            /* ===== v11.7.0 (#34): video bila tiada internet ===== */
+            document.getElementById('video-source').addEventListener('error', () => showVideoOffline());
+            video.addEventListener('error', () => showVideoOffline());
+            video.addEventListener('loadeddata', hideVideoOffline);
+            video.addEventListener('playing', hideVideoOffline);
+            window.addEventListener('offline', () => { if (video.readyState < 2 && video.currentSrc) showVideoOffline(); });
+            window.addEventListener('online', () => {
+                if (document.getElementById('video-offline').classList.contains('show')) retryVideo();
+            });
+            /* ===== TAMAT v11.7.0 ===== */
             video.onended = function() {
                 playCount++;
                 if (playCount < 3) { video.play().catch(() => {}); setVideoBtn(true); } 
@@ -2917,6 +2951,27 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
 
 // --- BAHAGIAN SCRIPT YANG DIKEMASKINI ---
         
+        // v11.7.0 (#34): ganti ruang video kosong dengan mesej jelas bila video tidak dapat dimuat
+        function showVideoOffline() {
+            const box = document.getElementById('video-offline'); if (!box) return;
+            const off = !navigator.onLine;
+            document.getElementById('vo-title').textContent = off ? 'Tiada sambungan internet' : 'Video tidak dapat dimuatkan';
+            document.getElementById('vo-sub').textContent = off
+                ? 'Video akan dimainkan bila internet kembali. Sementara itu, cuba jawab guna Contoh Ayat dan Klu.'
+                : 'Sambungan mungkin perlahan. Tekan Cuba lagi, atau cuba jawab guna Contoh Ayat dan Klu.';
+            box.classList.add('show');
+            setVideoBtn(false);
+        }
+        function hideVideoOffline() { const box = document.getElementById('video-offline'); if (box) box.classList.remove('show'); }
+        function retryVideo() {
+            const v = document.getElementById('game-video');
+            if (!navigator.onLine) { showVideoOffline(); return; }
+            hideVideoOffline();
+            playCount = 0;
+            v.load();
+            v.play().then(() => setVideoBtn(true)).catch(() => {});
+        }
+
         function loadLevel(idx) {
             const data = gameData[idx]; if (!data) return;
             updateStreakUI();
@@ -2938,7 +2993,9 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
                 ? "Soalan ini sudah dijawab. Tonton semula video untuk ulang kaji!"
                 : SOALAN_TEKS;
             document.getElementById('video-source').src = data.vid;
+            hideVideoOffline();
             video.load();
+            if (!navigator.onLine) showVideoOffline(); // v11.7.0 (#34)
             toggleTab('q');
 
             // Soalan yang sudah dijawab: sorok input (koin hanya untuk jawapan kali pertama)
