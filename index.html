@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.6.0
+VERSION: 11.6.1
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -1353,6 +1353,7 @@ h1.brand { color: #5B3FD1; }
                     <button class="v11-purple" onclick="printQuestions(false)">Ikut urutan</button>
                     <button class="v11-white" onclick="printQuestions(true)">Soalan rawak</button>
                 </div>
+                <div class="code-msg" id="print-msg" role="status" aria-live="polite"></div>
             </div>
 
             <span class="v11-label">TENTANG</span>
@@ -1360,7 +1361,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.6.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.6.1</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2266,6 +2267,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         function syncBackupSetting() {
             const s = document.getElementById('backup-every'); if (s) s.value = String(backupEvery());
             resetCodeBox(); // v11.6.0
+            const pm = document.getElementById('print-msg'); if (pm) { pm.textContent = ''; pm.className = 'code-msg'; } // v11.6.1
             const b = document.getElementById('s-share-file'); if (b) b.style.display = canShareFile() ? '' : 'none';
         }
         // Dipanggil selepas jawapan betul. placeDone = gambar satu tempat baru siap.
@@ -2877,9 +2879,16 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
         function printQuestions(isRandom) {
             let dataToPrint = [...gameData];
             if (isRandom) dataToPrint.sort(() => Math.random() - 0.5);
+            const pm = document.getElementById('print-msg');
             let printWindow = window.open('', '_blank');
+            // v11.6.1 (#16): tetingkap cetak disekat oleh pelayar
+            if (!printWindow) {
+                if (pm) { pm.textContent = 'Tetingkap cetak disekat oleh pelayar. Sila benarkan pop-up untuk laman ini (biasanya ikon di hujung bar alamat), kemudian tekan butang cetak sekali lagi.'; pm.className = 'code-msg show err'; }
+                return;
+            }
+            if (pm) { pm.textContent = ''; pm.className = 'code-msg'; }
             printWindow.document.write('<html><head><title>Latihan Jaguh Kosa Kata</title><style>body{font-family:sans-serif; padding:40px;} .q-box{margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;} .ans{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:11px; margin-top:50px;}</style></head><body><h1>JAGUH KOSA KATA - MOD LATIHAN</h1>');
-            dataToPrint.forEach((item, index) => { printWindow.document.write(`<div class="q-box"><b>Soalan ${index+1}:</b> ${SOALAN_TEKS}<br><i>Contoh: ${item.example || '______'}</i></div>`); });
+            dataToPrint.forEach((item, index) => { printWindow.document.write(`<div class="q-box"><b>Soalan ${index+1}:</b> <i>Contoh: ${item.example || '______'}</i></div>`); });
             printWindow.document.write('<div style="page-break-before:always;"><h2>Skema Jawapan</h2><div class="ans">');
             dataToPrint.forEach((item, index) => { printWindow.document.write(`<div>${index+1}. ${item.word}</div>`); });
             printWindow.document.write('</div></div></body></html>');
