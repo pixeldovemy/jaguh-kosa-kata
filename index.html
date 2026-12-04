@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.4.0
+VERSION: 11.5.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -544,6 +544,12 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 }
 .m10-iconbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #F2E6CC; }
 .m10-iconbtn img { width: 26px; height: 26px; object-fit: contain; }
+/* v11.5.0: amaran kemajuan belum disimpan (lebih 50 soalan) */
+.m10-warn { background: #FFF1E6; border-color: #FFB38A; box-shadow: 0 3px 0 #FFB38A; animation: warnPulse 1.8s ease-in-out infinite; }
+.m10-warn:active { box-shadow: 0 1px 0 #FFB38A; }
+.m10-warn[hidden] { display: none; }
+.m10-warn span { width: 26px; height: 26px; border-radius: 50%; background: #FF6B35; color: #fff; font-size: 18px; font-weight: 700; line-height: 26px; text-align: center; }
+@keyframes warnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 .m10-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; cursor: pointer; }
 .m10-stat { background: #F4EEFF; border-radius: 14px; padding: 8px 2px 6px; text-align: center; }
 .m10-stat-num { font-size: 20px; font-weight: 600; line-height: 1.1; display: flex; align-items: center; justify-content: center; gap: 2px; }
@@ -945,6 +951,7 @@ h1.brand { color: #5B3FD1; }
             <div class="bh-card">
                 <h3><img src="Images/Icons/bell.png" alt="">Bila perlu simpan?</h3>
                 <p>Game akan mengingatkan Jaguh setiap <b>20 soalan</b> dan setiap kali <b>satu gambar siap</b>. Kekerapan boleh ditukar dalam <span class="bh-tag">Tetapan → Peringatan simpan kod</span>.</p>
+                <p style="margin-top:6px;">Jika lebih <b>50 soalan</b> belum disimpan, tanda <b style="color:#FF6B35;">!</b> oren akan muncul di sebelah ikon kunci di laman utama. Tekan tanda itu untuk simpan terus. Tanda akan hilang selepas disimpan.</p>
             </div>
             <div class="bh-card">
                 <h3><img src="Images/Icons/file-text.png" alt="">Cara simpan</h3>
@@ -1050,6 +1057,7 @@ h1.brand { color: #5B3FD1; }
                 <span class="m10-name" id="user-hi-name">Pahlawan</span>
                 <span class="m10-rank" id="menu-rank">Pelajar Tekun</span>
             </div>
+            <button class="m10-iconbtn m10-warn" id="save-warn" hidden onclick="openSaveWarn()" title="Kemajuan belum disimpan" aria-label="Kemajuan belum disimpan"><span>!</span></button>
             <button class="m10-iconbtn" onclick="openParentPIN()" title="Kawalan Ibu Bapa" aria-label="Kawalan Ibu Bapa"><img src="Images/Icons/lock.png" alt=""></button>
             <button class="m10-iconbtn" onclick="openSettings()" title="Tetapan" aria-label="Tetapan"><img src="Images/Icons/tetapan.png" alt=""></button>
         </div>
@@ -1344,7 +1352,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.4.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.5.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2133,7 +2141,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         // Kod simpanan: semua data jaguh_* kecuali akses, PIN & soalan keselamatan
         // jaguh_backup_at = bilangan soalan siap semasa kod terakhir disalin/dikongsi (kekal pada peranti, tidak masuk kod)
-        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max', 'jaguh_backup_at'];
+        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max', 'jaguh_backup_at', 'jaguh_saved_at'];
         function makeBackupCode() {
             updatePlayTime();
             const data = {};
@@ -2156,7 +2164,30 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         /* ===== v11.2.0: Peringatan simpan kod ===== */
         const backupEvery = () => { const v = localStorage.getItem('jaguh_backup_every'); return v === null ? 20 : (parseInt(v) || 0); };
         const backupAt = () => parseInt(localStorage.getItem('jaguh_backup_at')) || 0;
-        function markBackedUp() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
+        function markBackedUp() {
+            localStorage.setItem('jaguh_backup_at', solved.size);
+            localStorage.setItem('jaguh_saved_at', solved.size); // v11.5.0: hanya simpanan sebenar (bukan "Nanti")
+            hideBackupNudge();
+            updateSaveWarn();
+        }
+        /* ===== v11.5.0: Ikon ! di laman utama bila lebih 50 soalan belum disimpan =====
+           jaguh_saved_at = bilangan soalan siap semasa simpanan SEBENAR terakhir
+           (Simpan Fail, Kongsi berjaya, Salin kod, Pulih). Tekan "Nanti" tidak mengubahnya.
+           Pemain lama tanpa rekod dianggap belum pernah simpan. Tetap keluar walaupun peringatan "Tutup". */
+        const SAVE_WARN_AFTER = 50;
+        function unsavedCount() {
+            let at = parseInt(localStorage.getItem('jaguh_saved_at')) || 0;
+            if (at > solved.size) { at = solved.size; localStorage.setItem('jaguh_saved_at', at); } // selepas reset
+            return solved.size - at;
+        }
+        function updateSaveWarn() {
+            const b = document.getElementById('save-warn');
+            if (b) b.hidden = unsavedCount() <= SAVE_WARN_AFTER;
+        }
+        function openSaveWarn() {
+            showBackupNudge(`Ada ${unsavedCount()} soalan belum disimpan. Simpan fail kemajuan sekarang supaya tak hilang.`);
+        }
+        /* ===== TAMAT v11.5.0 ===== */
         function setBackupEvery(v) {
             localStorage.setItem('jaguh_backup_every', v);
             if (v === '0') hideBackupNudge();
@@ -2247,7 +2278,11 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             Object.keys(localStorage).filter(k => k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)).forEach(k => localStorage.removeItem(k));
             Object.entries(data).forEach(([k, v]) => { if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) localStorage.setItem(k, v); });
             // Baru pulih dari kod = sudah ada backup, jangan terus ingatkan
-            try { localStorage.setItem('jaguh_backup_at', JSON.parse(data.jaguh_solved || '[]').length); } catch (e) {}
+            try {
+                const n = JSON.parse(data.jaguh_solved || '[]').length;
+                localStorage.setItem('jaguh_backup_at', n);
+                localStorage.setItem('jaguh_saved_at', n); // v11.5.0: baru pulih = sudah ada fail simpanan
+            } catch (e) {}
             window.location.reload();
         }
         // Minta pelayar simpan data secara kekal (kurangkan risiko dipadam automatik)
@@ -2367,6 +2402,7 @@ function initGame(isReturning = false) {
             document.getElementById('mini-stars').innerText = stars;
             document.getElementById('mini-level-num').innerText = placesDone();
             document.getElementById('mini-soalan').innerText = solved.size;
+            updateSaveWarn(); // v11.5.0
 
             // Kad cabaran: kemajuan ke gelaran seterusnya (setiap 50 soalan siap)
             document.getElementById('hero-progress-fill').style.width = (pr.inLevel / 50 * 100) + '%';
