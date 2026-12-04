@@ -1,6 +1,6 @@
 // Jaguh Kosa Kata — service worker
 // Tukar nombor versi setiap kali anda kemas kini index.html, data.json atau gambar.
-const CACHE_NAME = 'jaguh-kosa-kata-v11.7';
+const CACHE_NAME = 'jaguh-kosa-kata-v11.8';
 
 // Laluan relatif (./) supaya berfungsi di GitHub Pages / Vercel, sama ada di akar domain atau dalam folder repo.
 // Fail teras: wajib berjaya disimpan.

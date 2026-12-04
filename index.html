@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.7.0
+VERSION: 11.8.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -232,6 +232,35 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 #video-offline b { font-size: 15px; font-weight: 600; line-height: 1.3; }
 #video-offline span { font-size: 12px; color: #CFC6F5; line-height: 1.35; }
 #video-offline button { margin-top: 4px; padding: 7px 18px; border: none; border-radius: 14px; background: #C6F432; color: #2A1E5C; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; }
+/* v11.8.0 (#32, #34): petunjuk memuatkan (bar %, kiraan saat) */
+.jl-spin { width: 34px; height: 34px; border: 4px solid rgba(255,255,255,0.25); border-top-color: #C6F432; border-radius: 50%; animation: jlSpin 0.9s linear infinite; flex-shrink: 0; }
+@keyframes jlSpin { to { transform: rotate(360deg); } }
+.jl-bar { width: 78%; max-width: 260px; height: 10px; background: rgba(255,255,255,0.2); border-radius: 6px; overflow: hidden; position: relative; }
+.jl-bar i { display: block; height: 100%; width: 0; background: #C6F432; border-radius: 6px; transition: width 0.3s; }
+.jl-bar.indet i { width: 35% !important; position: absolute; animation: jlSlide 1.3s ease-in-out infinite; }
+@keyframes jlSlide { from { left: -35%; } to { left: 100%; } }
+.jl-pct { font-weight: 600; font-size: 14px; }
+.jl-time { font-size: 12px; color: #CFC6F5; line-height: 1.35; }
+#video-loading { display: none; position: absolute; inset: 0; z-index: 2; background: rgba(35,26,69,0.88); color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; text-align: center; }
+#video-loading.show { display: flex; }
+#video-loading b { font-size: 15px; font-weight: 600; }
+#data-loader { display: none; position: fixed; inset: 0; z-index: 9000; background: #231A45; color: #fff; font-family: 'Fredoka', sans-serif;
+    flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+#data-loader.show { display: flex; }
+#data-loader img { width: 96px; height: 96px; object-fit: contain; }
+#data-loader b { font-size: 19px; font-weight: 600; line-height: 1.3; }
+#data-loader .dl-sub { font-size: 14px; color: #CFC6F5; line-height: 1.45; max-width: 320px; }
+#data-loader button { margin-top: 6px; padding: 10px 28px; border: none; border-radius: 16px; background: #C6F432; color: #2A1E5C; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer; }
+#data-loader .dl-wait, #data-loader .dl-err { display: none; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+#data-loader.wait .dl-wait, #data-loader.err .dl-err { display: flex; }
+/* v11.8.0 (#34): tanya kebenaran muat awal video */
+#preload-ask { display: none; background: #F4EEFF; border: 2px solid #D9CCFF; border-radius: 16px; padding: 10px 12px; margin: 8px 0 0; color: #2A1E5C; text-align: center; font-size: 13px; line-height: 1.45; }
+#preload-ask.show { display: block; }
+#preload-ask b { display: block; font-size: 14px; margin-bottom: 2px; }
+#preload-ask .pa-btns { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+#preload-ask button { padding: 6px 16px; border-radius: 12px; border: none; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; background: #5B3FD1; color: #fff; }
+#preload-ask button.pa-no { background: #fff; color: #5B3FD1; border: 2px solid #D9CCFF; }
 #custom-alert {
     position: fixed;
     top: 20px; 
@@ -1033,6 +1062,23 @@ h1.brand { color: #5B3FD1; }
     </div>
 
     <!-- 0. SECURITY GATE (PINTU UTAMA) - v10.1.0: Pilihan A, gelap penuh -->
+    <!-- v11.8.0 (#32): skrin memuatkan & ralat bila data.json gagal -->
+    <div id="data-loader" role="status" aria-live="polite">
+        <div class="dl-wait">
+            <div class="jl-spin"></div>
+            <b>Memuatkan soalan…</b>
+            <div class="jl-bar" id="dl-bar"><i></i></div>
+            <span class="jl-pct" id="dl-pct"></span>
+            <span class="jl-time" id="dl-time"></span>
+        </div>
+        <div class="dl-err">
+            <img src="Images/maskot-pahlawan.png" alt="" onerror="this.style.display='none'">
+            <b id="dl-err-title">Soalan tidak dapat dimuatkan</b>
+            <span class="dl-sub" id="dl-err-sub">Tekan Cuba lagi.</span>
+            <button onclick="initGame(dataReturning)">Cuba lagi</button>
+        </div>
+    </div>
+
     <div id="security-page" class="container access" style="display: none;">
         <div class="access-top">
             <img class="access-mascot" src="Images/maskot-pahlawan.png" alt="" onerror="this.src='Images/Icons/lock-black.png'; this.style.width='90px'; this.style.height='90px'; this.onerror=null;">
@@ -1267,6 +1313,23 @@ h1.brand { color: #5B3FD1; }
                 <span id="vo-sub">Video akan dimainkan bila internet kembali. Sementara itu, cuba jawab guna Contoh Ayat dan Klu.</span>
                 <button onclick="retryVideo()">Cuba lagi</button>
             </div>
+            <!-- v11.8.0 (#34): petunjuk memuatkan video -->
+            <div id="video-loading" role="status" aria-live="polite">
+                <div class="jl-spin"></div>
+                <b>Memuatkan video…</b>
+                <div class="jl-bar" id="vl-bar"><i></i></div>
+                <span class="jl-pct" id="vl-pct"></span>
+                <span class="jl-time" id="vl-time"></span>
+            </div>
+        </div>
+        <!-- v11.8.0 (#34): minta kebenaran muat awal video seterusnya -->
+        <div id="preload-ask" role="dialog" aria-live="polite">
+            <b id="pa-title">Muat awal video soalan seterusnya?</b>
+            <span id="pa-sub">Video seterusnya akan sedia lebih cepat. Ini akan guna sedikit data internet tambahan.</span>
+            <div class="pa-btns">
+                <button id="pa-yes" onclick="answerPreload(true)">Benarkan</button>
+                <button class="pa-no" onclick="answerPreload(false)">Tidak</button>
+            </div>
         </div>
 
         <div class="tab-container">
@@ -1331,6 +1394,12 @@ h1.brand { color: #5B3FD1; }
                     <span class="switch"><input type="checkbox" id="sound-toggle" checked onchange="toggleSound()"><span class="slider"></span></span>
                 </label>
                 <div class="s-sep"></div>
+                <label class="s-row" style="cursor:pointer;">
+                    <span class="s-ico" style="background:#FFF4E0;"><img src="Images/Icons/video.png" alt=""></span>
+                    <span class="s-row-txt">Muat awal video<br><small style="font-size:12px;color:#7A6FA8;font-weight:400;">Video seterusnya sedia lebih cepat. Guna data tambahan.</small></span>
+                    <span class="switch"><input type="checkbox" id="preload-toggle" onchange="togglePreloadSetting()"><span class="slider"></span></span>
+                </label>
+                <div class="s-sep"></div>
                 <button class="s-row" onclick="shareGame()">
                     <span class="s-ico" style="background:#E6FAF3;"><img src="Images/Icons/location.png" alt=""></span>
                     <span class="s-row-txt">Kongsi dengan rakan</span>
@@ -1385,7 +1454,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.7.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.8.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2411,6 +2480,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             jaguh_attempts: isInt, jaguh_correct: isInt, jaguh_time_sec: isInt, jaguh_daily_streak: isInt,
             jaguh_backup_every: v => ['0', '10', '20', '30', '50'].includes(v),
             jaguh_muted: v => v === 'true' || v === 'false',
+            jaguh_preload: v => v === 'true' || v === 'false', // v11.8.0: kebenaran muat awal video
             jaguh_place: v => isStr(v, 40),
             jaguh_daily_last: v => isStr(v, 20),
             jaguh_daily_days: v => jsonOk(v, a => Array.isArray(a) && a.length <= 100 && a.every(x => isStr(x, 20))),
@@ -2496,6 +2566,13 @@ for (let i = 0; i < nodes.length; i++) {
             video.addEventListener('error', () => showVideoOffline());
             video.addEventListener('loadeddata', hideVideoOffline);
             video.addEventListener('playing', hideVideoOffline);
+            /* v11.8.0 (#34): petunjuk memuatkan + muat awal video seterusnya */
+            video.addEventListener('playing', () => { stopVideoWait(); maybePreloadNext(); });
+            video.addEventListener('canplay', stopVideoWait);   // autoplay disekat: video sedia walaupun belum main
+            video.addEventListener('waiting', () => { if (!video.paused && !vWait) startVideoWait(); }); // tersekat semasa main
+            video.addEventListener('error', stopVideoWait);
+            document.getElementById('video-source').addEventListener('error', stopVideoWait);
+            initPreloadSetting();
             window.addEventListener('offline', () => { if (video.readyState < 2 && video.currentSrc) showVideoOffline(); });
             window.addEventListener('online', () => {
                 if (document.getElementById('video-offline').classList.contains('show')) retryVideo();
@@ -2531,23 +2608,89 @@ function initGame(isReturning = false) {
         if (localStorage.getItem('jaguh_name')) mulaMisi();
         else showPage('welcome-page');
     };
-    fetch('./data.json?v=' + Date.now())
-    .then(res => {
+    /* ===== v11.8.0 (#32): muat data dengan petunjuk kemajuan, had masa & skrin ralat ===== */
+    if (dataLoading) return;
+    dataLoading = true;
+    dataReturning = isReturning;
+    const box = document.getElementById('data-loader');
+    const bar = document.getElementById('dl-bar'), fill = bar.querySelector('i');
+    const pctEl = document.getElementById('dl-pct'), timeEl = document.getElementById('dl-time');
+    const t0 = Date.now();
+    let pct = -1; // -1 = saiz fail tidak diketahui (bar bergerak tanpa %)
+    const paint = () => {
+        const s = Math.floor((Date.now() - t0) / 1000);
+        bar.classList.toggle('indet', pct < 0);
+        if (pct >= 0) { fill.style.width = pct + '%'; pctEl.textContent = pct + '%'; } else pctEl.textContent = '';
+        timeEl.textContent = waitText(s, DATA_TIMEOUT_S);
+    };
+    // Papar skrin memuatkan hanya jika ambil masa > 0.5 saat (elak berkelip bila internet laju)
+    const showTimer = setTimeout(() => { box.className = 'show wait'; paint(); }, 500);
+    const tick = setInterval(() => { if (box.classList.contains('wait')) paint(); }, 500);
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    const killTimer = setTimeout(() => { if (ctrl) ctrl.abort(); }, DATA_TIMEOUT_S * 1000);
+    const finish = () => { clearTimeout(showTimer); clearTimeout(killTimer); clearInterval(tick); dataLoading = false; };
+    const isGood = d => Array.isArray(d) && d.length > 0 && d.every(q => q && typeof q.word === 'string');
+
+    fetch('./data.json?v=' + Date.now(), ctrl ? { signal: ctrl.signal } : {})
+    .then(async res => {
         if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
+        const total = parseInt(res.headers.get('Content-Length')) || 0;
+        if (!total || !res.body || !res.body.getReader) return res.json();
+        // Baca sedikit demi sedikit supaya % sebenar boleh dipapar
+        const reader = res.body.getReader(); const parts = []; let got = 0;
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parts.push(value); got += value.length;
+            pct = Math.min(99, Math.round(got / total * 100));
+        }
+        const all = new Uint8Array(got); let o = 0;
+        parts.forEach(p => { all.set(p, o); o += p.length; });
+        return JSON.parse(new TextDecoder().decode(all));
+    })
+    .then(data => { if (!isGood(data)) throw new Error("Data tidak sah"); return data; })
+    // Gagal / terlalu lama: cuba salinan yang disimpan sw.js sebelum ini
+    .catch(err => {
+        console.warn("Data rangkaian gagal, cuba cache:", err);
+        if (!('caches' in window)) throw err;
+        return caches.match(new URL('./data.json', location.href).href, { ignoreSearch: true })
+            .then(r => r ? r.json() : Promise.reject(err))
+            .then(d => isGood(d) ? d : Promise.reject(err));
     })
     .then(data => {
+        finish();
+        box.className = '';
         gameData = data;
         migrateProgress();
         console.log("Data Jaguh Ready!");
-        if (isReturning) routeReturning();
+        if (dataReturning) routeReturning();
     })
     .catch(err => {
+        finish();
         console.error("Data error:", err);
-        jaguhAlert("Ralat memuatkan data!", "#ff4757");
-        if (isReturning) routeReturning(); // Elak skrin ungu kosong bila offline
+        const off = !navigator.onLine;
+        document.getElementById('dl-err-title').textContent = off ? 'Tiada sambungan internet' : 'Soalan tidak dapat dimuatkan';
+        document.getElementById('dl-err-sub').textContent = off
+            ? 'Sambungkan telefon ke internet, kemudian tekan Cuba lagi. Game akan cuba sendiri bila internet kembali.'
+            : (err && err.name === 'AbortError'
+                ? 'Sambungan terlalu perlahan. Tekan Cuba lagi, atau cuba di tempat yang internetnya lebih laju.'
+                : 'Ada masalah semasa mengambil soalan. Tekan Cuba lagi sebentar lagi.');
+        box.className = 'show err';
     });
 }
+let dataLoading = false, dataReturning = false;
+const DATA_TIMEOUT_S = 15, VIDEO_TIMEOUT_S = 20;
+// Teks kiraan masa menunggu (dikongsi oleh skrin data & video)
+function waitText(s, limit) {
+    const left = limit - s;
+    if (left <= 5) return `Sambungan perlahan… butang Cuba lagi akan keluar dalam ${Math.max(left, 0)} saat`;
+    return s < 1 ? 'Sila tunggu sebentar' : `Sudah menunggu ${s} saat`;
+}
+// Cuba semula sendiri bila internet kembali
+window.addEventListener('online', () => {
+    if (document.getElementById('data-loader').classList.contains('err')) initGame(dataReturning);
+});
+/* ===== TAMAT v11.8.0 (#32) ===== */
 
 // Function untuk verify password
         function verifyAccess() {
@@ -2766,7 +2909,7 @@ let revSolved = false;
 let wrongGuesses = []; // Jawapan salah yang dah diketik untuk soalan semasa
 function openUlangkaji() {
     syncStats();
-    if (!gameData.length) { initGame(); return jaguhAlert("Data belum siap, cuba sekejap lagi"); }
+    if (!gameData.length) { return initGame(); } // v11.8.0: skrin memuatkan/ralat dipapar oleh initGame
     if (solved.size < 3) return jaguhAlert("Jawab sekurang-kurangnya 3 soalan dulu!");
     showPage('ulangkaji-page');
     setupRevision();
@@ -2944,7 +3087,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
 
         function startLevel(idx) {
             cancelNextLevel();
-            if (!gameData.length) { initGame(); return jaguhAlert("Data belum siap, cuba sekejap lagi"); }
+            if (!gameData.length) { return initGame(); } // v11.8.0: skrin memuatkan/ralat dipapar oleh initGame
             idx = Math.min(idx, gameData.length - 1);
             setSelectedPlace(placeOf(gameData[idx]));
             currentLevel = idx; loadLevel(currentLevel); initClues(); showPage('game-page'); }
@@ -2959,6 +3102,7 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             document.getElementById('vo-sub').textContent = off
                 ? 'Video akan dimainkan bila internet kembali. Sementara itu, cuba jawab guna Contoh Ayat dan Klu.'
                 : 'Sambungan mungkin perlahan. Tekan Cuba lagi, atau cuba jawab guna Contoh Ayat dan Klu.';
+            stopVideoWait(); // v11.8.0
             box.classList.add('show');
             setVideoBtn(false);
         }
@@ -2969,8 +3113,141 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
             hideVideoOffline();
             playCount = 0;
             v.load();
+            startVideoWait();
             v.play().then(() => setVideoBtn(true)).catch(() => {});
         }
+
+        /* ===== v11.8.0 (#34): petunjuk memuatkan video (bar %, kiraan saat, had 20 saat) =====
+           % = bahagian awal video yang sudah dimuat turun, berbanding jumlah yang perlu untuk mula main. */
+        const VIDEO_START_NEED_S = 4; // saat video yang biasanya cukup untuk mula main
+        let vWait = null;
+        function startVideoWait() {
+            stopVideoWait();
+            const v = document.getElementById('game-video');
+            const box = document.getElementById('video-loading');
+            const bar = document.getElementById('vl-bar'), fill = bar.querySelector('i');
+            const t0 = Date.now();
+            const paint = () => {
+                const s = Math.floor((Date.now() - t0) / 1000);
+                let pct = -1;
+                if (v.duration > 0 && isFinite(v.duration) && v.buffered.length) {
+                    const need = Math.min(v.duration, v.currentTime + VIDEO_START_NEED_S);
+                    let have = 0;
+                    for (let i = 0; i < v.buffered.length; i++)
+                        if (v.buffered.start(i) <= v.currentTime + 0.5) have = Math.max(have, v.buffered.end(i));
+                    pct = Math.max(0, Math.min(99, Math.round((have - v.currentTime) / (need - v.currentTime || 1) * 100)));
+                } else if (v.readyState >= 1) pct = 0;
+                bar.classList.toggle('indet', pct < 0);
+                if (pct >= 0) fill.style.width = pct + '%';
+                document.getElementById('vl-pct').textContent = pct >= 0 ? pct + '%' : '';
+                document.getElementById('vl-time').textContent = waitText(s, VIDEO_TIMEOUT_S);
+                if (s >= VIDEO_TIMEOUT_S) { stopVideoWait(); showVideoOffline(); } // terlalu lama → kad Cuba lagi
+            };
+            vWait = {
+                show: setTimeout(() => { box.classList.add('show'); paint(); }, 600), // elak berkelip bila internet laju
+                tick: setInterval(() => { if (box.classList.contains('show')) paint(); else if (Date.now() - t0 >= VIDEO_TIMEOUT_S * 1000) paint(); }, 500)
+            };
+        }
+        function stopVideoWait() {
+            if (vWait) { clearTimeout(vWait.show); clearInterval(vWait.tick); vWait = null; }
+            const box = document.getElementById('video-loading'); if (box) box.classList.remove('show');
+        }
+        /* ===== TAMAT v11.8.0 (petunjuk video) ===== */
+
+        /* ===== v11.8.0 (#34): muat awal video seterusnya — hanya dengan kebenaran pemain =====
+           jaguh_preload: 'true' = benarkan, 'false' = tidak, tiada = belum ditanya.
+           Mod jimat data / sambungan perlahan: tanya semula sekali bagi setiap sesi (sessionStorage). */
+        let preloadAskShownFor = -1;
+        function slowConnInfo() {
+            try { if (new URLSearchParams(location.search).get('jimat') === '1') sessionStorage.setItem('jaguh_jimat_uji', '1');
+                  else if (new URLSearchParams(location.search).get('jimat') === '0') sessionStorage.removeItem('jaguh_jimat_uji'); } catch (e) {}
+            let uji = false; try { uji = sessionStorage.getItem('jaguh_jimat_uji') === '1'; } catch (e) {}
+            const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (uji || (c && c.saveData)) return 'jimat';
+            if (c && /(^|-)2g$|^3g$/.test(c.effectiveType || '')) return 'perlahan';
+            return null;
+        }
+        function nextVideoIdx() {
+            if (!gameData.length || currentLevel < 0) return -1;
+            const pid = placeOf(gameData[currentLevel]);
+            const qs = placeQs(pid);
+            const pos = qs.indexOf(currentLevel);
+            const next = qs.slice(pos + 1).concat(qs.slice(0, pos)).find(i => !solved.has(wkey(gameData[i])));
+            return next === undefined ? -1 : next;
+        }
+        function maybePreloadNext() {
+            if (!navigator.onLine) return;
+            const next = nextVideoIdx();
+            if (next < 0 || !gameData[next].vid || gameData[next].vid === gameData[currentLevel].vid) return;
+            const pref = localStorage.getItem('jaguh_preload');
+            if (pref === 'false') return;
+            const slow = slowConnInfo();
+            if (pref === null) return askPreload(slow, false);
+            if (slow) {
+                let s = null; try { s = sessionStorage.getItem('jaguh_preload_sesi'); } catch (e) {}
+                if (s === null) return askPreload(slow, true);
+                if (s !== 'ya') return;
+            }
+            preloadVideo(gameData[next].vid);
+        }
+        function askPreload(slow, sessionOnly) {
+            if (preloadAskShownFor === currentLevel) return; // jangan ulang untuk soalan yang sama
+            preloadAskShownFor = currentLevel;
+            const box = document.getElementById('preload-ask');
+            box.dataset.sesi = sessionOnly ? '1' : '';
+            const slowTxt = slow === 'jimat' ? 'Anda sedang dalam mod jimat data.' : 'Sambungan internet anda sedang perlahan.';
+            if (sessionOnly) {
+                document.getElementById('pa-title').textContent = slowTxt;
+                document.getElementById('pa-sub').textContent = 'Nak muat awal video soalan seterusnya atau tidak? Ini akan guna data internet tambahan.';
+                document.getElementById('pa-yes').textContent = 'Muat awal';
+            } else {
+                document.getElementById('pa-title').textContent = 'Muat awal video soalan seterusnya?';
+                document.getElementById('pa-sub').textContent = 'Video seterusnya akan sedia lebih cepat. Ini akan guna sedikit data internet tambahan.'
+                    + (slow ? ' (' + slowTxt + ')' : '') + ' Boleh ditukar dalam Tetapan.';
+                document.getElementById('pa-yes').textContent = 'Benarkan';
+            }
+            box.classList.add('show');
+        }
+        function answerPreload(yes) {
+            const box = document.getElementById('preload-ask');
+            box.classList.remove('show');
+            if (box.dataset.sesi) {
+                try { sessionStorage.setItem('jaguh_preload_sesi', yes ? 'ya' : 'tidak'); } catch (e) {}
+            } else {
+                localStorage.setItem('jaguh_preload', yes ? 'true' : 'false');
+                // Pemain baru setuju semasa mod jimat → dikira setuju untuk sesi ini juga (tidak tanya dua kali)
+                if (yes && slowConnInfo()) try { sessionStorage.setItem('jaguh_preload_sesi', 'ya'); } catch (e) {}
+                document.getElementById('preload-toggle').checked = yes;
+            }
+            if (yes) maybePreloadNext();
+        }
+        function preloadVideo(url) {
+            let pv = document.getElementById('preload-video');
+            if (!pv) {
+                pv = document.createElement('video');
+                pv.id = 'preload-video'; pv.muted = true; pv.preload = 'auto';
+                pv.setAttribute('playsinline', ''); pv.setAttribute('aria-hidden', 'true');
+                pv.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px;';
+                document.body.appendChild(pv);
+            }
+            if (pv.dataset.url === url) return;
+            pv.dataset.url = url; pv.src = url; pv.load();
+        }
+        function cancelPreload() {
+            const pv = document.getElementById('preload-video');
+            if (pv) { pv.removeAttribute('src'); pv.dataset.url = ''; pv.load(); }
+        }
+        function initPreloadSetting() {
+            document.getElementById('preload-toggle').checked = localStorage.getItem('jaguh_preload') === 'true';
+        }
+        function togglePreloadSetting() {
+            const on = document.getElementById('preload-toggle').checked;
+            localStorage.setItem('jaguh_preload', on ? 'true' : 'false');
+            try { sessionStorage.removeItem('jaguh_preload_sesi'); } catch (e) {} // mod jimat: tanya semula
+            document.getElementById('preload-ask').classList.remove('show');
+            if (!on) cancelPreload();
+        }
+        /* ===== TAMAT v11.8.0 (muat awal) ===== */
 
         function loadLevel(idx) {
             const data = gameData[idx]; if (!data) return;
@@ -2994,8 +3271,10 @@ jaguhAlert("Link disalin!", "#6c5ce7");}
                 : SOALAN_TEKS;
             document.getElementById('video-source').src = data.vid;
             hideVideoOffline();
+            document.getElementById('preload-ask').classList.remove('show'); // v11.8.0
             video.load();
             if (!navigator.onLine) showVideoOffline(); // v11.7.0 (#34)
+            else startVideoWait(); // v11.8.0 (#34): petunjuk memuatkan
             toggleTab('q');
 
             // Soalan yang sudah dijawab: sorok input (koin hanya untuk jawapan kali pertama)
@@ -3169,7 +3448,7 @@ function checkAnswer() {
             pages.forEach(p => { const el = document.getElementById(p); if(el) el.style.display = 'none'; });
             
             const v = document.getElementById('game-video');
-            if (id !== 'game-page' && v) v.pause();
+            if (id !== 'game-page' && v) { v.pause(); stopVideoWait(); } // v11.8.0: henti kiraan bila keluar
             // Tutup video Koleksi bila keluar halaman (elak bunyi main di belakang)
             if (id !== 'kamus-page') document.querySelectorAll('.kamus-video-panel').forEach(pn => pn.remove());
             
