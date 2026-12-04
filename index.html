@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.1.2
+VERSION: 11.2.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -175,8 +175,27 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
         .nav-arrow:disabled { filter: grayscale(1); cursor: not-allowed; opacity: 0.3; }
     
 /* NOTIFIKASI JAGUH CUSTOM */
+/* v11.2.0: banner peringatan simpan kod */
+#backup-nudge {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    width: min(92vw, 420px); box-sizing: border-box;
+    background: #fff; color: #2A1E5C; border-radius: 20px;
+    padding: 14px 16px; box-shadow: 0 10px 30px rgba(42,30,92,0.25);
+    z-index: 990; display: none; font-size: 14px; line-height: 1.4;
+}
+#backup-nudge.show { display: block; animation: bnUp .3s ease-out; }
+@keyframes bnUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+#backup-nudge .bn-msg { font-weight: 600; margin-bottom: 10px; }
+#backup-nudge .bn-btns { display: flex; gap: 8px; }
+#backup-nudge .bn-btns button { flex: 1; padding: 10px 8px; border-radius: 14px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; }
+#backup-nudge .bn-copy { background: #6c5ce7; color: #fff; }
+#backup-nudge .bn-share { background: #2ed573; color: #fff; }
+#backup-nudge .bn-later { background: #F1EEFA; color: #6c5ce7; }
+#backup-every { padding: 6px 10px; border-radius: 10px; border: 1px solid #DDD6F3; background: #fff; color: #2A1E5C; font-size: 14px; }
+
 #custom-alert {
-    position: fixed; 
+    position: fixed;
     top: 20px; 
     left: 50%; 
     transform: translateX(-50%);
@@ -888,6 +907,14 @@ h1.brand { color: #5B3FD1; }
 <body>
 
     <div id="custom-alert">Mesej Notifikasi</div>
+    <div id="backup-nudge" role="status" aria-live="polite">
+        <div class="bn-msg" id="bn-msg"></div>
+        <div class="bn-btns">
+            <button class="bn-copy" onclick="nudgeCopy()">Salin Kod</button>
+            <button class="bn-share" id="bn-share" onclick="nudgeShare()" style="display:none;">Kongsi</button>
+            <button class="bn-later" onclick="nudgeLater()">Nanti</button>
+        </div>
+    </div>
 
     <!-- 0. SECURITY GATE (PINTU UTAMA) - v10.1.0: Pilihan A, gelap penuh -->
     <div id="security-page" class="container access" style="display: none;">
@@ -1196,6 +1223,16 @@ h1.brand { color: #5B3FD1; }
                     <button class="v11-purple" onclick="copyBackup()">Salin kod</button>
                     <button class="v11-white" onclick="restoreBackup()">Pulihkan</button>
                 </div>
+                <label class="s-row" style="padding:8px 0 0;">
+                    <span class="s-row-txt">Peringatan simpan kod</span>
+                    <select id="backup-every" onchange="setBackupEvery(this.value)" aria-label="Kekerapan peringatan simpan kod">
+                        <option value="10">Setiap 10 soalan</option>
+                        <option value="20">Setiap 20 soalan</option>
+                        <option value="30">Setiap 30 soalan</option>
+                        <option value="50">Setiap 50 soalan</option>
+                        <option value="0">Tutup</option>
+                    </select>
+                </label>
             </div>
 
             <span class="v11-label">LATIHAN BERCETAK</span>
@@ -1215,7 +1252,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.1.2</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.2.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -1880,7 +1917,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             { id: 'restoran', name: 'Restoran' },
             { id: 'hospital', name: 'Hospital' },
             { id: 'kampung',  name: 'Kampung' },
-            { id: 'sekitar',   name: 'Persekiataran' },
+            { id: 'sekitar',   name: 'Sekitar Kita' },
             { id: 'istana',    name: 'Istana' }
         ];
         const PUZZLE_SIZE = 50; // 10 lajur × 5 baris
@@ -2003,24 +2040,85 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
 
         // Kod simpanan: semua data jaguh_* kecuali akses, PIN & soalan keselamatan
-        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max'];
-        function copyBackup() {
+        // jaguh_backup_at = bilangan soalan siap semasa kod terakhir disalin/dikongsi (kekal pada peranti, tidak masuk kod)
+        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max', 'jaguh_backup_at'];
+        function makeBackupCode() {
             updatePlayTime();
             const data = {};
             for (let i = 0; i < localStorage.length; i++) {
                 const k = localStorage.key(i);
                 if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) data[k] = localStorage.getItem(k);
             }
-            const code = 'JKK1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+            return 'JKK1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        }
+        function copyBackup() {
+            const code = makeBackupCode();
             const box = document.getElementById('backup-code');
             box.value = code;
             box.select();
-            const done = () => jaguhAlert("Kod disalin! Simpan di WhatsApp atau e-mel anda.", "#2ed573");
+            const done = () => { markBackedUp(); jaguhAlert("Kod disalin! Simpan di WhatsApp atau e-mel anda.", "#2ed573"); };
             if (navigator.clipboard) navigator.clipboard.writeText(code).then(done).catch(() => jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7"));
             else jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
         }
+
+        /* ===== v11.2.0: Peringatan simpan kod ===== */
+        const backupEvery = () => { const v = localStorage.getItem('jaguh_backup_every'); return v === null ? 20 : (parseInt(v) || 0); };
+        const backupAt = () => parseInt(localStorage.getItem('jaguh_backup_at')) || 0;
+        function markBackedUp() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
+        function setBackupEvery(v) {
+            localStorage.setItem('jaguh_backup_every', v);
+            if (v === '0') hideBackupNudge();
+            jaguhAlert(v === '0' ? "Peringatan simpan kod ditutup." : `Peringatan setiap ${v} soalan.`, "#6c5ce7");
+        }
+        function syncBackupSetting() { const s = document.getElementById('backup-every'); if (s) s.value = String(backupEvery()); }
+        // Dipanggil selepas jawapan betul. placeDone = gambar satu tempat baru siap.
+        function checkBackupNudge(placeDone) {
+            const every = backupEvery();
+            if (!every) return;
+            if (backupAt() > solved.size) localStorage.setItem('jaguh_backup_at', solved.size); // selepas reset
+            const since = solved.size - backupAt();
+            if (since <= 0) return;
+            if (!placeDone && since < every) return;
+            const msg = placeDone
+                ? "Gambar siap! Simpan kod kemajuan sekarang supaya tak hilang."
+                : `Hebat! Dah ${since} soalan sejak simpanan terakhir. Simpan kod kemajuan supaya tak hilang.`;
+            setTimeout(() => showBackupNudge(msg), placeDone ? 3200 : 2400); // tunggu animasi & mesej BETUL habis
+        }
+        function showBackupNudge(msg) {
+            document.getElementById('bn-msg').textContent = msg;
+            document.getElementById('bn-share').style.display = navigator.share ? '' : 'none';
+            document.getElementById('backup-nudge').classList.add('show');
+        }
+        function hideBackupNudge() { const n = document.getElementById('backup-nudge'); if (n) n.classList.remove('show'); }
+        function nudgeCopy() {
+            const code = makeBackupCode();
+            const ok = () => { markBackedUp(); jaguhAlert("Kod disalin! Tampal di WhatsApp atau e-mel anda.", "#2ed573"); };
+            const manual = () => { hideBackupNudge(); openSettingsBackup(code); };
+            if (navigator.clipboard) navigator.clipboard.writeText(code).then(ok).catch(manual);
+            else manual();
+        }
+        function nudgeShare() {
+            const code = makeBackupCode();
+            const name = localStorage.getItem('jaguh_name') || 'Jaguh';
+            navigator.share({ title: 'Kod Simpanan Jaguh Kosa Kata', text: `Kod simpanan Jaguh Kosa Kata (${name}):\n${code}` })
+                .then(() => { markBackedUp(); jaguhAlert("Kod dikongsi!", "#2ed573"); })
+                .catch(() => {}); // pemain batalkan: banner kekal
+        }
+        // "Nanti": ingatkan semula selepas bilangan soalan yang sama
+        function nudgeLater() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
+        // Jika salin automatik gagal: buka Tetapan dengan kod terpapar
+        function openSettingsBackup(code) {
+            if (typeof openSettings === 'function') openSettings();
+            const box = document.getElementById('backup-code');
+            box.value = code; box.focus(); box.select();
+            jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
+        }
+        /* ===== TAMAT v11.2.0 ===== */
+
         function restoreBackup() {
-            const code = document.getElementById('backup-code').value.trim();
+            const raw = document.getElementById('backup-code').value;
+            const found = raw.match(/JKK1:[A-Za-z0-9+/=]+/); // terima juga mesej WhatsApp penuh
+            const code = found ? found[0] : raw.trim();
             if (!code.startsWith('JKK1:')) return jaguhAlert("Kod simpanan tidak sah. Sila tampal kod penuh.");
             let data;
             try { data = JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); }
@@ -2029,6 +2127,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             if (!confirm(`Pulihkan kemajuan "${data.jaguh_name}"? Data permainan sekarang akan diganti.`)) return;
             Object.keys(localStorage).filter(k => k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)).forEach(k => localStorage.removeItem(k));
             Object.entries(data).forEach(([k, v]) => { if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) localStorage.setItem(k, v); });
+            // Baru pulih dari kod = sudah ada backup, jangan terus ingatkan
+            try { localStorage.setItem('jaguh_backup_at', JSON.parse(data.jaguh_solved || '[]').length); } catch (e) {}
             window.location.reload();
         }
         // Minta pelayar simpan data secara kekal (kurangkan risiko dipadam automatik)
@@ -2616,9 +2716,11 @@ function checkAnswer() {
         localStorage.setItem('jaguh_streak', isStreakBonus ? 0 : noHintStreak);
         localStorage.setItem('jaguh_score', score);
         // v11.0.0: tandakan soalan ini siap (kepingan puzzle terbuka)
+        const wasSolved = solved.has(wkey(data));
         solved.add(wkey(data));
         saveSolved();
         const pidNow = placeOf(data);
+        if (!wasSolved) checkBackupNudge(placeComplete(pidNow)); // v11.2.0
         if (placeComplete(pidNow)) {
             setTimeout(() => {
                 jaguhAlert(`GAMBAR ${getPlace(pidNow).name.toUpperCase()} SIAP! <img src="Images/Icons/trofi.png" class="ico" alt="">`, "#f1c40f");
@@ -2924,6 +3026,7 @@ function toggleMeaning(el) {
             // Kalau baru jawab betul & timer 2 saat masih jalan, tangguh dulu (elak video main di belakang Tetapan)
             if (settingsFromGame && nextLevelTimer) { cancelNextLevel(); pendingAdvance = true; }
             showPage('settings-page');
+            syncBackupSetting();
         }
         function closeSettings() {
             if (settingsFromGame) {
