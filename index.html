@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.3.0
+VERSION: 11.4.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -193,6 +193,24 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 #backup-nudge .bn-share { background: #2ed573; color: #fff; }
 #backup-nudge .bn-later { background: #F1EEFA; color: #6c5ce7; }
 #backup-every { padding: 6px 10px; border-radius: 10px; border: 1px solid #DDD6F3; background: #fff; color: #2A1E5C; font-size: 14px; }
+
+/* v11.4.0: manual simpan kemajuan */
+#backup-help { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(42,30,92,0.6); backdrop-filter: blur(6px); overflow-y: auto; padding: 16px; box-sizing: border-box; }
+#backup-help.show { display: block; }
+#backup-help .bh-box { background: #FFF9EE; max-width: 440px; margin: 0 auto; border-radius: 24px; padding: 18px 16px 20px; color: #2A1E5C; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+#backup-help .bh-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+#backup-help .bh-top h2 { flex: 1; font-size: 19px; margin: 0; }
+#backup-help .bh-x { width: 36px; height: 36px; border-radius: 50%; border: none; background: #F4EEFF; color: #5B3FD1; font-size: 18px; font-weight: 700; cursor: pointer; }
+#backup-help .bh-hi { font-size: 14px; color: #6B5FA0; margin: 0 0 12px; }
+#backup-help .bh-card { background: #fff; border: 2px solid #F2E6CC; border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; }
+#backup-help .bh-card h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 6px; }
+#backup-help .bh-card h3 img { width: 22px; height: 22px; object-fit: contain; }
+#backup-help .bh-card p, #backup-help .bh-card li { font-size: 14px; line-height: 1.5; margin: 0; }
+#backup-help .bh-card ol, #backup-help .bh-card ul { margin: 4px 0 0; padding-left: 20px; }
+#backup-help .bh-card li { margin-bottom: 4px; }
+#backup-help .bh-tag { display: inline-block; background: #F4EEFF; color: #5B3FD1; border-radius: 8px; padding: 0 6px; font-weight: 600; }
+#backup-help .bh-q { font-weight: 600; margin-top: 8px !important; }
+.bh-link { background: none; border: none; color: #5B3FD1; font-weight: 600; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 2px 0; text-align: left; }
 
 #custom-alert {
     position: fixed;
@@ -906,6 +924,72 @@ h1.brand { color: #5B3FD1; }
 </head>
 <body>
 
+    <!-- v11.4.0: Manual simpan & pulih kemajuan -->
+    <div id="backup-help" onclick="if(event.target===this)closeBackupHelp()">
+        <div class="bh-box" role="dialog" aria-label="Cara simpan dan pulih kemajuan">
+            <div class="bh-top">
+                <h2>Cara Simpan &amp; Pulih Kemajuan</h2>
+                <button class="bh-x" onclick="closeBackupHelp()" aria-label="Tutup">✕</button>
+            </div>
+            <p class="bh-hi">Panduan untuk Tuan/Puan dan Jaguh.</p>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/sheild.png" alt="">Kenapa perlu simpan?</h3>
+                <p>Kemajuan Jaguh (koin, bintang dan soalan yang siap) disimpan dalam telefon ini sahaja. Ia boleh hilang jika:</p>
+                <ul>
+                    <li>data pelayar (browser) dikosongkan,</li>
+                    <li>Tuan/Puan tukar telefon, atau</li>
+                    <li>game dimain dalam mod incognito / peribadi.</li>
+                </ul>
+                <p style="margin-top:6px;">Dengan fail simpanan, kemajuan boleh dipulihkan bila-bila masa.</p>
+            </div>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/bell.png" alt="">Bila perlu simpan?</h3>
+                <p>Game akan mengingatkan Jaguh setiap <b>20 soalan</b> dan setiap kali <b>satu gambar siap</b>. Kekerapan boleh ditukar dalam <span class="bh-tag">Tetapan → Peringatan simpan kod</span>.</p>
+            </div>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/file-text.png" alt="">Cara simpan</h3>
+                <p><b>Cara paling mudah (telefon):</b></p>
+                <ol>
+                    <li>Tekan <span class="bh-tag">Kongsi</span>.</li>
+                    <li>Pilih <b>WhatsApp</b>.</li>
+                    <li>Hantar ke chat sendiri, contohnya <b>"Mesej kepada diri sendiri"</b>, atau kepada Tuan/Puan.</li>
+                </ol>
+                <p style="margin-top:6px;"><b>Atau:</b> tekan <span class="bh-tag">Simpan Fail</span>. Fail masuk ke folder <b>Downloads</b> (Android / komputer) atau app <b>Files</b> (iPhone).</p>
+                <p style="margin-top:6px;">Contoh nama fail: <b>Jaguh-Aisyah-35soalan-2026-12-04.txt</b> (nama, bilangan soalan dan tarikh).</p>
+            </div>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/magic.png" alt="">Cara pulih</h3>
+                <ol>
+                    <li>Jika fail ada di WhatsApp, muat turun fail itu dahulu.</li>
+                    <li>Buka game, pergi ke <span class="bh-tag">Tetapan</span>.</li>
+                    <li>Tekan <span class="bh-tag">Pilih Fail</span> dan pilih fail simpanan.</li>
+                    <li>Tekan <b>OK</b>. Game akan dimuat semula dengan kemajuan Jaguh.</li>
+                </ol>
+            </div>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/bulb.png" alt="">Tips penting</h3>
+                <ul>
+                    <li>Pilih fail yang <b>bilangan soalannya paling tinggi</b> atau tarikhnya paling baru.</li>
+                    <li>Bila pulih, kemajuan yang ada sekarang di telefon ini akan <b>diganti</b>.</li>
+                    <li>Simpan juga beberapa fail lama. Tak perlu padam.</li>
+                    <li>Satu fail untuk seorang pemain. Jika ada beberapa anak, nama pada fail membantu membezakannya.</li>
+                </ul>
+            </div>
+            <div class="bh-card">
+                <h3><img src="Images/Icons/key.png" alt="">Soalan lazim</h3>
+                <p class="bh-q">Butang Kongsi tak keluar?</p>
+                <p>Sesetengah peranti (biasanya komputer) tidak menyokongnya. Guna <span class="bh-tag">Simpan Fail</span>.</p>
+                <p class="bh-q">Tak jumpa fail di iPhone?</p>
+                <p>Buka app <b>Files</b> → <b>Browse</b> → <b>Downloads</b>.</p>
+                <p class="bh-q">Keluar mesej "bukan fail simpanan Jaguh"?</p>
+                <p>Pastikan fail yang dipilih bermula dengan nama <b>Jaguh-</b> dan berakhir dengan <b>.txt</b>.</p>
+                <p class="bh-q">Boleh guna kod teks?</p>
+                <p>Boleh. Tekan <span class="bh-tag">Salin kod</span> dan simpan teks itu. Untuk pulih, tampal di kotak kod dan tekan <span class="bh-tag">Pulihkan</span>.</p>
+            </div>
+            <button class="v11-purple" style="width:100%;" onclick="closeBackupHelp()">Faham!</button>
+        </div>
+    </div>
+
     <div id="custom-alert">Mesej Notifikasi</div>
     <div id="backup-nudge" role="status" aria-live="polite">
         <div class="bn-msg" id="bn-msg"></div>
@@ -1224,6 +1308,7 @@ h1.brand { color: #5B3FD1; }
                 </div>
                 <button class="v11-white" id="s-share-file" onclick="shareBackupFile()" style="display:none;">Kongsi Fail (WhatsApp)</button>
                 <input type="file" id="backup-file" style="display:none;" onchange="restoreFromFile(this)">
+                <button class="bh-link" onclick="openBackupHelp()">❓ Cara simpan &amp; pulih kemajuan</button>
                 <span class="v11-sub" style="font-size:12px;">Atau guna kod teks:</span>
                 <textarea id="backup-code" rows="3" placeholder="Tampal kod simpanan di sini..." aria-label="Kod simpanan"></textarea>
                 <div class="s-print-grid">
@@ -1259,7 +1344,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.3.0</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.4.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2145,6 +2230,8 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
         // "Nanti": ingatkan semula selepas bilangan soalan yang sama
         function nudgeLater() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
+        function openBackupHelp() { const h = document.getElementById('backup-help'); h.classList.add('show'); h.scrollTop = 0; }
+        function closeBackupHelp() { document.getElementById('backup-help').classList.remove('show'); }
         /* ===== TAMAT v11.2.0 ===== */
 
         function restoreBackup() {
