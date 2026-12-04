@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.5.2
+VERSION: 11.6.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -924,6 +924,11 @@ h1.brand { color: #5B3FD1; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gallery-item { background: #fff; border: 2px solid #F2E6CC; border-radius: 14px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
 .gallery-item .pz-frame { border-radius: 8px; }
+.code-msg { display: none; margin: 6px 2px 8px; padding: 8px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.code-msg.show { display: block; }
+.code-msg.ok { background: #E6FAF3; color: #0E7C5B; }
+.code-msg.info { background: #F4EEFF; color: #5B3FD1; }
+.code-msg.err { background: #FFECEC; color: #C0392B; }
 .v11 #backup-code { width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; resize: vertical; word-break: break-all; outline: none; }
 
 .access-link { background: none; border: none; text-align: center; font-size: 14px; font-weight: 600; color: #5B3FD1; padding: 10px 0; cursor: pointer; text-decoration: underline; font-family: 'Fredoka', sans-serif; }
@@ -993,7 +998,7 @@ h1.brand { color: #5B3FD1; }
                 <p class="bh-q">Keluar mesej "bukan fail simpanan Jaguh"?</p>
                 <p>Pastikan fail yang dipilih bermula dengan nama <b>Jaguh-</b> dan berakhir dengan <b>.txt</b>.</p>
                 <p class="bh-q">Boleh guna kod teks?</p>
-                <p>Boleh. Tekan <span class="bh-tag">Salin kod</span> dan simpan teks itu. Untuk pulih, tampal di kotak kod dan tekan <span class="bh-tag">Pulihkan</span>.</p>
+                <p>Boleh. Tekan <span class="bh-tag">Dapatkan kod</span>, kemudian <span class="bh-tag">Salin kod</span> dan simpan teks itu. Untuk pulih, tampal di kotak kod dan tekan <span class="bh-tag">Pulihkan</span>.</p>
             </div>
             <button class="v11-purple" style="width:100%;" onclick="closeBackupHelp()">Faham!</button>
         </div>
@@ -1320,9 +1325,10 @@ h1.brand { color: #5B3FD1; }
                 <input type="file" id="backup-file" style="display:none;" onchange="restoreFromFile(this)">
                 <button class="bh-link" onclick="openBackupHelp()">❓ Cara simpan &amp; pulih kemajuan</button>
                 <span class="v11-sub" style="font-size:12px;">Atau guna kod teks:</span>
-                <textarea id="backup-code" rows="3" placeholder="Tampal kod simpanan di sini..." aria-label="Kod simpanan"></textarea>
+                <textarea id="backup-code" rows="3" placeholder="Tampal kod simpanan di sini..." aria-label="Kod simpanan" oninput="syncCodeBtn()"></textarea>
+                <div class="code-msg" id="backup-code-msg" role="status" aria-live="polite"></div>
                 <div class="s-print-grid">
-                    <button class="v11-purple" onclick="copyBackup()">Salin kod</button>
+                    <button class="v11-purple" id="btn-code" onclick="codeBtnAction()">Dapatkan kod</button>
                     <button class="v11-white" onclick="restoreBackup()">Pulihkan</button>
                 </div>
                 <label class="s-row" style="padding:8px 0 0;">
@@ -1354,7 +1360,7 @@ h1.brand { color: #5B3FD1; }
                 <b style="font-size:15px; font-weight:600;">Jaguh Kosa Kata</b>
                 <p class="s-about">Aplikasi pembelajaran Bahasa Melayu interaktif dari Pixel Dove Studio.</p>
             </div>
-            <div class="s-version">Versi <span id="v-auto">11.5.2</span> · Pixel Dove Studio</div>
+            <div class="s-version">Versi <span id="v-auto">11.6.0</span> · Pixel Dove Studio</div>
         </div>
     </div>
 
@@ -2153,15 +2159,46 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             }
             return 'JKK1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
         }
-        function copyBackup() {
-            const code = makeBackupCode();
-            const box = document.getElementById('backup-code');
-            box.value = code;
-            box.select();
-            const done = () => { markBackedUp(); jaguhAlert("Kod disalin! Simpan di WhatsApp atau e-mel anda.", "#2ed573"); };
-            if (navigator.clipboard) navigator.clipboard.writeText(code).then(done).catch(() => jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7"));
-            else jaguhAlert("Kod dipaparkan. Sila salin secara manual.", "#6c5ce7");
+        /* ===== v11.6.0: Kod teks — "Dapatkan kod" dulu, kemudian "Salin kod" =====
+           Mesej dipaparkan di bawah kotak kod (bukan notifikasi hijau yang cepat hilang). */
+        let generatedCode = '';
+        function codeMsg(text, type) {
+            const m = document.getElementById('backup-code-msg');
+            if (!m) return;
+            m.textContent = text || '';
+            m.className = 'code-msg' + (text ? ' show ' + type : '');
         }
+        function codeIsReady() {
+            const box = document.getElementById('backup-code');
+            return !!generatedCode && box && box.value === generatedCode;
+        }
+        function syncCodeBtn() {
+            const b = document.getElementById('btn-code');
+            if (b) b.textContent = codeIsReady() ? 'Salin kod' : 'Dapatkan kod';
+            if (!codeIsReady() && generatedCode) { generatedCode = ''; codeMsg(''); } // pemain ubah/tampal kod lain
+        }
+        function resetCodeBox() { // dipanggil setiap kali Tetapan dibuka supaya kod lama tidak tersalin
+            const box = document.getElementById('backup-code');
+            if (box) box.value = '';
+            generatedCode = ''; codeMsg(''); syncCodeBtn();
+        }
+        function codeBtnAction() { codeIsReady() ? copyBackup() : getBackupCode(); }
+        function getBackupCode() {
+            generatedCode = makeBackupCode();
+            document.getElementById('backup-code').value = generatedCode;
+            syncCodeBtn();
+            codeMsg('Kod dah sedia. Tekan "Salin kod" untuk menyalinnya.', 'info');
+        }
+        function copyBackup() {
+            const box = document.getElementById('backup-code');
+            const code = box.value;
+            box.select();
+            const manual = () => codeMsg('Kod dah dipilih. Tekan lama pada kotak kod dan pilih "Salin" (Copy), kemudian simpan di WhatsApp atau e-mel anda.', 'info');
+            const done = () => { markBackedUp(); codeMsg('✅ Kod disalin! Tampal dan simpan di WhatsApp atau e-mel anda.', 'ok'); };
+            if (navigator.clipboard) navigator.clipboard.writeText(code).then(done).catch(manual);
+            else manual();
+        }
+        /* ===== TAMAT v11.6.0 (kod teks) ===== */
 
         /* ===== v11.5.1: Mod ujian admin =====
            Buka game dengan ?ujian=3 → had amaran ! dan peringatan simpan jadi 3 soalan.
@@ -2228,6 +2265,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         }
         function syncBackupSetting() {
             const s = document.getElementById('backup-every'); if (s) s.value = String(backupEvery());
+            resetCodeBox(); // v11.6.0
             const b = document.getElementById('s-share-file'); if (b) b.style.display = canShareFile() ? '' : 'none';
         }
         // Dipanggil selepas jawapan betul. placeDone = gambar satu tempat baru siap.
@@ -2318,13 +2356,13 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             const f = input.files && input.files[0];
             input.value = '';
             if (!f) return;
-            if (f.size > 1000000) return jaguhAlert("Fail ini bukan fail simpanan Jaguh.");
+            if (f.size > 1000000) return codeMsg("Fail ini bukan fail simpanan Jaguh.", 'err');
             f.text().then(t => {
                 const m = t.match(/JKK1:[A-Za-z0-9+/=]+/);
-                if (!m) return jaguhAlert("Fail ini bukan fail simpanan Jaguh.");
+                if (!m) return codeMsg("Fail ini bukan fail simpanan Jaguh. Pilih fail yang bermula dengan Jaguh- dan berakhir dengan .txt.", 'err');
                 document.getElementById('backup-code').value = m[0];
                 restoreBackup();
-            }).catch(() => jaguhAlert("Fail tidak dapat dibaca."));
+            }).catch(() => codeMsg("Fail tidak dapat dibaca. Cuba pilih fail sekali lagi.", 'err'));
         }
         // "Nanti": ingatkan semula selepas bilangan soalan yang sama
         function nudgeLater() { localStorage.setItem('jaguh_backup_at', solved.size); hideBackupNudge(); }
@@ -2332,15 +2370,60 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         function closeBackupHelp() { document.getElementById('backup-help').classList.remove('show'); }
         /* ===== TAMAT v11.2.0 ===== */
 
+        /* ===== v11.6.0: Semakan data semasa pulih =====
+           Hanya data yang dikenali diterima, dan setiap satu diperiksa bentuknya.
+           Data lain diabaikan. Jika data yang dikenali rosak, seluruh kod ditolak.
+           PENTING: jika tambah data jaguh_* baharu yang perlu disimpan, tambah juga peraturannya di sini. */
+        const isStr = (v, max) => typeof v === 'string' && v.length <= max;
+        const isInt = v => typeof v === 'string' && /^\d{1,9}$/.test(v);
+        const jsonOk = (v, test) => { if (!isStr(v, 200000)) return false; try { return test(JSON.parse(v)); } catch (e) { return false; } };
+        const isKeyList = (a, max) => Array.isArray(a) && a.length <= max && a.every(x => (typeof x === 'string' && x.length <= 80) || Number.isInteger(x));
+        const BACKUP_RULES = {
+            jaguh_name: v => isStr(v, 40) && v.trim().length > 0,
+            jaguh_avatar: v => isStr(v, 30),
+            jaguh_score: isInt, jaguh_stars: isInt, jaguh_streak: isInt,
+            jaguh_attempts: isInt, jaguh_correct: isInt, jaguh_time_sec: isInt, jaguh_daily_streak: isInt,
+            jaguh_backup_every: v => ['0', '10', '20', '30', '50'].includes(v),
+            jaguh_muted: v => v === 'true' || v === 'false',
+            jaguh_place: v => isStr(v, 40),
+            jaguh_daily_last: v => isStr(v, 20),
+            jaguh_daily_days: v => jsonOk(v, a => Array.isArray(a) && a.length <= 100 && a.every(x => isStr(x, 20))),
+            jaguh_solved: v => jsonOk(v, a => isKeyList(a, 5000)),
+            jaguh_bought_hints: v => jsonOk(v, a => isKeyList(a, 5000)),
+            jaguh_struggles: v => jsonOk(v, o => o && typeof o === 'object' && !Array.isArray(o)
+                && Object.keys(o).length <= 5000
+                && Object.entries(o).every(([k, n]) => k.length <= 80 && Number.isInteger(n) && n >= 0 && n < 1e7)),
+            jaguh_reward_msg: v => isStr(v, 300),
+            jaguh_msg_from: v => isStr(v, 60),
+            jaguh_msg_type: v => isStr(v, 20)
+        };
+        // Pulangkan data bersih, atau null jika kod tidak sah
+        function cleanBackupData(data) {
+            if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+            if (!BACKUP_RULES.jaguh_name(data.jaguh_name)) return null;
+            const clean = {};
+            for (const [k, v] of Object.entries(data)) {
+                const rule = Object.prototype.hasOwnProperty.call(BACKUP_RULES, k) ? BACKUP_RULES[k] : null;
+                if (!rule) continue;          // data tidak dikenali: abaikan
+                if (!rule(v)) return null;    // data dikenali tetapi rosak: tolak
+                clean[k] = v;
+            }
+            return clean;
+        }
+        /* ===== TAMAT v11.6.0 (semakan) ===== */
+
         function restoreBackup() {
             const raw = document.getElementById('backup-code').value;
+            if (raw.length > 500000) return codeMsg("Kod terlalu panjang. Ini bukan kod simpanan Jaguh.", 'err');
             const found = raw.match(/JKK1:[A-Za-z0-9+/=]+/); // terima juga mesej WhatsApp penuh
             const code = found ? found[0] : raw.trim();
-            if (!code.startsWith('JKK1:')) return jaguhAlert("Kod simpanan tidak sah. Sila tampal kod penuh.");
+            if (!code) return codeMsg("Tampal kod simpanan dalam kotak di atas dahulu, kemudian tekan Pulihkan.", 'err');
+            if (!code.startsWith('JKK1:')) return codeMsg("Kod simpanan tidak sah. Pastikan kod bermula dengan JKK1: dan disalin sepenuhnya.", 'err');
             let data;
             try { data = JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); }
-            catch (e) { return jaguhAlert("Kod simpanan rosak atau tidak lengkap."); }
-            if (!data || typeof data !== 'object' || !data.jaguh_name) return jaguhAlert("Kod simpanan tidak sah.");
+            catch (e) { return codeMsg("Kod simpanan rosak atau tidak lengkap. Cuba salin semula kod penuh.", 'err'); }
+            data = cleanBackupData(data);
+            if (!data) return codeMsg("Kod simpanan rosak atau telah diubah. Sila guna fail atau kod simpanan yang asal.", 'err');
             if (!confirm(`Pulihkan kemajuan "${data.jaguh_name}"? Data permainan sekarang akan diganti.`)) return;
             Object.keys(localStorage).filter(k => k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)).forEach(k => localStorage.removeItem(k));
             Object.entries(data).forEach(([k, v]) => { if (k.startsWith('jaguh_') && !BACKUP_SKIP.includes(k)) localStorage.setItem(k, v); });
