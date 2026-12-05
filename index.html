@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.8.2
+VERSION: 11.8.3
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -765,8 +765,8 @@ h1.brand { color: #5B3FD1; }
 .v11 .hint-item { background: #F4EEFF; border: none; border-radius: 10px; color: #5B3FD1; font-size: 12px; padding: 9px 2px; }
 .v11 .hint-item:hover { background: #E8DFFF; color: #5B3FD1; }
 .v11 .hint-item.active { background: #5B3FD1; color: #fff; transform: none; }
-.v11 .meaning-panel .meaning-word { color: #5B3FD1; font-weight: 800; font-size: 15px; margin-bottom: 4px; }
-.v11 .meaning-panel { background: #F4EEFF; color: #2A1E5C; border-left: none; border-radius: 14px; box-shadow: none; padding: 12px 14px; margin: 2px 0 6px; }
+.v11 .meaning-panel .meaning-word { color: #5B3FD1; font-weight: 800; }
+.v11 .meaning-panel { background: #F4EEFF; color: #2A1E5C; border-left: none; border-radius: 14px; box-shadow: none; padding: 8px 12px; margin: 2px 0 4px; }
 
 /* ---- PETA LEVEL ---- */
 .v11 #map-area { max-height: none; overflow: visible; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -3647,13 +3647,13 @@ function toggleMeaning(el) {
     // 4. Buat panel klu baru (KITA BUANG PERKATAAN MAKSUD KAT SINI)
     const panel = document.createElement('div');
     panel.className = 'meaning-panel';
-    const w = document.createElement('div');
+    const w = document.createElement('span');
     w.className = 'meaning-word';
     w.textContent = el.getAttribute('data-word') || '';
-    const m = document.createElement('div');
+    const m = document.createElement('span');
     m.className = 'meaning-text';
     m.textContent = el.getAttribute('data-maksud');
-    panel.append(w, m); // Kata kerja penuh (ungu pekat) di atas, maksud di bawah
+    panel.append(w, ' · ', m); // Satu baris: kata kerja penuh (ungu pekat) · maksud
 
     // 5. LOGIK GRID: Cari butang terakhir dalam row yang sama
     const itemsArray = Array.from(allItems);
