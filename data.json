@@ -1663,5 +1663,446 @@
     "example": "Ayah ______ kepingan daging ayam pada lidi untuk dijadikan sate.",
     "h1": "Memasukkan lidi atau benda tajam menembusi sesuatu",
     "h2": "Situasi lain: Di kelas, cikgu memasukkan pin menembusi kertas untuk melekatkannya pada papan."
+  },
+  {
+    "word": "mengerang",
+    "tempat": "hospital",
+    "root": "erang",
+    "vid": "https://video.pixeldovestudio.com/Mengerang.mp4",
+    "example": "Pak cik ______ kesakitan sambil memegang perutnya di atas katil hospital.",
+    "h1": "Mengeluarkan bunyi rendah dan panjang kerana menahan sakit",
+    "h2": "Situasi lain: Selepas jatuh dari basikal, abang berbaring sambil mengeluh panjang kerana lututnya sakit."
+  },
+  {
+    "word": "terbatuk-batuk",
+    "tempat": "hospital",
+    "root": "batuk",
+    "vid": "https://video.pixeldovestudio.com/Terbatuk-batuk.mp4",
+    "example": "Adik ______ di ruang menunggu sambil menutup mulut dengan tangan.",
+    "h1": "Batuk berulang kali tanpa dapat ditahan",
+    "h2": "Situasi lain: Asap dari unggun api masuk ke hidung kakak, lalu dia tidak berhenti berbunyi uhuk-uhuk."
+  },
+  {
+    "word": "menelan",
+    "tempat": "hospital",
+    "root": "telan",
+    "vid": "https://video.pixeldovestudio.com/Menelan.mp4",
+    "example": "Kakak ______ ubat biji dengan segelas air di atas katil hospital.",
+    "h1": "Memasukkan makanan, air atau ubat dari mulut ke dalam kerongkong",
+    "h2": "Situasi lain: Adik mengunyah nasi perlahan-lahan sebelum memasukkannya ke dalam kerongkong."
+  },
+  {
+    "word": "berpaut",
+    "tempat": "hospital",
+    "root": "paut",
+    "vid": "https://video.pixeldovestudio.com/Berpaut.mp4",
+    "example": "Atok ______ pada palang besi di dinding supaya tidak jatuh.",
+    "h1": "Memegang sesuatu dengan kuat supaya tidak jatuh",
+    "h2": "Situasi lain: Ketika bas bergerak laju, adik memegang erat tiang besi supaya tidak terjatuh."
+  },
+  {
+    "word": "terhencot-hencot",
+    "tempat": "hospital",
+    "root": "hencot",
+    "vid": "https://video.pixeldovestudio.com/Terhencot-hencot.mp4",
+    "example": "Abang berjalan ______ ke bilik rawatan kerana sebelah kakinya cedera.",
+    "h1": "Berjalan tidak seimbang kerana sebelah kaki sakit",
+    "h2": "Situasi lain: Selepas terseliuh di padang bola, pemain itu berjalan pincang ke tepi padang."
+  },
+  {
+    "word": "menuam",
+    "tempat": "hospital",
+    "root": "tuam",
+    "vid": "https://video.pixeldovestudio.com/Menuam.mp4",
+    "example": "Ibu ______ perut adik dengan tuala suam supaya sakitnya berkurang.",
+    "h1": "Melekapkan tuala atau kain suam pada bahagian badan yang sakit",
+    "h2": "Situasi lain: Nenek meletakkan botol berisi air panas pada lututnya yang sakit."
+  },
+  {
+    "word": "mengiring",
+    "tempat": "hospital",
+    "root": "iring",
+    "vid": "https://video.pixeldovestudio.com/Mengiring.mp4",
+    "example": "Pesakit itu tidur ______ ke kanan sambil memeluk bantal kecil.",
+    "h1": "Berbaring dengan badan menghadap ke sisi kiri atau kanan",
+    "h2": "Situasi lain: Adik berbaring menghadap dinding di atas tilam sambil mendengar cerita ibu."
+  },
+  {
+    "word": "menekap",
+    "tempat": "hospital",
+    "root": "tekap",
+    "vid": "https://video.pixeldovestudio.com/Menekap.mp4",
+    "example": "Jururawat ______ kain basah pada dahi adik yang sedang demam.",
+    "h1": "Menekan sesuatu yang rata, seperti kain basah, rapat pada bahagian badan",
+    "h2": "Situasi lain: Doktor menekan kapas putih rapat pada lengan selepas mengambil darah."
+  },
+  {
+    "word": "menghembus",
+    "tempat": "hospital",
+    "root": "hembus",
+    "vid": "https://video.pixeldovestudio.com/Menghembus.mp4",
+    "example": "Adik ______ nafas panjang dari mulutnya sambil duduk di atas katil.",
+    "h1": "Mengeluarkan nafas dari mulut dengan kuat atau panjang",
+    "h2": "Situasi lain: Selepas berlari, abang meniupkan udara keluar dari mulutnya dengan kuat."
+  },
+  {
+    "word": "menggeletar",
+    "tempat": "hospital",
+    "root": "geletar",
+    "vid": "https://video.pixeldovestudio.com/Menggeletar.mp4",
+    "example": "Badan adik ______ kerana kesejukan di bawah selimut nipis di wad.",
+    "h1": "Bergetar atau bergerak-gerak sedikit tanpa dapat dikawal, biasanya kerana lemah, sejuk atau takut",
+    "h2": "Situasi lain: Tangan kakak bergetar-getar ketika dia berdiri di atas pentas buat kali pertama."
+  },
+  {
+    "word": "memejamkan",
+    "tempat": "hospital",
+    "root": "pejam",
+    "vid": "https://video.pixeldovestudio.com/Memejamkan.mp4",
+    "example": "Adik ______ mata kerana takut ketika jururawat mengambil darah di lengannya.",
+    "h1": "Menutup mata rapat-rapat",
+    "h2": "Situasi lain: Sebelum tidur, adik menutup kedua-dua matanya rapat-rapat sambil berdoa."
+  },
+  {
+    "word": "terhinjut-hinjut",
+    "tempat": "hospital",
+    "root": "hinjut",
+    "vid": "https://video.pixeldovestudio.com/Terhinjut-hinjut.mp4",
+    "example": "Adik berjalan ______ dengan sebelah kaki kanan ke bilik doktor.",
+    "h1": "Berjalan dengan melompat-lompat menggunakan sebelah kaki",
+    "h2": "Situasi lain: Ketika bermain ting-ting, kakak melompat-lompat dengan sebelah kaki di atas petak."
+  },
+  {
+    "word": "bertopang",
+    "tempat": "hospital",
+    "root": "topang",
+    "vid": "https://video.pixeldovestudio.com/Bertopang.mp4",
+    "example": "Abang berjalan ______ pada tongkat ketiak di sepanjang koridor hospital.",
+    "h1": "Berjalan atau berdiri dengan bersandar pada tongkat ketiak atau sesuatu sebagai sokongan",
+    "h2": "Situasi lain: Atok berdiri dengan bersandar pada tongkat kayunya ketika menunggu bas."
+  },
+  {
+    "word": "meregangkan",
+    "tempat": "hospital",
+    "root": "regang",
+    "vid": "https://video.pixeldovestudio.com/Meregangkan.mp4",
+    "example": "Abang ______ tangannya ke atas semasa senaman di bilik fisioterapi.",
+    "h1": "Menarik anggota badan supaya lurus dan tegang, seperti semasa senaman fisioterapi",
+    "h2": "Situasi lain: Sebelum berlari, kakak menarik kakinya supaya lurus dan otot kakinya tegang."
+  },
+  {
+    "word": "bersenam",
+    "tempat": "hospital",
+    "root": "senam",
+    "vid": "https://video.pixeldovestudio.com/Bersenam.mp4",
+    "example": "Atok dan nenek ______ bersama di taman hospital setiap pagi.",
+    "h1": "Melakukan senaman atau gerakan badan untuk menguatkan otot dan sendi",
+    "h2": "Situasi lain: Setiap petang, ayah berlari-lari anak dan melompat di padang supaya badannya sihat."
+  },
+  {
+    "word": "memapah",
+    "tempat": "hospital",
+    "root": "papah",
+    "vid": "https://video.pixeldovestudio.com/Memapah.mp4",
+    "example": "Ayah ______ atok yang lemah berjalan perlahan-lahan ke tandas wad.",
+    "h1": "Membantu orang yang lemah berjalan dengan memegang dan menyokong badannya",
+    "h2": "Situasi lain: Dua orang rakan menyokong badan pemain bola yang cedera keluar dari padang."
+  },
+  {
+    "word": "mengipas",
+    "tempat": "hospital",
+    "root": "kipas",
+    "vid": "https://video.pixeldovestudio.com/Mengipas.mp4",
+    "example": "Ibu ______ adik yang berpeluh dengan sekeping kertas di ruang menunggu.",
+    "h1": "Menggerakkan kipas tangan atau kertas supaya angin menyejukkan seseorang",
+    "h2": "Situasi lain: Ketika cuaca panas, nenek menggerakkan kertas lipat di depan mukanya supaya sejuk."
+  },
+  {
+    "word": "berbisik",
+    "tempat": "hospital",
+    "root": "bisik",
+    "vid": "https://video.pixeldovestudio.com/Berbisik.mp4",
+    "example": "Kakak ______ di telinga ibu supaya tidak mengganggu pesakit lain.",
+    "h1": "Bercakap dengan suara yang sangat perlahan dekat telinga orang lain",
+    "h2": "Situasi lain: Di dalam perpustakaan, adik bercakap sangat perlahan dekat telinga kawannya."
+  },
+  {
+    "word": "menyorong",
+    "tempat": "hospital",
+    "root": "sorong",
+    "vid": "https://video.pixeldovestudio.com/Menyorong.mp4",
+    "example": "Ayah ______ kerusi roda atok perlahan-lahan menuju ke pintu lif.",
+    "h1": "Menolak kerusi roda atau troli supaya bergerak ke hadapan",
+    "h2": "Situasi lain: Di pasar raya, ibu menolak troli penuh barang ke kaunter bayaran."
+  },
+  {
+    "word": "mengelilingi",
+    "tempat": "hospital",
+    "root": "keliling",
+    "vid": "https://video.pixeldovestudio.com/Mengelilingi.mp4",
+    "example": "Keluarga adik ______ katilnya sambil membawa belon dan kek hari jadi.",
+    "h1": "Berada di sekeliling sesuatu, seperti keluarga yang berkumpul di sekeliling katil pesakit",
+    "h2": "Situasi lain: Murid-murid duduk membentuk bulatan besar dan cikgu berada di tengah-tengah mereka."
+  },
+  {
+    "word": "mengekori",
+    "tempat": "hospital",
+    "root": "ekor",
+    "vid": "https://video.pixeldovestudio.com/Mengekori.mp4",
+    "example": "Adik ______ jururawat dari belakang menuju ke bilik pemeriksaan doktor.",
+    "h1": "Berjalan mengikut di belakang seseorang",
+    "h2": "Situasi lain: Anak-anak itik berjalan berbaris di belakang ibunya menuju ke kolam."
+  },
+  {
+    "word": "mundar-mandir",
+    "tempat": "hospital",
+    "root": "mundar-mandir",
+    "vid": "https://video.pixeldovestudio.com/Mundar-mandir.mp4",
+    "example": "Ayah berjalan ______ di luar bilik bersalin kerana sangat risau.",
+    "h1": "Berjalan ulang-alik ke sana ke mari, biasanya kerana risau",
+    "h2": "Situasi lain: Sementara menunggu keputusan peperiksaan, kakak berjalan ulang-alik di ruang tamu."
+  },
+  {
+    "word": "berhimpit-himpit",
+    "tempat": "hospital",
+    "root": "himpit",
+    "vid": "https://video.pixeldovestudio.com/Berhimpit-himpit.mp4",
+    "example": "Orang ramai ______ di dalam lif hospital yang kecil dan sempit.",
+    "h1": "Berada rapat-rapat dalam ruang yang sempit kerana terlalu ramai orang",
+    "h2": "Situasi lain: Ketika hujan lebat, kanak-kanak berdiri rapat-rapat di bawah satu payung kecil."
+  },
+  {
+    "word": "menahan",
+    "tempat": "hospital",
+    "root": "tahan",
+    "vid": "https://video.pixeldovestudio.com/Menahan.mp4",
+    "example": "Abang ______ pintu lif dengan tangannya supaya atok sempat masuk.",
+    "h1": "Menghalang sesuatu daripada bergerak atau tertutup, seperti menahan pintu lif dengan tangan",
+    "h2": "Situasi lain: Adik meletakkan kasut di celah pintu supaya pintu itu tidak tertutup."
+  },
+  {
+    "word": "menoleh",
+    "tempat": "hospital",
+    "root": "toleh",
+    "vid": "https://video.pixeldovestudio.com/Menoleh.mp4",
+    "example": "Adik ______ ke belakang apabila namanya dipanggil oleh jururawat itu.",
+    "h1": "Memusingkan kepala ke kiri, ke kanan atau ke belakang untuk melihat sesuatu",
+    "h2": "Situasi lain: Sebelum melintas jalan, abang memusingkan kepalanya ke kiri dan ke kanan."
+  },
+  {
+    "word": "berundur",
+    "tempat": "hospital",
+    "root": "undur",
+    "vid": "https://video.pixeldovestudio.com/Berundur.mp4",
+    "example": "Kakak ______ beberapa langkah untuk memberi laluan kepada katil pesakit.",
+    "h1": "Bergerak ke belakang beberapa langkah, contohnya untuk memberi laluan",
+    "h2": "Situasi lain: Apabila ombak besar datang, adik bergerak ke belakang menjauhi air laut."
+  },
+  {
+    "word": "menyilangkan",
+    "tempat": "hospital",
+    "root": "silang",
+    "vid": "https://video.pixeldovestudio.com/Menyilangkan.mp4",
+    "example": "Mak cik ______ kakinya sambil duduk menunggu giliran di kerusi.",
+    "h1": "Meletakkan sesuatu bersilang, seperti meletakkan sebelah kaki di atas kaki yang lain ketika duduk",
+    "h2": "Situasi lain: Di majlis kenduri, pak cik duduk di kerusi dengan kaki kanan di atas kaki kiri."
+  },
+  {
+    "word": "melonggarkan",
+    "tempat": "hospital",
+    "root": "longgar",
+    "vid": "https://video.pixeldovestudio.com/Melonggarkan.mp4",
+    "example": "Ayah ______ tali lehernya kerana berasa panas di ruang menunggu.",
+    "h1": "Menjadikan sesuatu kurang ketat, seperti tali leher atau kolar baju",
+    "h2": "Situasi lain: Selepas makan banyak, pak cik membuka sedikit tali pinggangnya supaya selesa."
+  },
+  {
+    "word": "menyuntik",
+    "tempat": "hospital",
+    "root": "suntik",
+    "vid": "https://video.pixeldovestudio.com/Menyuntik.mp4",
+    "example": "Doktor ______ ubat pada lengan adik dengan jarum yang kecil.",
+    "h1": "Memasukkan ubat ke dalam badan menggunakan jarum suntikan",
+    "h2": "Situasi lain: Doktor haiwan memasukkan ubat ke dalam badan kucing menggunakan jarum."
+  },
+  {
+    "word": "menitiskan",
+    "tempat": "hospital",
+    "root": "titis",
+    "vid": "https://video.pixeldovestudio.com/Menitiskan.mp4",
+    "example": "Jururawat ______ ubat mata ke dalam mata kiri adik perlahan-lahan.",
+    "h1": "Menjatuhkan cecair setitik demi setitik, seperti ubat mata",
+    "h2": "Situasi lain: Ibu menjatuhkan setitik demi setitik minyak ke dalam telinga adik."
+  },
+  {
+    "word": "memimpin",
+    "tempat": "hospital",
+    "root": "pimpin",
+    "vid": "https://video.pixeldovestudio.com/Memimpin.mp4",
+    "example": "Kakak ______ tangan adik masuk ke dalam bilik doktor gigi.",
+    "h1": "Memegang tangan seseorang sambil menunjukkan jalan",
+    "h2": "Situasi lain: Cikgu memegang tangan murid baharu sambil menunjukkan jalan ke kelas."
+  },
+  {
+    "word": "menyematkan",
+    "tempat": "hospital",
+    "root": "semat",
+    "vid": "https://video.pixeldovestudio.com/Menyematkan.mp4",
+    "example": "Jururawat ______ tag nama pada baju adik dengan pin kecil.",
+    "h1": "Melekatkan sesuatu pada pakaian dengan pin atau penyepit, seperti tag nama",
+    "h2": "Situasi lain: Ibu melekatkan kerongsang cantik pada tudung kakak sebelum ke majlis."
+  },
+  {
+    "word": "menegakkan",
+    "tempat": "hospital",
+    "root": "tegak",
+    "vid": "https://video.pixeldovestudio.com/Menegakkan.mp4",
+    "example": "Jururawat ______ sandaran katil supaya atok boleh duduk dan makan.",
+    "h1": "Menjadikan sesuatu berdiri tegak, seperti menaikkan sandaran katil pesakit",
+    "h2": "Situasi lain: Ayah membetulkan tiang bendera yang senget supaya berdiri lurus semula."
+  },
+  {
+    "word": "mengetatkan",
+    "tempat": "hospital",
+    "root": "ketat",
+    "vid": "https://video.pixeldovestudio.com/Mengetatkan.mp4",
+    "example": "Jururawat ______ balutan pada kaki abang yang luka supaya tidak tertanggal.",
+    "h1": "Menjadikan sesuatu lebih ketat, seperti balutan atau tali",
+    "h2": "Situasi lain: Sebelum berlari, adik menarik tali kasutnya kuat-kuat dan mengikatnya semula."
+  },
+  {
+    "word": "mengusung",
+    "tempat": "hospital",
+    "root": "usung",
+    "vid": "https://video.pixeldovestudio.com/Mengusung.mp4",
+    "example": "Dua orang petugas ______ pesakit dari ambulans masuk ke hospital.",
+    "h1": "Membawa pesakit di atas usungan bersama-sama oleh dua orang atau lebih",
+    "h2": "Situasi lain: Pasukan bulan sabit merah membawa pemain yang cedera keluar dari padang di atas kain tandu."
+  },
+  {
+    "word": "mengagihkan",
+    "tempat": "hospital",
+    "root": "agih",
+    "vid": "https://video.pixeldovestudio.com/Mengagihkan.mp4",
+    "example": "Pekerja hospital ______ dulang makanan kepada setiap pesakit di wad.",
+    "h1": "Membahagi-bahagikan dan memberikan sesuatu kepada beberapa orang, seperti dulang makanan",
+    "h2": "Situasi lain: Cikgu memberikan sebiji gula-gula kepada setiap murid di dalam kelas."
+  },
+  {
+    "word": "menyuluh",
+    "tempat": "hospital",
+    "root": "suluh",
+    "vid": "https://video.pixeldovestudio.com/Menyuluh.mp4",
+    "example": "Doktor ______ ke dalam mulut adik dengan lampu picit yang kecil.",
+    "h1": "Menghalakan cahaya lampu picit untuk melihat sesuatu dengan jelas",
+    "h2": "Situasi lain: Ketika elektrik terputus, ayah menghalakan cahaya lampu picit ke arah tangga."
+  },
+  {
+    "word": "mengalungkan",
+    "tempat": "hospital",
+    "root": "kalung",
+    "vid": "https://video.pixeldovestudio.com/Mengalungkan.mp4",
+    "example": "Ibu ______ kad pelawat pada leher adik sebelum masuk ke wad.",
+    "h1": "Meletakkan sesuatu di sekeliling leher seperti kalung",
+    "h2": "Situasi lain: Pengetua meletakkan pingat emas di leher pelari yang menang perlumbaan."
+  },
+  {
+    "word": "bergegas",
+    "tempat": "hospital",
+    "root": "gegas",
+    "vid": "https://video.pixeldovestudio.com/Bergegas.mp4",
+    "example": "Doktor ______ ke bilik kecemasan apabila ambulans tiba dengan bunyi siren.",
+    "h1": "Bergerak dengan cepat kerana ada urusan yang segera",
+    "h2": "Situasi lain: Adik terlewat bangun, lalu cepat-cepat berlari ke kereta untuk ke sekolah."
+  },
+  {
+    "word": "menanggalkan",
+    "tempat": "hospital",
+    "root": "tanggal",
+    "vid": "https://video.pixeldovestudio.com/Menanggalkan.mp4",
+    "example": "Adik ______ topeng mukanya selepas keluar dari pintu hospital itu.",
+    "h1": "Membuka dan mengeluarkan sesuatu yang dipakai, seperti topeng muka",
+    "h2": "Situasi lain: Sampai di rumah, abang membuka kasut dan stokinnya di depan pintu."
+  },
+  {
+    "word": "melekapkan",
+    "tempat": "hospital",
+    "root": "lekap",
+    "vid": "https://video.pixeldovestudio.com/Melekapkan.mp4",
+    "example": "Doktor ______ stetoskop pada dada adik untuk mendengar degupan jantung.",
+    "h1": "Meletakkan sesuatu rapat-rapat pada permukaan, seperti stetoskop pada dada",
+    "h2": "Situasi lain: Adik meletakkan telinganya rapat pada dinding untuk mendengar bunyi di sebelah."
+  },
+  {
+    "word": "menekan-nekan",
+    "tempat": "hospital",
+    "root": "tekan",
+    "vid": "https://video.pixeldovestudio.com/Menekan-nekan.mp4",
+    "example": "Doktor ______ perut adik dengan jarinya untuk mencari tempat sakit.",
+    "h1": "Menekan sesuatu dengan jari berulang kali, seperti bahagian perut pesakit",
+    "h2": "Situasi lain: Adik menolak-nolak butang lif berkali-kali kerana lif lambat sampai."
+  },
+  {
+    "word": "menandatangani",
+    "tempat": "hospital",
+    "root": "tandatangan",
+    "vid": "https://video.pixeldovestudio.com/Menandatangani.mp4",
+    "example": "Ayah ______ borang di kaunter pendaftaran sebelum adik masuk ke wad.",
+    "h1": "Menurunkan tanda tangan pada borang atau dokumen",
+    "h2": "Situasi lain: Ibu menulis namanya dengan gaya khas pada kad laporan sekolah kakak."
+  },
+  {
+    "word": "menghisap",
+    "tempat": "hospital",
+    "root": "hisap",
+    "vid": "https://video.pixeldovestudio.com/Menghisap.mp4",
+    "example": "Bayi itu ______ ibu jarinya sambil tidur di dalam katil bayi.",
+    "h1": "Menyedut sesuatu di dalam mulut, seperti ibu jari atau puting",
+    "h2": "Situasi lain: Adik menyedut ais krim batang di dalam mulutnya sehingga habis."
+  },
+  {
+    "word": "menepis",
+    "tempat": "hospital",
+    "root": "tepis",
+    "vid": "https://video.pixeldovestudio.com/Menepis.mp4",
+    "example": "Adik ______ tangan jururawat yang mahu menyapu ubat pada lukanya.",
+    "h1": "Menolak atau menangkis sesuatu dengan tangan supaya menjauh",
+    "h2": "Situasi lain: Penjaga gol menolak bola dengan tangannya supaya bola tidak masuk ke gol."
+  },
+  {
+    "word": "berjuntai",
+    "tempat": "hospital",
+    "root": "juntai",
+    "vid": "https://video.pixeldovestudio.com/Berjuntai.mp4",
+    "example": "Kaki adik ______ ketika dia duduk di tepi katil hospital yang tinggi.",
+    "h1": "Tergantung dan terayun-ayun ke bawah, seperti kaki yang tidak mencecah lantai ketika duduk di katil",
+    "h2": "Situasi lain: Kakak duduk di atas jambatan kayu dengan kakinya tergantung di atas sungai."
+  },
+  {
+    "word": "menggenyeh",
+    "tempat": "hospital",
+    "root": "genyeh",
+    "vid": "https://video.pixeldovestudio.com/Menggenyeh.mp4",
+    "example": "Adik ______ matanya kerana baru bangun tidur di atas katil wad.",
+    "h1": "Menggosok-gosok mata dengan jari atau belakang tangan, biasanya kerana mengantuk atau baru bangun tidur",
+    "h2": "Situasi lain: Kakak menggosok-gosok matanya dengan belakang tangan kerana sangat mengantuk."
+  },
+  {
+    "word": "terlanggar",
+    "tempat": "hospital",
+    "root": "langgar",
+    "vid": "https://video.pixeldovestudio.com/Terlanggar.mp4",
+    "example": "Abang ______ troli ubat kerana berjalan tanpa melihat ke hadapan.",
+    "h1": "Terlanggar atau terkena sesuatu dengan kuat tanpa sengaja, seperti troli ubat",
+    "h2": "Situasi lain: Ketika bermain kejar-kejar, adik terkena tiang kerana tidak melihat ke depan."
+  },
+  {
+    "word": "terpelecok",
+    "tempat": "hospital",
+    "root": "pelecok",
+    "vid": "https://video.pixeldovestudio.com/Terpelecok.mp4",
+    "example": "Kakak ______ ketika turun tangga hospital lalu memegang buku lalinya.",
+    "h1": "Kaki terpusing tanpa sengaja sehingga sendi buku lali terasa sakit",
+    "h2": "Situasi lain: Ketika bermain bola jaring, kaki adik terpusing sehingga buku lalinya sakit."
   }
 ]
