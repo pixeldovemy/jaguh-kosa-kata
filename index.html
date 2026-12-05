@@ -1,6 +1,6 @@
 <!--
 PROJECT: JAGUH KOSA KATA
-VERSION: 11.8.3
+VERSION: 11.9.0
 DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 -->
 <!DOCTYPE html>
@@ -223,6 +223,8 @@ DEVELOPER: PIXEL DOVE STUDIO + STUDIO AI PRO
 
 /* v11.5.1: lencana mod ujian admin */
 #ujian-badge { position: fixed; top: 8px; left: 8px; z-index: 10001; background: #FF6B35; color: #fff; font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 12px; border: none; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
+/* v11.9.0: lencana superadmin */
+#superadmin-badge { position: fixed; top: 8px; right: 8px; z-index: 10001; background: #5B3FD1; color: #fff; font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 12px; border: none; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
 /* v11.7.0 (#34): paparan video bila tiada internet */
 .video-wrapper { position: relative; }
 #video-offline { display: none; position: absolute; inset: 0; z-index: 2; background: #231A45; color: #fff;
@@ -2137,7 +2139,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
         const solvedInPlace = id => placeQs(id).filter(i => solved.has(wkey(gameData[i]))).length;
         const placeComplete = id => { const q = placeQs(id); return q.length === PUZZLE_SIZE && q.every(i => solved.has(wkey(gameData[i]))); };
         const placesDone = () => PLACES.filter(p => placeComplete(p.id)).length;
-        function saveSolved() { localStorage.setItem('jaguh_solved', JSON.stringify([...solved])); }
+        function saveSolved() { if (SUPERADMIN) return; localStorage.setItem('jaguh_solved', JSON.stringify([...solved])); } // v11.9.0: superadmin tak tulis atas kemajuan sebenar
         function getBoughtHints() { try { return JSON.parse(localStorage.getItem('jaguh_bought_hints')) || []; } catch (e) { return []; } }
         function setSelectedPlace(id) { localStorage.setItem('jaguh_place', id); }
         function selectedPlace() {
@@ -2244,7 +2246,7 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
 
         // Kod simpanan: semua data jaguh_* kecuali akses, PIN & soalan keselamatan
         // jaguh_backup_at = bilangan soalan siap semasa kod terakhir disalin/dikongsi (kekal pada peranti, tidak masuk kod)
-        const BACKUP_SKIP = ['jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max', 'jaguh_backup_at', 'jaguh_saved_at'];
+        const BACKUP_SKIP = ['jaguh_superadmin', 'jaguh_authorized', 'jaguh_parent_pin', 'jaguh_sec_q', 'jaguh_sec_a', 'jaguh_max', 'jaguh_backup_at', 'jaguh_saved_at'];
         function makeBackupCode() {
             updatePlayTime();
             const data = {};
@@ -2294,6 +2296,39 @@ Jangan risau, Pahlawan! Semua kemajuan anda telah <b style="color:#2ed573;">disi
             else manual();
         }
         /* ===== TAMAT v11.6.0 (kod teks) ===== */
+
+        /* ===== v11.9.0: Peranan SUPERADMIN =====
+           Semua soalan dikira sudah dijawab (semua puzzle lengkap, galeri penuh).
+           Masuk: taip kod SUPERADMIN_CODE di halaman akses, ATAU buka ?superadmin=KOD.
+           Keluar: tekan lencana ungu di penjuru kanan atas, atau buka ?superadmin=0.
+           Kemajuan sebenar pemain (jaguh_solved) TIDAK diubah — hanya paparan. */
+        const SUPERADMIN_CODE = "JAGUHADMIN"; // TUKAR KOD SUPERADMIN KAT SINI
+        const SUPERADMIN = (() => {
+            try {
+                const q = new URLSearchParams(location.search).get('superadmin');
+                if (q !== null) {
+                    if (q === SUPERADMIN_CODE) { localStorage.setItem('jaguh_superadmin', '1'); localStorage.setItem('jaguh_authorized', 'true'); }
+                    else localStorage.removeItem('jaguh_superadmin');
+                    history.replaceState(null, '', location.pathname); // buang kod dari bar alamat
+                }
+                return localStorage.getItem('jaguh_superadmin') === '1';
+            } catch (e) { return false; }
+        })();
+        function exitSuperadmin() {
+            try { localStorage.removeItem('jaguh_superadmin'); } catch (e) {}
+            location.href = location.pathname;
+        }
+        if (SUPERADMIN) {
+            const showBadge = () => {
+                const b = document.createElement('button');
+                b.id = 'superadmin-badge';
+                b.textContent = '👑 SUPERADMIN · semua soalan dijawab · tekan untuk keluar';
+                b.onclick = () => { if (confirm('Keluar dari mod superadmin?')) exitSuperadmin(); };
+                document.body.appendChild(b);
+            };
+            if (document.body) showBadge(); else document.addEventListener('DOMContentLoaded', showBadge);
+        }
+        /* ===== TAMAT v11.9.0 ===== */
 
         /* ===== v11.5.1: Mod ujian admin =====
            Buka game dengan ?ujian=3 → had amaran ! dan peringatan simpan jadi 3 soalan.
@@ -2696,6 +2731,12 @@ window.addEventListener('online', () => {
 // Function untuk verify password
         function verifyAccess() {
             const code = document.getElementById('access-code').value.trim();
+            if (code === SUPERADMIN_CODE) { // v11.9.0: masuk sebagai superadmin
+                localStorage.setItem('jaguh_authorized', 'true');
+                localStorage.setItem('jaguh_superadmin', '1');
+                location.reload();
+                return;
+            }
             if (code === "JAGUH2024") { // TUKAR PASSWORD KAU KAT SINI
                 localStorage.setItem('jaguh_authorized', 'true');
                 confetti({ particleCount: 100, spread: 70 });
@@ -3022,6 +3063,7 @@ function setupRevision() {
 }
         function syncStats() {
             try { solved = new Set(JSON.parse(localStorage.getItem('jaguh_solved') || '[]')); } catch (e) { solved = new Set(); }
+            if (SUPERADMIN) solved = new Set(gameData.map(wkey).filter(Boolean)); // v11.9.0: semua soalan dijawab
             score = parseInt(localStorage.getItem('jaguh_score')) || 0;
             stars = parseInt(localStorage.getItem('jaguh_stars')) || 0; // Ambil data bintang
         }

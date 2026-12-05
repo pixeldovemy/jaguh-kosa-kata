@@ -25,3 +25,13 @@ Untuk uji peringatan simpan dan ikon **!** tanpa perlu jawab 50 soalan:
   - Dalam mod jimat data atau sambungan perlahan (2G/3G), game tanya semula **sekali bagi setiap sesi**.
   - Disimpan dalam `jaguh_preload` (ikut sekali dalam fail simpanan).
   - Nota: video datang dari `video.pixeldovestudio.com` dan tidak disimpan oleh sw.js, jadi kesan muat awal bergantung pada cache pelayar.
+
+## Peranan Superadmin (v11.9.0)
+
+Mod di mana **semua soalan dikira sudah dijawab** — semua kepingan puzzle terbuka dan galeri penuh.
+
+- **Masuk:** taip kod `JAGUHADMIN` di halaman akses, atau buka `index.html?superadmin=JAGUHADMIN` (kod dibuang dari bar alamat selepas dibuka).
+- Lencana ungu **👑 SUPERADMIN** muncul di penjuru kanan atas.
+- **Keluar:** tekan lencana, atau buka `?superadmin=0`.
+- Kemajuan sebenar pemain (`jaguh_solved`) **tidak diubah** — hanya paparan. Mod ini kekal selepas tutup tab, dan tidak masuk dalam fail/kod simpanan.
+- Tukar kod di `SUPERADMIN_CODE` dalam index.html.
