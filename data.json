@@ -1276,5 +1276,419 @@
     "example": "Keluarga Encik Rahim ____ barang dapur di pasar raya setiap hujung bulan.",
     "h1": "Menggunakan wang untuk membeli barang keperluan",
     "h2": ""
+  },
+  {
+    "word": "mengupas",
+    "tempat": "dapur",
+    "root": "kupas",
+    "vid": "https://video.pixeldovestudio.com/Mengupas.mp4",
+    "example": "Di dapur, ibu ______ kulit bawang merah dengan pisau kecil.",
+    "h1": "Membuang kulit bawang, buah atau sayur",
+    "h2": "Situasi lain: Di kebun, atuk membuang kulit buah mangga sebelum memberikannya kepada cucu."
+  },
+  {
+    "word": "menghiris",
+    "tempat": "dapur",
+    "root": "hiris",
+    "vid": "https://video.pixeldovestudio.com/Menghiris.mp4",
+    "example": "Kakak ______ timun nipis-nipis di atas papan pemotong untuk membuat salad.",
+    "h1": "Memotong bahan nipis-nipis dengan pisau",
+    "h2": "Situasi lain: Di gerai buah, pak cik memotong betik menjadi kepingan nipis untuk pelanggan."
+  },
+  {
+    "word": "mencincang",
+    "tempat": "dapur",
+    "root": "cincang",
+    "vid": "https://video.pixeldovestudio.com/Mencincang.mp4",
+    "example": "Ayah ______ daging ayam dengan pisau besar hingga halus di dapur.",
+    "h1": "Memotong bahan berulang kali hingga halus",
+    "h2": "Situasi lain: Di pasar, penjual daging memotong daging lembu berulang kali sehingga lumat."
+  },
+  {
+    "word": "menumbuk",
+    "tempat": "dapur",
+    "root": "tumbuk",
+    "vid": "https://video.pixeldovestudio.com/Menumbuk.mp4",
+    "example": "Nenek ______ cili dan bawang di dalam lesung batu dengan alu.",
+    "h1": "Memukul bahan dalam lesung dengan alu hingga lumat",
+    "h2": "Situasi lain: Di kampung, mak cik memukul padi di dalam lesung kayu dengan alu."
+  },
+  {
+    "word": "menyiat",
+    "tempat": "dapur",
+    "root": "siat",
+    "vid": "https://video.pixeldovestudio.com/Menyiat.mp4",
+    "example": "Kakak ______ isi ayam rebus menjadi jalur kecil untuk bubur adik.",
+    "h1": "Mengoyak bahan memanjang menjadi jalur kecil",
+    "h2": "Situasi lain: Di restoran, tukang masak mengoyak daging lembu memanjang untuk dijadikan serunding."
+  },
+  {
+    "word": "meracik",
+    "tempat": "dapur",
+    "root": "racik",
+    "vid": "https://video.pixeldovestudio.com/Meracik.mp4",
+    "example": "Ibu ______ daun kesum halus-halus untuk dimasukkan ke dalam laksa.",
+    "h1": "Memotong sayur atau daun halus-halus dan nipis",
+    "h2": "Situasi lain: Di kenduri, mak cik memotong daun bawang halus-halus untuk taburan bubur."
+  },
+  {
+    "word": "menggunting",
+    "tempat": "dapur",
+    "root": "gunting",
+    "vid": "https://video.pixeldovestudio.com/Menggunting.mp4",
+    "example": "Kakak ______ hujung paket santan sebelum menuangkannya ke dalam periuk.",
+    "h1": "Memotong sesuatu dengan gunting",
+    "h2": "Situasi lain: Di sekolah, adik memotong kertas warna mengikut garisan untuk membuat kad."
+  },
+  {
+    "word": "menetak",
+    "tempat": "dapur",
+    "root": "tetak",
+    "vid": "https://video.pixeldovestudio.com/Menetak.mp4",
+    "example": "Ayah ______ kelapa muda dengan parang di luar pintu dapur.",
+    "h1": "Memotong dengan menghayunkan parang atau pisau besar",
+    "h2": "Situasi lain: Di kebun, pak cik menghayunkan parang untuk memotong dahan pokok yang patah."
+  },
+  {
+    "word": "membelah",
+    "tempat": "dapur",
+    "root": "belah",
+    "vid": "https://video.pixeldovestudio.com/Membelah.mp4",
+    "example": "Ibu ______ tembikai menjadi dua bahagian di atas meja dapur.",
+    "h1": "Memotong sesuatu menjadi dua bahagian",
+    "h2": "Situasi lain: Di belakang rumah, atuk memotong kayu api menjadi dua dengan kapak."
+  },
+  {
+    "word": "memecahkan",
+    "tempat": "dapur",
+    "root": "pecah",
+    "vid": "https://video.pixeldovestudio.com/Memecahkan.mp4",
+    "example": "Adik ______ sebiji telur ke dalam mangkuk untuk membuat kek.",
+    "h1": "Mengetuk sesuatu seperti telur hingga pecah",
+    "h2": "Situasi lain: Di gerai roti canai, pak cik mengetuk telur pada tepi kuali panas."
+  },
+  {
+    "word": "menapis",
+    "tempat": "dapur",
+    "root": "tapis",
+    "vid": "https://video.pixeldovestudio.com/Menapis.mp4",
+    "example": "Ibu ______ santan kelapa dengan kain nipis supaya hampasnya tertinggal.",
+    "h1": "Mengasingkan cecair daripada hampas dengan penapis",
+    "h2": "Situasi lain: Di kedai air, abang mengasingkan teh daripada daunnya menggunakan saring kain."
+  },
+  {
+    "word": "menyukat",
+    "tempat": "dapur",
+    "root": "sukat",
+    "vid": "https://video.pixeldovestudio.com/Menyukat.mp4",
+    "example": "Kakak ______ gula dengan cawan sebelum memasukkannya ke dalam mangkuk.",
+    "h1": "Mengukur banyak bahan dengan cawan atau sudu sukat",
+    "h2": "Situasi lain: Di makmal sekolah, murid mengukur air dengan silinder untuk eksperimen sains."
+  },
+  {
+    "word": "mengayak",
+    "tempat": "dapur",
+    "root": "ayak",
+    "vid": "https://video.pixeldovestudio.com/Mengayak.mp4",
+    "example": "Ibu ______ tepung gandum ke dalam mangkuk supaya tidak berketul.",
+    "h1": "Menapis tepung dengan ayak supaya halus dan tidak berketul",
+    "h2": "Situasi lain: Di tapak binaan, pekerja menggoncang pasir di dalam penyaring supaya batu kecil tertinggal."
+  },
+  {
+    "word": "meramas",
+    "tempat": "dapur",
+    "root": "ramas",
+    "vid": "https://video.pixeldovestudio.com/Meramas.mp4",
+    "example": "Nenek ______ daging ayam dengan rempah menggunakan tangan supaya sebati.",
+    "h1": "Memicit-micit bahan dengan tangan supaya sebati",
+    "h2": "Situasi lain: Di tadika, adik memicit-micit tanah liat dengan tangan hingga lembut."
+  },
+  {
+    "word": "mengeruk",
+    "tempat": "dapur",
+    "root": "keruk",
+    "vid": "https://video.pixeldovestudio.com/Mengeruk.mp4",
+    "example": "Kakak ______ isi tembikai dengan sudu dan memasukkannya ke dalam mangkuk.",
+    "h1": "Mengikis isi dari bahagian dalam dengan sudu",
+    "h2": "Situasi lain: Di gerai, pak cik mengambil isi kelapa muda dengan sudu panjang."
+  },
+  {
+    "word": "melenyek",
+    "tempat": "dapur",
+    "root": "lenyek",
+    "vid": "https://video.pixeldovestudio.com/Melenyek.mp4",
+    "example": "Ibu ______ kentang rebus dengan garpu hingga hancur dan lembut.",
+    "h1": "Menekan bahan lembut hingga hancur",
+    "h2": "Situasi lain: Di rumah, kakak menekan pisang masak dengan sudu untuk makanan bayi."
+  },
+  {
+    "word": "mengasah",
+    "tempat": "dapur",
+    "root": "asah",
+    "vid": "https://video.pixeldovestudio.com/Mengasah.mp4",
+    "example": "Ayah ______ pisau pada batu khas supaya tajam untuk memotong daging.",
+    "h1": "Menajamkan pisau pada batu asah",
+    "h2": "Situasi lain: Di kebun, atuk menggosok parangnya pada batu supaya mata parang tajam."
+  },
+  {
+    "word": "menggiling",
+    "tempat": "dapur",
+    "root": "giling",
+    "vid": "https://video.pixeldovestudio.com/Menggiling.mp4",
+    "example": "Nenek ______ cili kering di atas batu besar dengan anak batu.",
+    "h1": "Melumatkan rempah dengan menggolekkan anak batu di atas batu giling",
+    "h2": "Situasi lain: Di kilang, mesin besar melumatkan biji kopi hingga menjadi serbuk halus."
+  },
+  {
+    "word": "merendam",
+    "tempat": "dapur",
+    "root": "rendam",
+    "vid": "https://video.pixeldovestudio.com/Merendam.mp4",
+    "example": "Ibu ______ beras pulut di dalam besen air sejak malam tadi.",
+    "h1": "Membiarkan bahan tenggelam di dalam air untuk beberapa lama",
+    "h2": "Situasi lain: Selepas bermain, adik membiarkan kakinya tenggelam di dalam baldi air suam."
+  },
+  {
+    "word": "mengurai",
+    "tempat": "dapur",
+    "root": "urai",
+    "vid": "https://video.pixeldovestudio.com/Mengurai.mp4",
+    "example": "Kakak ______ mi kuning yang melekat dengan jari sebelum dimasak.",
+    "h1": "Meleraikan bahan yang melekat supaya terpisah-pisah",
+    "h2": "Situasi lain: Di beranda, nenek meleraikan benang yang berselirat satu per satu dengan sabar."
+  },
+  {
+    "word": "membasuh",
+    "tempat": "dapur",
+    "root": "basuh",
+    "vid": "https://video.pixeldovestudio.com/Membasuh.mp4",
+    "example": "Selepas makan, abang ______ pinggan dan cawan di sinki dapur.",
+    "h1": "Membersihkan sesuatu dengan air",
+    "h2": "Situasi lain: Di garaj, ayah mencuci kereta dengan air sabun dan span."
+  },
+  {
+    "word": "menggaul",
+    "tempat": "dapur",
+    "root": "gaul",
+    "vid": "https://video.pixeldovestudio.com/Menggaul.mp4",
+    "example": "Ibu ______ nasi dengan kicap dan telur di dalam kuali besar.",
+    "h1": "Mencampurkan bahan dengan tangan atau senduk hingga rata",
+    "h2": "Situasi lain: Di kebun, atuk mencampurkan tanah dengan baja menggunakan cangkul hingga rata."
+  },
+  {
+    "word": "mengadun",
+    "tempat": "dapur",
+    "root": "adun",
+    "vid": "https://video.pixeldovestudio.com/Mengadun.mp4",
+    "example": "Kakak ______ tepung, gula dan telur di dalam mangkuk besar.",
+    "h1": "Mencampurkan beberapa bahan hingga sebati",
+    "h2": "Situasi lain: Di tapak binaan, pekerja mencampurkan simen, pasir dan air hingga sebati."
+  },
+  {
+    "word": "menjerang",
+    "tempat": "dapur",
+    "root": "jerang",
+    "vid": "https://video.pixeldovestudio.com/Menjerang.mp4",
+    "example": "Ayah ______ air di dalam cerek untuk membuat kopi pagi.",
+    "h1": "Meletakkan periuk atau cerek berisi air di atas api supaya panas",
+    "h2": "Situasi lain: Di tapak perkhemahan, abang meletakkan periuk berisi air di atas unggun api."
+  },
+  {
+    "word": "menggoreng",
+    "tempat": "dapur",
+    "root": "goreng",
+    "vid": "https://video.pixeldovestudio.com/Menggoreng.mp4",
+    "example": "Ibu ______ ikan kembung di dalam kuali berisi minyak panas.",
+    "h1": "Memasak makanan di dalam minyak panas",
+    "h2": "Situasi lain: Di gerai tepi jalan, pak cik memasak pisang di dalam minyak panas."
+  },
+  {
+    "word": "menumis",
+    "tempat": "dapur",
+    "root": "tumis",
+    "vid": "https://video.pixeldovestudio.com/Menumis.mp4",
+    "example": "Ibu ______ bawang dan cili di dalam kuali hingga naik bau.",
+    "h1": "Menggoreng bawang dan rempah dengan sedikit minyak hingga naik bau",
+    "h2": "Situasi lain: Di restoran, tukang masak menggoreng rempah dengan sedikit minyak hingga wangi."
+  },
+  {
+    "word": "merenih",
+    "tempat": "dapur",
+    "root": "renih",
+    "vid": "https://video.pixeldovestudio.com/Merenih.mp4",
+    "example": "Nenek ______ rendang daging dengan api perlahan sepanjang petang di dapur.",
+    "h1": "Memasak dengan api perlahan dalam masa yang lama",
+    "h2": "Situasi lain: Di kenduri, mak cik memasak gulai kawah dengan api kecil berjam-jam lamanya."
+  },
+  {
+    "word": "menyangai",
+    "tempat": "dapur",
+    "root": "sangai",
+    "vid": "https://video.pixeldovestudio.com/Menyangai.mp4",
+    "example": "Ibu ______ kelapa parut di dalam kuali tanpa minyak hingga perang.",
+    "h1": "Memanaskan bahan di dalam kuali tanpa minyak",
+    "h2": "Situasi lain: Di kedai kopi, pak cik memanaskan biji kopi di atas kuali kering."
+  },
+  {
+    "word": "membalikkan",
+    "tempat": "dapur",
+    "root": "balik",
+    "vid": "https://video.pixeldovestudio.com/Membalikkan.mp4",
+    "example": "Kakak ______ lempeng di atas kuali supaya sebelah lagi masak.",
+    "h1": "Menterbalikkan makanan supaya sebelah lagi masak",
+    "h2": "Situasi lain: Di majlis barbeku, ayah menukar sisi sosej di atas pemanggang supaya masak rata."
+  },
+  {
+    "word": "mengaut",
+    "tempat": "dapur",
+    "root": "kaut",
+    "vid": "https://video.pixeldovestudio.com/Mengaut.mp4",
+    "example": "Ibu ______ keropok yang sudah kembang dari kuali dengan senduk berlubang.",
+    "h1": "Mengangkat makanan dari minyak atau air dengan senduk berlubang",
+    "h2": "Situasi lain: Di kolam, abang mengangkat ikan kecil dari air dengan jaring berlubang."
+  },
+  {
+    "word": "meniriskan",
+    "tempat": "dapur",
+    "root": "tiris",
+    "vid": "https://video.pixeldovestudio.com/Meniriskan.mp4",
+    "example": "Kakak ______ pisang goreng di atas penapis supaya minyaknya menitis keluar.",
+    "h1": "Membiarkan minyak atau air menitis keluar daripada makanan",
+    "h2": "Situasi lain: Selepas dibasuh, pinggan disusun di rak supaya airnya menitis ke bawah."
+  },
+  {
+    "word": "mendidihkan",
+    "tempat": "dapur",
+    "root": "didih",
+    "vid": "https://video.pixeldovestudio.com/Mendidihkan.mp4",
+    "example": "Ibu ______ air di dalam periuk sebelum memasukkan mi segera.",
+    "h1": "Memanaskan cecair hingga menggelegak",
+    "h2": "Situasi lain: Di tapak perkhemahan, pengakap memanaskan air sungai hingga menggelegak sebelum diminum."
+  },
+  {
+    "word": "menguli",
+    "tempat": "dapur",
+    "root": "uli",
+    "vid": "https://video.pixeldovestudio.com/Menguli.mp4",
+    "example": "Ibu ______ doh roti di atas meja hingga licin dan lembut.",
+    "h1": "Menekan dan melipat doh berulang kali hingga licin",
+    "h2": "Situasi lain: Di kedai pizza, abang menekan dan melipat doh berulang kali sebelum dileperkan."
+  },
+  {
+    "word": "menggelek",
+    "tempat": "dapur",
+    "root": "gelek",
+    "vid": "https://video.pixeldovestudio.com/Menggelek.mp4",
+    "example": "Kakak ______ doh dengan batang kayu bulat hingga nipis dan rata.",
+    "h1": "Meratakan doh dengan menggolekkan penggelek di atasnya",
+    "h2": "Situasi lain: Di kedai roti canai, pak cik meratakan doh dengan kayu bulat di atas meja."
+  },
+  {
+    "word": "menggentel",
+    "tempat": "dapur",
+    "root": "gentel",
+    "vid": "https://video.pixeldovestudio.com/Menggentel.mp4",
+    "example": "Adik ______ doh kecil dengan tapak tangan untuk membuat onde-onde.",
+    "h1": "Membulatkan doh kecil dengan tapak tangan",
+    "h2": "Situasi lain: Di kelas seni, murid membulatkan plastisin kecil dengan tapak tangan."
+  },
+  {
+    "word": "mengepal",
+    "tempat": "dapur",
+    "root": "kepal",
+    "vid": "https://video.pixeldovestudio.com/Mengepal.mp4",
+    "example": "Nenek ______ nasi panas dengan kedua-dua tangan hingga menjadi bulat padat.",
+    "h1": "Menggenggam dan memadatkan sesuatu dengan tangan",
+    "h2": "Situasi lain: Di tepi pantai, adik memadatkan pasir basah dengan tangan menjadi bebola."
+  },
+  {
+    "word": "mengelim",
+    "tempat": "dapur",
+    "root": "kelim",
+    "vid": "https://video.pixeldovestudio.com/Mengelim.mp4",
+    "example": "Ibu ______ tepi karipap dengan jari supaya intinya tidak terkeluar.",
+    "h1": "Melipat dan memicit tepi kuih supaya bercantum rapat",
+    "h2": "Situasi lain: Di kedai jahit, mak cik melipat dan menjahit tepi kain supaya tidak berjurai."
+  },
+  {
+    "word": "mencetak",
+    "tempat": "dapur",
+    "root": "cetak",
+    "vid": "https://video.pixeldovestudio.com/Mencetak.mp4",
+    "example": "Nenek ______ kuih bangkit dengan menekan doh ke dalam acuan bunga.",
+    "h1": "Membentuk kuih dengan menekannya ke dalam acuan",
+    "h2": "Situasi lain: Di pantai, adik menekan pasir basah ke dalam bekas berbentuk bintang."
+  },
+  {
+    "word": "menggulung",
+    "tempat": "dapur",
+    "root": "gulung",
+    "vid": "https://video.pixeldovestudio.com/Menggulung.mp4",
+    "example": "Ibu ______ popia dengan kemas selepas meletakkan inti sayur di tengah.",
+    "h1": "Melipat sesuatu berlingkar-lingkar hingga berbentuk panjang bulat",
+    "h2": "Situasi lain: Selepas berkelah, abang melingkarkan tikar mengkuang hingga berbentuk panjang bulat."
+  },
+  {
+    "word": "menyalut",
+    "tempat": "dapur",
+    "root": "salut",
+    "vid": "https://video.pixeldovestudio.com/Menyalut.mp4",
+    "example": "Kakak ______ udang dengan tepung roti sebelum menggorengnya dalam kuali.",
+    "h1": "Melapisi seluruh permukaan makanan dengan tepung atau bahan lain",
+    "h2": "Situasi lain: Di kedai coklat, pekerja mencelup strawberi hingga seluruhnya dilapisi coklat."
+  },
+  {
+    "word": "menghias",
+    "tempat": "dapur",
+    "root": "hias",
+    "vid": "https://video.pixeldovestudio.com/Menghias.mp4",
+    "example": "Kakak ______ kek hari jadi dengan krim dan buah strawberi.",
+    "h1": "Mencantikkan makanan dengan krim, buah atau hiasan",
+    "h2": "Situasi lain: Di sekolah, murid mencantikkan papan kenyataan dengan kertas warna dan bunga."
+  },
+  {
+    "word": "membakar",
+    "tempat": "dapur",
+    "root": "bakar",
+    "vid": "https://video.pixeldovestudio.com/Membakar.mp4",
+    "example": "Ibu ______ kek coklat di dalam ketuhar selama setengah jam.",
+    "h1": "Memasak kek atau roti di dalam ketuhar",
+    "h2": "Situasi lain: Di kedai roti, pembuat roti memasukkan dulang roti ke dalam ketuhar besar."
+  },
+  {
+    "word": "mencucuk",
+    "tempat": "dapur",
+    "root": "cucuk",
+    "vid": "https://video.pixeldovestudio.com/Mencucuk.mp4",
+    "example": "Ayah ______ kepingan daging ayam pada lidi untuk dijadikan sate.",
+    "h1": "Memasukkan lidi atau benda tajam menembusi sesuatu",
+    "h2": "Situasi lain: Di kelas, cikgu memasukkan pin menembusi kertas untuk melekatkannya pada papan."
+  },
+  {
+    "word": "membancuh",
+    "tempat": "dapur",
+    "root": "bancuh",
+    "vid": "https://video.pixeldovestudio.com/Membancuh.mp4",
+    "example": "Kakak ______ air coklat panas di dalam cawan untuk adik.",
+    "h1": "Mencampurkan serbuk minuman dengan air lalu dikacau",
+    "h2": "Situasi lain: Di kedai mamak, abang mencampurkan serbuk teh dengan air panas lalu menariknya."
+  },
+  {
+    "word": "membekukan",
+    "tempat": "dapur",
+    "root": "beku",
+    "vid": "https://video.pixeldovestudio.com/Membekukan.mp4",
+    "example": "Ibu ______ air sirap di dalam peti sejuk untuk dijadikan ais.",
+    "h1": "Menyimpan makanan dalam peti sejuk beku hingga keras",
+    "h2": "Situasi lain: Di kedai ikan, peniaga menyimpan ikan dalam ais supaya keras dan tahan lama."
+  },
+  {
+    "word": "terpercik",
+    "tempat": "dapur",
+    "root": "percik",
+    "vid": "https://video.pixeldovestudio.com/Terpercik.mp4",
+    "example": "Minyak panas ______ ke tangan ibu semasa ibu menggoreng ikan.",
+    "h1": "Tersembur sedikit-sedikit tanpa sengaja, seperti minyak panas",
+    "h2": "Situasi lain: Ketika hujan, air lopak tersembur sedikit ke kasut adik apabila kereta lalu."
   }
 ]
