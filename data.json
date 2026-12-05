@@ -2104,5 +2104,320 @@
     "example": "Kakak ______ ketika turun tangga hospital lalu memegang buku lalinya.",
     "h1": "Kaki terpusing tanpa sengaja sehingga sendi buku lali terasa sakit",
     "h2": "Situasi lain: Ketika bermain bola jaring, kaki adik terpusing sehingga buku lalinya sakit."
+  },
+  {
+    "word": "mengacau",
+    "tempat": "restoran",
+    "root": "kacau",
+    "vid": "https://video.pixeldovestudio.com/Mengacau.mp4",
+    "example": "Ibu ______ air teh panas dengan sudu supaya gula cepat larut.",
+    "h1": "Menggerakkan sudu dalam minuman berpusing-pusing supaya gula larut dan sebati",
+    "h2": "Situasi lain: Kakak memusingkan senduk di dalam periuk bubur supaya tidak hangus."
+  },
+  {
+    "word": "menghirup",
+    "tempat": "restoran",
+    "root": "hirup",
+    "vid": "https://video.pixeldovestudio.com/Menghirup.mp4",
+    "example": "Ayah ______ sup ayam yang panas itu perlahan-lahan dari sudu.",
+    "h1": "Meminum sup sedikit demi sedikit dengan bibir dari sudu atau mangkuk",
+    "h2": "Situasi lain: Datuk meminum kopi panas sedikit demi sedikit dengan bibirnya di beranda."
+  },
+  {
+    "word": "menyuap",
+    "tempat": "restoran",
+    "root": "suap",
+    "vid": "https://video.pixeldovestudio.com/Menyuap.mp4",
+    "example": "Ibu ______ nasi ke dalam mulut adik dengan sudu kecil.",
+    "h1": "Memasukkan makanan ke dalam mulut sendiri atau mulut orang lain dengan tangan atau sudu",
+    "h2": "Situasi lain: Nenek memasukkan bubur ke dalam mulut datuk yang sedang sakit."
+  },
+  {
+    "word": "mengunyah",
+    "tempat": "restoran",
+    "root": "kunyah",
+    "vid": "https://video.pixeldovestudio.com/Mengunyah.mp4",
+    "example": "Adik ______ ayam goreng itu perlahan-lahan dengan gigi sebelum menelannya.",
+    "h1": "Menghancurkan makanan di dalam mulut dengan gigi sebelum ditelan",
+    "h2": "Situasi lain: Lembu di padang menggerakkan mulutnya untuk menghancurkan rumput yang dimakannya."
+  },
+  {
+    "word": "mencedok",
+    "tempat": "restoran",
+    "root": "cedok",
+    "vid": "https://video.pixeldovestudio.com/Mencedok.mp4",
+    "example": "Abang ______ kuah kari dari mangkuk besar itu menggunakan senduk.",
+    "h1": "Mengambil kuah dari mangkuk atau periuk menggunakan senduk",
+    "h2": "Situasi lain: Ibu mengambil nasi dari periuk dengan senduk lalu meletakkannya di pinggan."
+  },
+  {
+    "word": "mencicah",
+    "tempat": "restoran",
+    "root": "cicah",
+    "vid": "https://video.pixeldovestudio.com/Mencicah.mp4",
+    "example": "Ali ______ roti canai ke dalam kuah dal sebelum memakannya.",
+    "h1": "Mencelupkan roti ke dalam kuah atau sos sebelum dimakan",
+    "h2": "Situasi lain: Adik memasukkan hujung biskut ke dalam susu sekejap sebelum memakannya."
+  },
+  {
+    "word": "menyedut",
+    "tempat": "restoran",
+    "root": "sedut",
+    "vid": "https://video.pixeldovestudio.com/Menyedut.mp4",
+    "example": "Kakak ______ air sirap sejuk itu melalui straw dengan perlahan.",
+    "h1": "Menarik minuman masuk ke mulut melalui penyedut minuman (straw)",
+    "h2": "Situasi lain: Mesin pembersih vakum menarik habuk di lantai masuk ke dalam perutnya."
+  },
+  {
+    "word": "memerah",
+    "tempat": "restoran",
+    "root": "perah",
+    "vid": "https://video.pixeldovestudio.com/Memerah.mp4",
+    "example": "Ayah ______ limau kasturi ke atas mi goreng di dalam pinggan.",
+    "h1": "Menekan limau dengan jari supaya airnya keluar ke atas makanan atau minuman",
+    "h2": "Situasi lain: Ibu memulas kain basah dengan kuat supaya airnya keluar."
+  },
+  {
+    "word": "menabur",
+    "tempat": "restoran",
+    "root": "tabur",
+    "vid": "https://video.pixeldovestudio.com/Menabur.mp4",
+    "example": "Abang ______ serbuk lada hitam ke atas sup cendawan itu.",
+    "h1": "Menjatuhkan serbuk lada sedikit demi sedikit ke atas makanan",
+    "h2": "Situasi lain: Petani menjatuhkan benih padi sedikit demi sedikit ke atas tanah sawah."
+  },
+  {
+    "word": "mencungkil",
+    "tempat": "restoran",
+    "root": "cungkil",
+    "vid": "https://video.pixeldovestudio.com/Mencungkil.mp4",
+    "example": "Selepas makan, datuk ______ sisa daging di celah giginya dengan perlahan.",
+    "h1": "Mengeluarkan sisa makanan dari celah gigi menggunakan pencungkil gigi",
+    "h2": "Situasi lain: Ayah mengeluarkan isi siput dari cengkerangnya menggunakan lidi yang tajam."
+  },
+  {
+    "word": "mengoyak",
+    "tempat": "restoran",
+    "root": "koyak",
+    "vid": "https://video.pixeldovestudio.com/Mengoyak.mp4",
+    "example": "Adik ______ roti canai panas menjadi cebisan kecil dengan tangannya.",
+    "h1": "Mencarik roti canai menjadi cebisan kecil dengan tangan",
+    "h2": "Situasi lain: Kakak menarik kertas pembalut hadiah dengan kuat sehingga terbelah dua."
+  },
+  {
+    "word": "tersedak",
+    "tempat": "restoran",
+    "root": "sedak",
+    "vid": "https://video.pixeldovestudio.com/Tersedak.mp4",
+    "example": "Abang ______ dan terbatuk-batuk kerana makan nasi lemak terlalu cepat.",
+    "h1": "Terbatuk-batuk kerana makanan atau minuman tersalah masuk ke saluran pernafasan",
+    "h2": "Situasi lain: Adik terbatuk-batuk apabila air yang diminumnya tersalah masuk ke saluran pernafasan."
+  },
+  {
+    "word": "mengepit",
+    "tempat": "restoran",
+    "root": "kepit",
+    "vid": "https://video.pixeldovestudio.com/Mengepit.mp4",
+    "example": "Pak cik itu ______ sepotong dim sum dengan penyepit kayu.",
+    "h1": "Memegang dan mengangkat makanan dengan menyepitnya di antara dua batang penyepit",
+    "h2": "Situasi lain: Murid memegang buku di bawah ketiaknya sambil berjalan ke kelas."
+  },
+  {
+    "word": "menjilat",
+    "tempat": "restoran",
+    "root": "jilat",
+    "vid": "https://video.pixeldovestudio.com/Menjilat.mp4",
+    "example": "Selepas makan ayam goreng, adik ______ jarinya yang berminyak itu.",
+    "h1": "Menyapu jari dengan lidah untuk merasai atau membersihkan sisa makanan",
+    "h2": "Situasi lain: Adik menyapu aiskrim yang hampir cair dengan lidahnya."
+  },
+  {
+    "word": "meneguk",
+    "tempat": "restoran",
+    "root": "teguk",
+    "vid": "https://video.pixeldovestudio.com/Meneguk.mp4",
+    "example": "Abang yang dahaga ______ segelas air sejuk dengan sekali telan.",
+    "h1": "Meminum air dengan sekali telan yang banyak",
+    "h2": "Situasi lain: Pelari yang penat meminum air dari botol dengan telanan yang besar."
+  },
+  {
+    "word": "mengoles",
+    "tempat": "restoran",
+    "root": "oles",
+    "vid": "https://video.pixeldovestudio.com/Mengoles.mp4",
+    "example": "Ibu ______ mentega dengan nipis dan rata pada sekeping roti.",
+    "h1": "Menyapukan mentega secara nipis dan rata pada permukaan roti",
+    "h2": "Situasi lain: Kakak menyapukan jem strawberi secara nipis pada permukaan biskut."
+  },
+  {
+    "word": "mencelup",
+    "tempat": "restoran",
+    "root": "celup",
+    "vid": "https://video.pixeldovestudio.com/Mencelup.mp4",
+    "example": "Kakak ______ uncang teh ke dalam cawan berisi air panas.",
+    "h1": "Memasukkan uncang teh ke dalam air panas lalu mengangkatnya berulang kali",
+    "h2": "Situasi lain: Adik memasukkan berus ke dalam cat biru lalu mengangkatnya semula."
+  },
+  {
+    "word": "mencarik",
+    "tempat": "restoran",
+    "root": "carik",
+    "vid": "https://video.pixeldovestudio.com/Mencarik.mp4",
+    "example": "Nenek ______ isi ayam rebus menjadi cebisan kecil dengan jari.",
+    "h1": "Mengoyakkan isi ayam menjadi cebisan kecil dengan jari",
+    "h2": "Situasi lain: Ibu memecah-mecahkan isi ikan bakar menjadi serpihan kecil dengan jarinya."
+  },
+  {
+    "word": "mencurahkan",
+    "tempat": "restoran",
+    "root": "curah",
+    "vid": "https://video.pixeldovestudio.com/Mencurahkan.mp4",
+    "example": "Pak cik ______ kuah kari ke atas nasi putih sekali gus.",
+    "h1": "Menuangkan kuah ke atas nasi atau makanan sekali gus",
+    "h2": "Situasi lain: Ayah menuangkan sebaldi air ke atas pokok bunga sekali gus."
+  },
+  {
+    "word": "menyuakan",
+    "tempat": "restoran",
+    "root": "sua",
+    "vid": "https://video.pixeldovestudio.com/Menyuakan.mp4",
+    "example": "Ibu ______ sudu berisi bubur ke mulut adik yang masih kecil.",
+    "h1": "Mendekatkan sudu berisi makanan ke mulut seseorang, contohnya anak kecil",
+    "h2": "Situasi lain: Kakak mendekatkan sepotong kek ke mulut kawannya supaya dia merasanya."
+  },
+  {
+    "word": "mengusap",
+    "tempat": "restoran",
+    "root": "usap",
+    "vid": "https://video.pixeldovestudio.com/Mengusap.mp4",
+    "example": "Selepas makan nasi beriani, ayah ______ perutnya kerana terlalu kenyang.",
+    "h1": "Menggosok perut perlahan-lahan dengan tapak tangan, biasanya kerana kenyang",
+    "h2": "Situasi lain: Adik menggosok kepala kucingnya perlahan-lahan dengan tapak tangan."
+  },
+  {
+    "word": "memutar",
+    "tempat": "restoran",
+    "root": "putar",
+    "vid": "https://video.pixeldovestudio.com/Memutar.mp4",
+    "example": "Datuk ______ meja bulat itu supaya ikan stim sampai ke depannya.",
+    "h1": "Memusingkan bahagian tengah meja bulat supaya hidangan sampai ke hadapan sendiri",
+    "h2": "Situasi lain: Ayah memusingkan tombol pintu ke kanan untuk membukanya."
+  },
+  {
+    "word": "mencekak",
+    "tempat": "restoran",
+    "root": "cekak",
+    "vid": "https://video.pixeldovestudio.com/Mencekak.mp4",
+    "example": "Pak cik itu ______ pinggang kerana makanannya lambat sampai ke meja.",
+    "h1": "Meletakkan kedua-dua belah tangan di pinggang, biasanya kerana tidak sabar atau marah",
+    "h2": "Situasi lain: Cikgu meletakkan kedua-dua tangannya di pinggang ketika murid membuat bising."
+  },
+  {
+    "word": "mencatat",
+    "tempat": "restoran",
+    "root": "catat",
+    "vid": "https://video.pixeldovestudio.com/Mencatat.mp4",
+    "example": "Pelayan itu ______ pesanan nasi goreng dan teh ais pada kertas.",
+    "h1": "Menulis makanan dan minuman yang dipesan oleh pelanggan",
+    "h2": "Situasi lain: Murid menulis kerja rumah yang diberikan oleh cikgu di dalam buku."
+  },
+  {
+    "word": "menatang",
+    "tempat": "restoran",
+    "root": "tatang",
+    "vid": "https://video.pixeldovestudio.com/Menatang.mp4",
+    "example": "Pelayan ______ dulang berisi tiga gelas air di atas tapak tangannya.",
+    "h1": "Membawa dulang berisi makanan atau minuman di atas tapak tangan",
+    "h2": "Situasi lain: Kakak membawa sepinggan kuih di atas tapak tangannya dengan berhati-hati."
+  },
+  {
+    "word": "menghidangkan",
+    "tempat": "restoran",
+    "root": "hidang",
+    "vid": "https://video.pixeldovestudio.com/Menghidangkan.mp4",
+    "example": "Pelayan ______ sepinggan mi goreng panas di atas meja pelanggan.",
+    "h1": "Meletakkan makanan yang sudah siap di atas meja pelanggan",
+    "h2": "Situasi lain: Ibu meletakkan juadah berbuka puasa di atas meja untuk keluarga."
+  },
+  {
+    "word": "menuang",
+    "tempat": "restoran",
+    "root": "tuang",
+    "vid": "https://video.pixeldovestudio.com/Menuang.mp4",
+    "example": "Pelayan ______ air kosong dari jag ke dalam gelas pelanggan.",
+    "h1": "Mengalirkan air dari jag atau teko ke dalam gelas atau cawan",
+    "h2": "Situasi lain: Nenek mengalirkan kopi panas dari teko ke dalam cawan datuk."
+  },
+  {
+    "word": "menunjukkan",
+    "tempat": "restoran",
+    "root": "tunjuk",
+    "vid": "https://video.pixeldovestudio.com/Menunjukkan.mp4",
+    "example": "Pelayan ______ meja kosong di tepi tingkap kepada keluarga itu.",
+    "h1": "Mengarahkan pelanggan ke meja yang belum diduduki dengan isyarat tangan",
+    "h2": "Situasi lain: Pengawal mengarahkan pelawat ke pintu masuk dengan isyarat tangannya."
+  },
+  {
+    "word": "menjinjing",
+    "tempat": "restoran",
+    "root": "jinjing",
+    "vid": "https://video.pixeldovestudio.com/Menjinjing.mp4",
+    "example": "Pelayan ______ beg plastik berisi bungkusan nasi lemak ke kereta pelanggan.",
+    "h1": "Membawa bungkusan makanan dengan memegang tali atau pemegangnya di tangan",
+    "h2": "Situasi lain: Ibu membawa bakul sayur dengan memegang pemegangnya ketika pulang dari pasar."
+  },
+  {
+    "word": "membongkok",
+    "tempat": "restoran",
+    "root": "bongkok",
+    "vid": "https://video.pixeldovestudio.com/Membongkok.mp4",
+    "example": "Pelayan itu ______ untuk mengambil sudu yang jatuh di lantai.",
+    "h1": "Menundukkan badan ke hadapan, contohnya untuk mengutip sudu yang jatuh di lantai",
+    "h2": "Situasi lain: Datuk menundukkan badannya ke hadapan untuk mengikat tali kasutnya."
+  },
+  {
+    "word": "menaip",
+    "tempat": "restoran",
+    "root": "taip",
+    "vid": "https://video.pixeldovestudio.com/Menaip.mp4",
+    "example": "Juruwang ______ harga makanan pada mesin daftar tunai dengan cepat.",
+    "h1": "Menekan nombor pada mesin daftar tunai untuk memasukkan harga makanan",
+    "h2": "Situasi lain: Kakak menekan huruf pada papan kekunci komputer untuk menyiapkan karangannya."
+  },
+  {
+    "word": "mengutip",
+    "tempat": "restoran",
+    "root": "kutip",
+    "vid": "https://video.pixeldovestudio.com/Mengutip.mp4",
+    "example": "Pekerja itu ______ pinggan kotor dari atas meja satu demi satu.",
+    "h1": "Mengambil pinggan yang sudah digunakan dari meja satu demi satu",
+    "h2": "Situasi lain: Murid mengambil sampah di padang sekolah satu demi satu."
+  },
+  {
+    "word": "mengemop",
+    "tempat": "restoran",
+    "root": "mop",
+    "vid": "https://video.pixeldovestudio.com/Mengemop.mp4",
+    "example": "Pekerja restoran ______ lantai yang kotor dengan mop selepas kedai tutup.",
+    "h1": "Membersihkan lantai dengan mop yang dibasahkan",
+    "h2": "Situasi lain: Ibu membersihkan lantai dapur dengan kain bertangkai yang dibasahkan."
+  },
+  {
+    "word": "mengikis",
+    "tempat": "restoran",
+    "root": "kikis",
+    "vid": "https://video.pixeldovestudio.com/Mengikis.mp4",
+    "example": "Pekerja itu ______ sisa nasi yang melekat pada pinggan dengan sudu.",
+    "h1": "Membuang sisa makanan yang melekat pada pinggan dengan sudu atau alat pengikis",
+    "h2": "Situasi lain: Ayah membuang cat lama yang melekat pada dinding menggunakan alat tajam."
+  },
+  {
+    "word": "melonggokkan",
+    "tempat": "restoran",
+    "root": "longgok",
+    "vid": "https://video.pixeldovestudio.com/Melonggokkan.mp4",
+    "example": "Pekerja itu ______ pinggan kotor bertimbun-timbun di tepi singki dapur.",
+    "h1": "Mengumpulkan pinggan kotor bertimbun-timbun di satu tempat",
+    "h2": "Situasi lain: Petani mengumpulkan buah durian bertimbun-timbun di satu tempat."
   }
 ]
