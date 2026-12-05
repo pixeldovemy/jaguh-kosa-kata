@@ -207,13 +207,49 @@
     "h2": "Situasi lain : Pada hari cuti, Adik hanya duduk santai di bawah pokok sambil memandang langit."
   },
   {
+    "word": "menyisir",
+    "tempat": "rumah",
+    "root": "sisir",
+    "vid": "https://video.pixeldovestudio.com/Menyisir.mp4",
+    "example": "Selepas mandi, adik duduk di atas katil sambil ______ rambutnya dengan sikat merah.",
+    "h1": "Merapikan rambut dengan sikat",
+    "h2": "Situasi lain: Sebelum ke sekolah, ibu mengemaskan rambut adik yang kusut dengan sikat di depan cermin."
+  },
+  {
+    "word": "bercukur",
+    "tempat": "rumah",
+    "root": "cukur",
+    "vid": "https://video.pixeldovestudio.com/Bercukur.mp4",
+    "example": "Atok ______ di hadapan cermin sebelum ke masjid pada hari Jumaat.",
+    "h1": "Membuang misai, janggut atau bulu dengan pisau cukur",
+    "h2": "Situasi lain: Abang menyapu buih sabun pada dagunya, kemudian berhati-hati membuang janggut yang mula tumbuh."
+  },
+  {
+    "word": "berkumur",
+    "tempat": "rumah",
+    "root": "kumur",
+    "vid": "https://video.pixeldovestudio.com/Berkumur.mp4",
+    "example": "Selepas memberus gigi, adik ______ dengan air bersih di sinki.",
+    "h1": "Membersihkan mulut dengan menggerakkan air di dalamnya lalu meludahkannya",
+    "h2": "Situasi lain: Selepas makan durian, Pak Mat menghirup sedikit air, menggoncangnya di dalam mulut, lalu meludahkannya ke sinki."
+  },
+  {
+    "word": "berwuduk",
+    "tempat": "rumah",
+    "root": "wuduk",
+    "vid": "https://video.pixeldovestudio.com/Berwuduk.mp4",
+    "example": "Selepas mendengar azan Zohor, ayah segera ______ untuk solat di rumah.",
+    "h1": "Membasuh anggota tertentu sebelum bersolat",
+    "h2": "Situasi lain: Sebelum solat Maghrib, atuk membasuh muka, tangan hingga ke siku dan kakinya di paip bilik air."
+  },
+  {
     "word": "berbaring",
     "tempat": "rumah",
     "root": "baring",
     "vid": "https://video.pixeldovestudio.com/Berbaring.mp4",
     "example": "Ayah ______ di atas sofa kerana terlalu letih.",
-    "h1": "Meletakkan atau merebah seluruh badan di atas sesuatu seperti katil atau lantai",
-    "h2": "Situasi lain : juga digunakan untuk orang sakit di hospital"
+    "h1": "Meletakkan seluruh badan secara mendatar di atas katil, sofa atau lantai",
+    "h2": "Situasi lain: Selepas pembedahan, pesakit itu berbaring di atas katil hospital."
   },
   {
     "word": "berbual",
@@ -221,8 +257,8 @@
     "root": "bual",
     "vid": "https://video.pixeldovestudio.com/Berbual.mp4",
     "example": "Adik ______ dengan ibu di ruang tamu selepas pulang dari sekolah.",
-    "h1": "Dua orang atau lebih bercakap-cakap antara satu sama lain",
-    "h2": "Situasi lain : juga digunakan untuk orang yang bercakap melalui telefon"
+    "h1": "Bercakap-cakap antara dua orang atau lebih",
+    "h2": "Situasi lain: Kakak bercakap-cakap dengan kawannya melalui telefon selama sejam."
   },
   {
     "word": "berdandan",
@@ -231,16 +267,16 @@
     "vid": "https://video.pixeldovestudio.com/Berdandan.mp4",
     "example": "Mei Ling ______ cantik di depan cermin sebelum ke kenduri kahwin sahabatnya, Aisyah.",
     "h1": "Bersiap dengan memakai baju yang elok dan mengemaskan rambut supaya kelihatan cantik atau segak",
-    "h2": "Situasi lain : juga digunakan untuk murid yang bersiap sebelum persembahan di pentas sekolah"
+    "h2": "Situasi lain: Sebelum naik ke pentas, murid-murid bersiap dengan pakaian cantik dan menyikat rambut."
   },
   {
     "word": "berlunjur",
     "tempat": "rumah",
     "root": "lunjur",
     "vid": "https://video.pixeldovestudio.com/Berlunjur.mp4",
-    "example": "Setelah lama berdiri, Ibu duduk ______ di atas lantai untuk merehatkan kakinya.",
-    "h1": "Cara duduk dengan kedua-dua kaki lurus ke hadapan",
-    "h2": "Adik duduk di atas pasir dengan kaki lurus sambil bermain air pantai."
+    "example": "Setelah lama berdiri, ibu duduk ______ di atas lantai untuk merehatkan kakinya.",
+    "h1": "Duduk dengan kedua-dua kaki lurus ke hadapan",
+    "h2": "Situasi lain: Adik duduk di atas pasir dengan kaki lurus sambil bermain air pantai."
   },
   {
     "word": "bersimpuh",
@@ -248,8 +284,8 @@
     "root": "simpuh",
     "vid": "https://video.pixeldovestudio.com/Bersimpuh.mp4",
     "example": "Ibu duduk ______ di atas permaidani sambil memeriksa balang kuih raya.",
-    "h1": "Duduk sopan di atas lantai dengan kedua-dua kaki dilipat ke tepi. Selalu dilakukan oleh perempuan.",
-    "h2": "Situasi lain : Nenek duduk di atas lantai dengan kaki dilipat ke tepi sambil menumbuk cili dengan lesung batu."
+    "h1": "Duduk sopan di atas lantai dengan kedua-dua kaki dilipat ke tepi, biasanya oleh perempuan",
+    "h2": "Situasi lain: Nenek duduk di atas lantai dengan kaki dilipat ke tepi sambil menumbuk cili dengan lesung batu."
   },
   {
     "word": "membilas",
@@ -258,7 +294,7 @@
     "vid": "https://video.pixeldovestudio.com/Membilas.mp4",
     "example": "Ibu ______ pinggan yang bersabun dengan air paip sehingga bersih.",
     "h1": "Mencuci sekali lagi dengan air bersih untuk menghilangkan sabun atau kotoran",
-    "h2": "Situasi lain : Adik mencelup berus cat air ke dalam air bersih selepas mewarna."
+    "h2": "Situasi lain: Adik mencelup berus cat air ke dalam air bersih selepas mewarna."
   },
   {
     "word": "menyental",
@@ -266,8 +302,8 @@
     "root": "sental",
     "vid": "https://video.pixeldovestudio.com/Menyental.mp4",
     "example": "Ali ______ kasut bola dengan berus bagi membuang lumpur yang melekat.",
-    "h1": "Gosok kuat-kuat untuk buang kotoran yang melekat.",
-    "h2": "Situasi lain : Ibu berus kuat-kuat kesan air coklat pada baju sekolah adik."
+    "h1": "Menggosok dengan kuat untuk menanggalkan kotoran yang melekat",
+    "h2": "Situasi lain: Ibu menggosok kuat-kuat kesan air coklat pada baju sekolah adik dengan berus."
   },
   {
     "word": "melaung",
@@ -275,8 +311,8 @@
     "root": "laung",
     "vid": "https://video.pixeldovestudio.com/Melaung.mp4",
     "example": "Kakak ______ memanggil ayah supaya pulang ke rumah untuk makan tengah hari.",
-    "h1": "Memanggil atau bercakap dengan suara yang kuat dan panjang, supaya orang yang berada jauh boleh dengar.",
-    "h2": "Situasi lain : Abang berdiri di tepi padang dan memanggil kawannya di seberang sana dengan suara yang sangat kuat: \"Ali! Mari main bola!\""
+    "h1": "Memanggil dengan suara yang kuat dan panjang supaya dapat didengar oleh orang yang jauh",
+    "h2": "Situasi lain: Abang berdiri di tepi padang dan memanggil kawannya di seberang sana dengan suara yang sangat kuat: \"Ali! Mari main bola!\""
   },
   {
     "word": "melentur",
@@ -284,8 +320,8 @@
     "root": "lentur",
     "vid": "https://video.pixeldovestudio.com/Melentur.mp4",
     "example": "Ayah ______ buluh yang nipis itu perlahan-lahan untuk membuat kraf tangan.",
-    "h1": "Membengkokkan sesuatu perlahan-lahan sehingga menjadi melengkung, tetapi tidak patah.",
-    "h2": "Situasi lain : Atlet gimnastik itu membengkokkan badannya ke belakang seperti jambatan."
+    "h1": "Membengkokkan sesuatu perlahan-lahan sehingga melengkung tetapi tidak patah",
+    "h2": "Situasi lain: Atlet gimnastik itu membengkokkan badannya ke belakang seperti jambatan."
   },
   {
     "word": "melonjak",
@@ -293,8 +329,8 @@
     "root": "lonjak",
     "vid": "https://video.pixeldovestudio.com/Melonjak.mp4",
     "example": "Abang ______ gembira di depan TV apabila pasukan bola sepaknya menjaringkan gol.",
-    "h1": "Melompat tinggi ke atas secara tiba-tiba, biasanya kerana kita rasa sangat gembira atau teruja.",
-    "h2": "Situasi lain : Adik lompat-lompat kegembiraan bila nampak ayah bawa balik kek hari jadi."
+    "h1": "Melompat tinggi secara tiba-tiba, biasanya kerana sangat gembira atau teruja",
+    "h2": "Situasi lain: Adik melompat-lompat kegembiraan apabila melihat ayah membawa pulang kek hari jadi."
   },
   {
     "word": "memangku",
@@ -302,8 +338,8 @@
     "root": "pangku",
     "vid": "https://video.pixeldovestudio.com/Memangku.mp4",
     "example": "Nenek ______ cucunya dengan penuh kasih sayang di beranda rumah.",
-    "h1": "Meletakkan seseorang atau sesuatu di atas riba (paha) kita ketika kita sedang duduk, sambil memegangnya supaya tidak jatuh.",
-    "h2": "Situasi lain : Ibu duduk di kerusi klinik sambil bayi duduk di atas pahanya menunggu giliran."
+    "h1": "Meletakkan seseorang atau sesuatu di atas riba sambil duduk dan memegangnya supaya tidak jatuh",
+    "h2": "Situasi lain: Ibu duduk di kerusi klinik sambil bayi duduk di atas pahanya menunggu giliran."
   },
   {
     "word": "berebut",
@@ -311,8 +347,8 @@
     "root": "rebut",
     "vid": "https://video.pixeldovestudio.com/Berebut.mp4",
     "example": "Kucing-kucing itu ______ ikan di dalam pinggan sambil saling mendesis.",
-    "h1": "Masing-masing mahukan benda yang sama dan cuba ambil dulu dengan paksa.",
-    "h2": "Situasi lain : juga digunakan untuk kanak-kanak yang mahukan mainan yang sama"
+    "h1": "Masing-masing mahukan benda yang sama dan cuba mendapatkannya dahulu",
+    "h2": "Situasi lain: Dua beradik itu menarik-narik kereta mainan yang sama kerana masing-masing mahu bermain dahulu."
   },
   {
     "word": "menggilap",
@@ -321,7 +357,304 @@
     "vid": "https://video.pixeldovestudio.com/Menggilap.mp4",
     "example": "Pada hari cuti, ayah rajin ______ keretanya dengan kain lap hingga berkilat.",
     "h1": "Menggosok sesuatu berulang kali dengan kain sehingga permukaannya licin, bersih dan berkilat",
-    "h2": "Situasi lain : Atok mengelap trofi lamanya sehingga berkilat."
+    "h2": "Situasi lain: Atok mengelap trofi lamanya sehingga berkilat."
+  },
+  {
+    "word": "meniarap",
+    "tempat": "rumah",
+    "root": "tiarap",
+    "vid": "https://video.pixeldovestudio.com/Meniarap.mp4",
+    "example": "Bayi itu ______ di atas tikar sambil cuba mencapai mainan kesukaannya.",
+    "h1": "Berbaring dengan dada dan perut ke bawah",
+    "h2": "Situasi lain: Adik berbaring dengan perut di atas tilam sambil membaca buku cerita."
+  },
+  {
+    "word": "bersandar",
+    "tempat": "rumah",
+    "root": "sandar",
+    "vid": "https://video.pixeldovestudio.com/Bersandar.mp4",
+    "example": "Abang ______ pada kepala katil sambil bermain telefon sebelum tidur.",
+    "h1": "Meletakkan belakang badan pada dinding atau kerusi",
+    "h2": "Situasi lain: Selepas penat mengemas, ibu duduk di sofa dan membiarkan belakangnya rapat pada kusyen."
+  },
+  {
+    "word": "bersila",
+    "tempat": "rumah",
+    "root": "sila",
+    "vid": "https://video.pixeldovestudio.com/Bersila.mp4",
+    "example": "Ayah ______ di atas sejadah sambil berzikir selepas solat Isyak.",
+    "h1": "Duduk dengan kedua-dua kaki dilipat dan bersilang",
+    "h2": "Situasi lain: Semasa makan di atas tikar, Ahmad duduk dengan kedua-dua kakinya dilipat ke dalam seperti atuk ketika mengaji."
+  },
+  {
+    "word": "menggeliat",
+    "tempat": "rumah",
+    "root": "geliat",
+    "vid": "https://video.pixeldovestudio.com/Menggeliat.mp4",
+    "example": "Kucing itu ______ panjang di atas sofa selepas tidur sepanjang petang.",
+    "h1": "Meregangkan badan, biasanya selepas bangun tidur",
+    "h2": "Situasi lain: Sebaik sahaja bangun tidur, Danial mengangkat kedua-dua tangannya tinggi-tinggi dan meregangkan badannya."
+  },
+  {
+    "word": "menguap",
+    "tempat": "rumah",
+    "root": "kuap",
+    "vid": "https://video.pixeldovestudio.com/Menguap.mp4",
+    "example": "Atok ______ di atas kerusi rotan selepas kenyang makan tengah hari.",
+    "h1": "Membuka mulut luas-luas kerana mengantuk atau penat",
+    "h2": "Situasi lain: Sudah pukul 11 malam, mata adik semakin berat dan mulutnya terbuka luas berkali-kali."
+  },
+  {
+    "word": "terlelap",
+    "tempat": "rumah",
+    "root": "lelap",
+    "vid": "https://video.pixeldovestudio.com/Terlelap.mp4",
+    "example": "Abang ______ di atas meja belajar ketika sedang mengulang kaji pelajaran.",
+    "h1": "Tertidur sekejap tanpa disedari",
+    "h2": "Situasi lain: Sambil menunggu ayah pulang, ibu duduk di sofa dan tanpa sedar matanya tertutup seketika."
+  },
+  {
+    "word": "mencangkung",
+    "tempat": "rumah",
+    "root": "cangkung",
+    "vid": "https://video.pixeldovestudio.com/Mencangkung.mp4",
+    "example": "Atok ______ di tepi pintu dapur sambil memberi kucingnya makan.",
+    "h1": "Duduk dengan lutut dilipat dan punggung tidak mencecah lantai",
+    "h2": "Situasi lain: Ibu duduk dengan lutut dilipat rapat dan punggung tidak mencecah lantai sambil membasuh pinggan di tepi paip."
+  },
+  {
+    "word": "mendodoi",
+    "tempat": "rumah",
+    "root": "dodoi",
+    "vid": "https://video.pixeldovestudio.com/Mendodoi.mp4",
+    "example": "Nenek ______ cucunya di atas riba dengan lagu Melayu lama.",
+    "h1": "Menyanyi perlahan supaya bayi tidur",
+    "h2": "Situasi lain: Ibu menyanyikan lagu perlahan-lahan di sisi buaian sehingga bayinya tidur nyenyak."
+  },
+  {
+    "word": "mendukung",
+    "tempat": "rumah",
+    "root": "dukung",
+    "vid": "https://video.pixeldovestudio.com/Mendukung.mp4",
+    "example": "Ayah ______ adik yang tertidur dari kereta masuk ke dalam rumah.",
+    "h1": "Membawa anak di belakang atau di sisi badan",
+    "h2": "Situasi lain: Kakak membawa adik di belakangnya sambil berjalan mengelilingi ruang tamu."
+  },
+  {
+    "word": "menimang",
+    "tempat": "rumah",
+    "root": "timang",
+    "vid": "https://video.pixeldovestudio.com/Menimang.mp4",
+    "example": "Ayah ______ bayinya di ruang tamu sehingga bayi itu ketawa riang.",
+    "h1": "Mengangkat bayi dan mengayun-ayunkannya dengan kasih sayang",
+    "h2": "Situasi lain: Nenek mengangkat cucunya yang baru lahir lalu mengayun-ayunkannya perlahan sambil tersenyum."
+  },
+  {
+    "word": "membelai",
+    "tempat": "rumah",
+    "root": "belai",
+    "vid": "https://video.pixeldovestudio.com/Membelai.mp4",
+    "example": "Adik ______ kucing kesayangannya yang sedang berbaring di atas sofa.",
+    "h1": "Mengusap lembut dengan penuh kasih sayang",
+    "h2": "Situasi lain: Ibu mengusap rambut anaknya yang demam dengan lembut sehingga dia tertidur."
+  },
+  {
+    "word": "menyangkut",
+    "tempat": "rumah",
+    "root": "sangkut",
+    "vid": "https://video.pixeldovestudio.com/Menyangkut.mp4",
+    "example": "Ayah ______ kunci kereta pada cangkuk kecil di dinding ruang tamu.",
+    "h1": "Meletakkan sesuatu pada penyangkut atau paku",
+    "h2": "Situasi lain: Sebaik pulang dari sekolah, Hakim meletakkan beg dan topinya pada paku di belakang pintu."
+  },
+  {
+    "word": "menyelak",
+    "tempat": "rumah",
+    "root": "selak",
+    "vid": "https://video.pixeldovestudio.com/Menyelak.mp4",
+    "example": "Abang ______ langsir bilik untuk melihat bulan purnama pada waktu malam.",
+    "h1": "Menarik langsir ke tepi supaya terbuka",
+    "h2": "Situasi lain: Pagi-pagi lagi ibu menarik kain tingkap ke tepi supaya cahaya matahari masuk ke bilik."
+  },
+  {
+    "word": "menyelongkar",
+    "tempat": "rumah",
+    "root": "selongkar",
+    "vid": "https://video.pixeldovestudio.com/Menyelongkar.mp4",
+    "example": "Abang ______ kotak mainan di bawah katil kerana robotnya hilang.",
+    "h1": "Mencari sesuatu dengan menyelerakkan isi almari, laci atau beg",
+    "h2": "Situasi lain: Adik mengeluarkan semua isi laci dan almari sehingga bersepah semata-mata untuk mencari pemadamnya yang hilang."
+  },
+  {
+    "word": "menghidupkan",
+    "tempat": "rumah",
+    "root": "hidup",
+    "vid": "https://video.pixeldovestudio.com/Menghidupkan.mp4",
+    "example": "Kakak ______ lampu bilik air kerana keadaan di dalamnya sangat gelap.",
+    "h1": "Memetik suis supaya alat elektrik berfungsi",
+    "h2": "Situasi lain: Bilik itu panas, jadi Amin memetik suis di dinding supaya kipas berpusing."
+  },
+  {
+    "word": "bergurau",
+    "tempat": "rumah",
+    "root": "gurau",
+    "vid": "https://video.pixeldovestudio.com/Bergurau.mp4",
+    "example": "Nenek dan atok ______ sambil minum kopi di beranda pada waktu petang.",
+    "h1": "Bercakap atau berbuat sesuatu untuk berseronok dan ketawa",
+    "h2": "Situasi lain: Abang dan adik saling mengusik dan bercerita lucu sehingga semua ahli keluarga ketawa."
+  },
+  {
+    "word": "berendam",
+    "tempat": "rumah",
+    "root": "rendam",
+    "vid": "https://video.pixeldovestudio.com/Berendam.mp4",
+    "example": "Adik ______ di dalam kolam plastik di halaman rumah pada hari panas.",
+    "h1": "Merendamkan badan di dalam air untuk satu tempoh",
+    "h2": "Situasi lain: Selepas penat bermain bola, abang duduk lama di dalam tab mandi yang penuh dengan air suam."
+  },
+  {
+    "word": "mengerat",
+    "tempat": "rumah",
+    "root": "kerat",
+    "vid": "https://video.pixeldovestudio.com/Mengerat.mp4",
+    "example": "Abang ______ kukunya setiap hari Jumaat kerana mahu kelihatan kemas.",
+    "h1": "Memotong kuku supaya pendek dan kemas",
+    "h2": "Situasi lain: Kuku adik sudah panjang, jadi ibu memendekkannya dengan pengetip kuku."
+  },
+  {
+    "word": "berdengkur",
+    "tempat": "rumah",
+    "root": "dengkur",
+    "vid": "https://video.pixeldovestudio.com/Berdengkur.mp4",
+    "example": "Atok ______ dengan kuat ketika tidur di atas kerusi malas.",
+    "h1": "Mengeluarkan bunyi dari hidung atau tekak semasa tidur",
+    "h2": "Situasi lain: Ayah tidur nyenyak sambil mengeluarkan bunyi yang kuat sehingga ibu tidak dapat tidur."
+  },
+  {
+    "word": "berguling",
+    "tempat": "rumah",
+    "root": "guling",
+    "vid": "https://video.pixeldovestudio.com/Berguling.mp4",
+    "example": "Kucing itu ______ di atas lantai dapur yang sejuk pada tengah hari.",
+    "h1": "Membalik-balikkan badan semasa berbaring",
+    "h2": "Situasi lain: Adik tidak dapat tidur, lalu dia asyik membalikkan badannya ke kiri dan ke kanan di atas tilam."
+  },
+  {
+    "word": "menongkat",
+    "tempat": "rumah",
+    "root": "tongkat",
+    "vid": "https://video.pixeldovestudio.com/Menongkat.mp4",
+    "example": "Abang ______ dagu di meja belajar kerana tidak faham soalan matematik.",
+    "h1": "Menahan dagu dengan tangan, biasanya ketika berfikir atau bosan",
+    "h2": "Situasi lain: Ketika bosan menunggu hujan berhenti, Siti meletakkan siku di atas meja dan menahan dagunya dengan tapak tangan."
+  },
+  {
+    "word": "termenung",
+    "tempat": "rumah",
+    "root": "menung",
+    "vid": "https://video.pixeldovestudio.com/Termenung.mp4",
+    "example": "Abang ______ di anak tangga kerana basikalnya rosak dan tidak boleh ditunggang.",
+    "h1": "Diam memikirkan sesuatu dengan pandangan kosong",
+    "h2": "Situasi lain: Mak Cik Ros duduk diam di tepi tingkap dengan pandangan kosong, memikirkan anaknya yang jauh di perantauan."
+  },
+  {
+    "word": "mengintai",
+    "tempat": "rumah",
+    "root": "intai",
+    "vid": "https://video.pixeldovestudio.com/Mengintai.mp4",
+    "example": "Hana ______ dari atas tangga untuk melihat tetamu di bawah.",
+    "h1": "Melihat secara sembunyi melalui celah atau lubang",
+    "h2": "Situasi lain: Adik mengendap melalui celah pintu untuk melihat hadiah hari jadi yang disorok ibu."
+  },
+  {
+    "word": "mengetuk",
+    "tempat": "rumah",
+    "root": "ketuk",
+    "vid": "https://video.pixeldovestudio.com/Mengetuk.mp4",
+    "example": "Jiran sebelah ______ pintu dapur sambil membawa sepinggan kuih untuk kami.",
+    "h1": "Memukul pintu perlahan-lahan sebagai tanda ingin masuk",
+    "h2": "Situasi lain: Sebelum masuk ke bilik ayah, Mira memukul daun pintu perlahan-lahan sebanyak tiga kali."
+  },
+  {
+    "word": "menghampar",
+    "tempat": "rumah",
+    "root": "hampar",
+    "vid": "https://video.pixeldovestudio.com/Menghampar.mp4",
+    "example": "Ibu ______ sejadah di atas permaidani untuk solat berjemaah malam ini.",
+    "h1": "Membentangkan sejadah di atas lantai",
+    "h2": "Situasi lain: Sebelum solat, abang membentangkan alas solat di atas lantai menghadap kiblat."
+  },
+  {
+    "word": "mengesat",
+    "tempat": "rumah",
+    "root": "kesat",
+    "vid": "https://video.pixeldovestudio.com/Mengesat.mp4",
+    "example": "Atok ______ peluh di dahinya dengan tuala kecil selepas berkebun.",
+    "h1": "Mengeringkan badan dengan tuala",
+    "h2": "Situasi lain: Selepas mandi, adik mengeringkan badannya yang basah dengan tuala."
+  },
+  {
+    "word": "menggaru",
+    "tempat": "rumah",
+    "root": "garu",
+    "vid": "https://video.pixeldovestudio.com/Menggaru.mp4",
+    "example": "Kakak ______ kakinya yang gatal dan kemerahan selepas bermain di atas rumput.",
+    "h1": "Menggosok kulit dengan kuku kerana gatal",
+    "h2": "Situasi lain: Lengan adik digigit nyamuk, jadi dia asyik menggosok-gosok kulitnya dengan kuku."
+  },
+  {
+    "word": "memicit",
+    "tempat": "rumah",
+    "root": "picit",
+    "vid": "https://video.pixeldovestudio.com/Memicit.mp4",
+    "example": "Iman ______ kepala atoknya yang pening dengan jari-jarinya yang kecil.",
+    "h1": "Menekan bahagian badan dengan jari untuk melegakan lenguh atau sakit",
+    "h2": "Situasi lain: Bahu ayah lenguh, jadi Lina menekan-nekan bahu ayahnya dengan jari."
+  },
+  {
+    "word": "merangkak",
+    "tempat": "rumah",
+    "root": "rangkak",
+    "vid": "https://video.pixeldovestudio.com/Merangkak.mp4",
+    "example": "Irfan ______ di bawah meja makan untuk mencari guli yang tergolek.",
+    "h1": "Bergerak dengan tangan dan lutut di lantai",
+    "h2": "Situasi lain: Bayi itu bergerak menggunakan tangan dan lututnya untuk mendapatkan mainannya."
+  },
+  {
+    "word": "berjengket",
+    "tempat": "rumah",
+    "root": "jengket",
+    "vid": "https://video.pixeldovestudio.com/Berjengket.mp4",
+    "example": "Mak Su ______ masuk ke bilik bayi sambil membawa sebotol susu.",
+    "h1": "Berjalan dengan hujung kaki supaya tidak berbunyi",
+    "h2": "Situasi lain: Pada waktu malam, kakak berjalan di atas hujung kakinya supaya adiknya yang sedang tidur tidak terjaga."
+  },
+  {
+    "word": "mengucup",
+    "tempat": "rumah",
+    "root": "kucup",
+    "vid": "https://video.pixeldovestudio.com/Mengucup.mp4",
+    "example": "Opah ______ kedua-dua pipi cucunya yang baru pulang dari asrama.",
+    "h1": "Mencium dengan lembut sebagai tanda kasih sayang",
+    "h2": "Situasi lain: Sebelum tidur, ibu mencium dahi anaknya dengan lembut."
+  },
+  {
+    "word": "menyambut",
+    "tempat": "rumah",
+    "root": "sambut",
+    "vid": "https://video.pixeldovestudio.com/Menyambut.mp4",
+    "example": "Nenek ______ cucu-cucunya yang pulang bercuti di tangga rumah kampung.",
+    "h1": "Menerima kedatangan tetamu di rumah",
+    "h2": "Situasi lain: Apabila saudara-mara tiba pada pagi Hari Raya, ayah dan ibu berdiri di pintu untuk bersalaman dan mempersilakan mereka masuk."
+  },
+  {
+    "word": "mengurut",
+    "tempat": "rumah",
+    "root": "urut",
+    "vid": "https://video.pixeldovestudio.com/Mengurut.mp4",
+    "example": "Ibu ______ kakinya yang lenguh selepas seharian berdiri memasak di dapur.",
+    "h1": "Menekan dan menggosok kaki untuk melegakan lenguh",
+    "h2": "Situasi lain: Kaki nenek lenguh, jadi Aiman menekan dan menggosok betis nenek dengan minyak angin."
   },
   {
     "word": "menyiram",
